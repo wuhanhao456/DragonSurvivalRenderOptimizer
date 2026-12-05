@@ -10,7 +10,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.*;
 import org.lwjgl.system.MemoryUtil;
@@ -36,12 +35,9 @@ public final class GpuDispatcher {
         RendererAdmission.Kind kind;
         Class<?> family;
         /** Same-frame re-render reuse: only DS's own renderer, whose traversal and layers are audited. */
-        boolean reusable, rerender, clean = true, reused;
-        Object renderer, animatable;
-        BakedGeoModel model;
+        boolean clean = true, reused;
+        Object renderer;
         int light, overlay, colour;
-        Matrix4f root;
-        Matrix3f rootNormal;
         PoseSnapshot expected;
         List<Tracked> tracked;
         RerenderPoses.Template template;
@@ -109,17 +105,19 @@ public final class GpuDispatcher {
         if (reuse) rerenders.touch(model, animatable);
         var c = begin(renderer, model, type, buffer);
         if (!reuse || c.mesh == null || !reusable(renderer, c.kind)) return c;
-        c.reusable = true; c.rerender = rerender; c.renderer = renderer; c.animatable = animatable; c.model = model;
         c.light = light; c.overlay = overlay; c.colour = colour;
-        c.root = new Matrix4f(stack.last().pose()); c.rootNormal = new Matrix3f(stack.last().normal());
+        var root = stack.last();
         if (!rerender) {
             // Templates count against the geometry budget; over budget the re-render simply traverses.
-            if (bytes() + RerenderPoses.estimate(c.mesh.order.size()) <= OptimizerConfig.meshMiB() * 1048576L) c.template = rerenders.prepare(model, animatable, c.mesh);
+            if (bytes() + RerenderPoses.estimate(c.mesh.order.size()) <= OptimizerConfig.meshMiB() * 1048576L) {
+                c.renderer = renderer;
+                c.template = rerenders.prepare(model, animatable, c.mesh, root.pose(), root.normal());
+            }
             return c;
         }
         // Verification still traverses and compares the traversal's capture with the reused bones at end().
         var target = VERIFY_RERENDER ? new PoseSnapshot(c.mesh.bones.size()) : c.pose;
-        var miss = rerenders.reuse(renderer, animatable, model, c.mesh, c.root, c.rootNormal, target, colour, light, overlay);
+        var miss = rerenders.reuse(renderer, animatable, model, c.mesh, root.pose(), root.normal(), target, colour, light, overlay);
         if (miss == null) {
             Diagnostics.INSTANCE.count(Diagnostics.Counter.RERENDER_POSE_REUSED, "reuse");
             if (VERIFY_RERENDER) { c.expected = target; c.tracked = tracked(c.mesh); } else c.reused = true;
@@ -222,7 +220,7 @@ public final class GpuDispatcher {
         Diagnostics.INSTANCE.nanos("GPU_POSE_CAPTURE", System.nanoTime() - context.start);
         Diagnostics.INSTANCE.nanos(context.kind == RendererAdmission.Kind.NPC ? "NPC_GPU_POSE_CAPTURE" : context.kind == RendererAdmission.Kind.SOUL ? "SOUL_GPU_POSE_CAPTURE" : "PLAYER_GPU_POSE_CAPTURE", System.nanoTime() - context.start);
         if (context.template != null) {
-            if (completed && context.clean && context.pose.anyVisible()) rerenders.commit(context.template, context.renderer, context.root, context.rootNormal, context.pose);
+            if (completed && context.clean && context.pose.anyVisible()) rerenders.commit(context.template, context.renderer, context.pose);
             else rerenders.discard(context.template);
             context.template = null;
         }
@@ -269,8 +267,13 @@ public final class GpuDispatcher {
             // Errors left by unrelated earlier GL calls must not be blamed on (and disable) the GPU path.
             if (check) for (int i = 0; i < 16 && GL11.glGetError() != GL11.GL_NO_ERROR; i++) {}
             if (poseBuffer == 0) { poseBuffer = GL15.glGenBuffers(); outputBuffer = GL15.glGenBuffers(); arrayObject = GL30.glGenVertexArrays(); }
-            var packed = staging.prepare(Math.multiplyExact(c.pose.data.capacity(), count));
-            for (int i = 0; i < count; i++) PoseStaging.copy(packed, i * c.pose.data.capacity(), batch.get(i).pose.data);
+            // A single snapshot already has the contiguous upload layout.
+            var packed = c.pose.data;
+            if (count > 1) {
+                int poseSize = packed.capacity();
+                packed = staging.prepare(Math.multiplyExact(poseSize, count));
+                for (int i = 0; i < count; i++) PoseStaging.copy(packed, i * poseSize, batch.get(i).pose.data);
+            }
             GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, poseBuffer); GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, packed, GL15.GL_STREAM_DRAW);
             Diagnostics.INSTANCE.count(Diagnostics.Counter.POSE_UPLOAD, "upload");
             int stride = c.attributes.format().getVertexSize();

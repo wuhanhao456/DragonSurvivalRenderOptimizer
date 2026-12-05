@@ -23,8 +23,11 @@ class RerenderPosesTest {
     /** One base pass as GpuDispatcher drives it: touch, prepare before the traversal, commit after it. */
     private boolean base(RerenderPoses cache, Object animatable, StaticMesh mesh, PoseStack root, PoseSnapshot pose) {
         cache.touch(model, animatable);
-        var t = cache.prepare(model, animatable, mesh);
-        return cache.commit(t, renderer, root.last().pose(), root.last().normal(), pose);
+        var t = cache.prepare(model, animatable, mesh, root.last().pose(), root.last().normal());
+        return cache.commit(t, renderer, pose);
+    }
+    private RerenderPoses.Template prepare(RerenderPoses cache, StaticMesh mesh, PoseStack root) {
+        return cache.prepare(model, dragon, mesh, root.last().pose(), root.last().normal());
     }
     private RerenderPoses.Miss rerender(RerenderPoses cache, StaticMesh mesh, PoseStack root, PoseSnapshot target) {
         cache.touch(model, dragon);
@@ -75,6 +78,14 @@ class RerenderPosesTest {
             assertTrue(base(cache, dragon, mesh, root, pose));
             cache.touch(new Object(), other);
             assertNull(rerender(cache, mesh, root, target));
+
+            // The previous owner of a model can have a template for a different model.
+            var otherModel = new Object();
+            cache.touch(otherModel, dragon);
+            var otherTemplate = cache.prepare(otherModel, dragon, mesh, root.last().pose(), root.last().normal());
+            assertTrue(cache.commit(otherTemplate, renderer, pose));
+            cache.touch(model, other);
+            assertNull(cache.reuse(renderer, dragon, otherModel, mesh, root.last().pose(), root.last().normal(), target, 0, 0, 0));
         }
     }
 
@@ -82,12 +93,12 @@ class RerenderPosesTest {
         var mesh = mesh(); var root = new PoseStack();
         try (var cache = new RerenderPoses(); var pose = capture(root); var target = new PoseSnapshot(2)) {
             cache.touch(model, dragon);
-            var nested = cache.prepare(model, dragon, mesh);
+            var nested = prepare(cache, mesh, root);
             cache.touch(model, other); cache.touch(model, dragon);   // a per-bone layer rendered another dragon
-            assertFalse(cache.commit(nested, renderer, root.last().pose(), root.last().normal(), pose));
-            var changed = cache.prepare(model, dragon, mesh);
+            assertFalse(cache.commit(nested, renderer, pose));
+            var changed = prepare(cache, mesh, root);
             mesh.order.get(0).setPosY(3);                                // bones moved after the traversal read them
-            assertFalse(cache.commit(changed, renderer, root.last().pose(), root.last().normal(), pose));
+            assertFalse(cache.commit(changed, renderer, pose));
             assertEquals(0, cache.size());
             assertEquals(RerenderPoses.Miss.NO_TEMPLATE, rerender(cache, mesh, root, target));
         }
@@ -103,10 +114,37 @@ class RerenderPosesTest {
             assertEquals(RerenderPoses.Miss.NO_TEMPLATE, rerender(cache, mesh, root, target));
             assertTrue(base(cache, dragon, mesh, root, pose));
             assertEquals(bytes, cache.bytes(), "idle template reused");
-            var abandoned = cache.prepare(model, dragon, mesh); cache.discard(abandoned);
+            var abandoned = prepare(cache, mesh, root); cache.discard(abandoned);
             assertEquals(1, cache.size());
             cache.close(); assertEquals(0, cache.bytes());
-            assertFalse(cache.commit(abandoned, renderer, root.last().pose(), root.last().normal(), pose), "closed templates are never committed");
+            assertFalse(cache.commit(abandoned, renderer, pose), "closed templates are never committed");
+        }
+    }
+
+    @Test void mixedModelSizesReuseTheirOwnStorageAcrossRenderOrderChanges() {
+        var small = mesh(); var large = mesh(); var root = new PoseStack();
+        large.order.add(new GeoBone(null, "tail", false, 0d, false, false));
+        try (var cache = new RerenderPoses()) {
+            var smallTemplate = prepare(cache, small, root);
+            var largeTemplate = prepare(cache, large, root);
+            cache.discard(smallTemplate);
+            cache.discard(largeTemplate);
+            long retained = cache.bytes();
+            assertSame(largeTemplate, prepare(cache, large, root));
+            assertSame(smallTemplate, prepare(cache, small, root));
+            assertEquals(retained, cache.bytes());
+        }
+    }
+
+    @Test void baseRootIsCopiedBeforeTraversal() {
+        var mesh = mesh(); var root = new PoseStack();
+        try (var cache = new RerenderPoses(); var pose = capture(root); var target = new PoseSnapshot(2)) {
+            cache.touch(model, dragon);
+            var template = prepare(cache, mesh, root);
+            root.translate(1, 2, 3);
+            assertTrue(cache.commit(template, renderer, pose));
+            assertEquals(RerenderPoses.Miss.ROOT, rerender(cache, mesh, root, target));
+            assertNull(rerender(cache, mesh, new PoseStack(), target));
         }
     }
 

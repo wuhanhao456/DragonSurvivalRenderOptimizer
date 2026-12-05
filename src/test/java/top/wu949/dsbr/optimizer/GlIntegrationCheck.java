@@ -99,7 +99,9 @@ public final class GlIntegrationCheck {
         // Odd/even quads exercise Iris's 54-byte two-byte alignment; hidden bones and flat wings included.
         for (int i = 0; i < 129; i++) {
             float z = random.nextFloat(); var positions = new Vector3f[]{new Vector3f(-1, -1, z), new Vector3f(1, -1, z), new Vector3f(1, 1, z), new Vector3f(-1, 1, z)};
-            mesh.quads.add(new StaticMesh.Quad(i % 3, positions, new Vector3f(0, 0, -1), new float[]{0, 0, 1, 0, 1, 1, 0, 1}, i % 2 == 0 ? 7 : 0));
+            // Fractional UVs exercise both halves of the Iris mid-texture floats.
+            float[] uv = {0.037f, 0.123f, 0.731f, 0.123f, 0.731f, 0.625f, 0.037f, 0.625f};
+            mesh.quads.add(new StaticMesh.Quad(i % 3, positions, new Vector3f(0, 0, -1), uv, i % 2 == 0 ? 7 : 0));
         }
         mesh.upload(); int poses = GL15.glGenBuffers(), output = GL15.glGenBuffers();
         try (var compute = new ComputeProgram(); var snapshot = new PoseSnapshot(3)) {
@@ -182,6 +184,7 @@ public final class GlIntegrationCheck {
     }
     private static void compare(ByteBuffer actual, ByteBuffer expected, int stride, StaticMesh mesh) {
         for (int v = 0; v < mesh.quads.size() * 4; v++) {
+            if (actual.get(v * stride + 35) != 0) throw new AssertionError("nonzero normal padding");
             if (mesh.quads.get(v / 4).bone() == 2) {
                 for (int b = 0; b < 16; b++) if (actual.get(v * stride + b) != 0) throw new AssertionError("hidden bone emitted position/colour");
                 continue;
