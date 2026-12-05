@@ -1,4 +1,4 @@
-# DSRO 0.2.3-beta.1 兼容边界
+# DSRO 0.2.3 兼容边界
 
 - Minecraft 1.21.1、Java 21、NeoForge 21.1.248。
 - 渲染模式只提供 `GPU` 与 `VANILLA`；`TEXTURES` 模式及命令已删除。旧配置值由 NeoForge 校正为默认 `GPU`，其余有效配置保留。GPU 能力不足、特殊材质或故障时的原 CPU 提交保护仍保留。
@@ -22,7 +22,7 @@
 
 旧同帧动画复用原型在 alpha.5 Unbound 短测中未命中，未进入发布源集或配置；0.2.1 使用单独的跨帧局部姿态缓存，未重新启用那个实验。记录见 `experiments/frame-animations`。
 
-测试版的单元测试、OpenGL 检查与配对短测见 `validation/0.2.3-beta.1`；最近一次完整功能验证仍是 `validation/0.2.1`；alpha.5 与 alpha.4 的历史证据保留。短测不替代完整兼容证明或三轮正式 Low 验收，未完成的范围会明确列出。
+0.2.3 正式 jar 的单元、OpenGL 和有界实机功能检查见 `validation/0.2.3`；原 beta 的配对短测保留在 `validation/0.2.3-beta.1`；最近一次完整功能验证仍是 `validation/0.2.1`；alpha.5 与 alpha.4 的历史证据保留。短测不替代完整兼容证明或三轮正式 Low 验收，未完成的范围会明确列出。
 
 资源重载的 Iris 天空无效纹理警告曾在 alpha.4 同场景复现，历史调用栈见 [最终运行记录](validation/alpha5/RUNTIME.md)。本 PR 清理释放后残留在 RenderSystem 的已删除采样器 ID：关闭自有纹理时解除匹配引用；Iris 重载后在世界绘制之前校验失效引用，直到加载遮罩结束，活纹理保持原样。不屏蔽 GL 错误或重建其他模组的纹理。具体对照结果与范围见 [本 PR 的验证记录](validation/pr1-20261205/result.json)。
 

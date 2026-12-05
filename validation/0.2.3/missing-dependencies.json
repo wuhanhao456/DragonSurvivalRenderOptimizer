@@ -1,0 +1,6 @@
+{
+  "compatibility": "versions=[dsbr=0.2.3]; texture=false; GPU=false; Iris=false; souls=false; lowEnd=false; rerenderReuse=false; NPC=absent (DS remains enabled); missing=[class DragonModel, class DragonArmorRenderLayer, class DragonGlowLayerRenderer, class DragonEditorHandler, class RenderingUtils, class SkinData]",
+  "scenario": "DS and Gecko absent; startup and cleanup remain usable",
+  "configuredMode": "GPU",
+  "pass": true
+}

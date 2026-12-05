@@ -16,7 +16,7 @@ alpha.3／alpha.2 的 Low 帧比较方法见 [LOW_FPS.md](LOW_FPS.md)。当前�
 
 ## 发布打包
 
-`python tools/package_release.py --build <构建目录>` 读取 `gradle.properties` 中的版本，不再写死版本号。正式版本默认要求 `validation/<版本>/` 下有针对同一 jar 的完整验收证据（`summary.json`、`runtime/result.json`、`benchmark/suite.json` 与 `gl-results.json`）。只有单元测试和 `gradlew glCheck` 结果时，可加 `--without-runtime-evidence` 打包，manifest 会记录 `releaseAcceptanceComplete: false` 和 `basicChecks`。预发布版本（版本号含 `-`）不要求正式证据；若 `validation/<版本>/gl-results.json` 存在，manifest 同样记录单元测试与 OpenGL 检查。
+`python tools/package_release.py --build <构建目录>` 读取 `gradle.properties` 中的版本，不再写死版本号。正式版本默认要求 `validation/<版本>/` 下有针对同一 jar 的完整验收证据（`summary.json`、`runtime/result.json`、`benchmark/suite.json` 与 `gl-results.json`）。未完成完整实机／性能验收时，可显式使用 `--without-runtime-evidence` 打包；manifest 保留 `releaseAcceptanceComplete: false` 和 `basicChecks`。若该版本存在 `runtime-smoke.json`，打包还会校验正式 jar 的 SHA-256、逐项结果和清理字节，记录有界实机检查与剩余限制，不将短测升级为完整验收。预发布版本（版本号含 `-`）不要求正式证据；若 `validation/<版本>/gl-results.json` 存在，manifest 同样记录单元测试与 OpenGL 检查。
 
 ## 重渲染姿态复用配对短测
 

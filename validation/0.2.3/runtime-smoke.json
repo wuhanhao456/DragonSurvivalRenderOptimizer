@@ -1,0 +1,54 @@
+{
+  "version": "0.2.3",
+  "jarSha256": "ed6f9d16b346a78daa83149d57b5780a1e52abb9343e3b129932d1026a553bc1",
+  "pass": true,
+  "date": "2026-12-05",
+  "timezone": "Europe/Berlin",
+  "javaTestsPassed": 43,
+  "pythonTestsPassed": 17,
+  "glResults": "gl-results.json",
+  "cases": [
+    {
+      "name": "default-gpu-preview",
+      "pass": true,
+      "jarSha256": "ed6f9d16b346a78daa83149d57b5780a1e52abb9343e3b129932d1026a553bc1",
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0,
+      "gpuPasses": 454,
+      "npcGpuPasses": 0,
+      "glErrors": 0,
+      "reloads": 0,
+      "deletedSamplerReferencesCleared": 0,
+      "fallbacks": {}
+    },
+    {
+      "name": "fullpack-iris-reloads",
+      "pass": true,
+      "jarSha256": "ed6f9d16b346a78daa83149d57b5780a1e52abb9343e3b129932d1026a553bc1",
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0,
+      "gpuPasses": 22888,
+      "npcGpuPasses": 13072,
+      "glErrors": 0,
+      "reloads": 3,
+      "deletedSamplerReferencesCleared": 3,
+      "fallbacks": {}
+    }
+  ],
+  "missingDependencyStartup": {
+    "pass": true,
+    "jarSha256": "ed6f9d16b346a78daa83149d57b5780a1e52abb9343e3b129932d1026a553bc1",
+    "path": "missing-dependencies.json"
+  },
+  "binaryPromotion": {
+    "comparedToJarSha256": "721b23a0c6d6a18d1c1fd08a6fbdb459f56daf6082698ec8d7ffc46d5e0eeb56",
+    "classFilesByteIdentical": true,
+    "onlyChangedEntry": "META-INF/neoforge.mods.toml"
+  },
+  "fullAcceptanceComplete": false,
+  "limitations": [
+    "Bounded in-game functional checks passed for this exact release jar; full performance/compatibility acceptance was not completed.",
+    "The previously observed 545 ms frame has no contemporaneous JFR and remains unexplained.",
+    "Existing modpack resource/animation/MountingBone data errors are not repaired by this rendering release."
+  ]
+}

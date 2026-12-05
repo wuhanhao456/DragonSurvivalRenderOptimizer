@@ -1,0 +1,142 @@
+{
+  "afterClearGpuBytes": 0,
+  "pass": true,
+  "reloads": 3,
+  "compatibility": "versions=[beloong=0.10.4, dragonsurvival=2.0.71, dsbr=0.2.3, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.4 NPC classes found; untested=[beloong=0.10.4]",
+  "stats": {
+    "totals": {
+      "ARMOR_CHECK_NANOS": 25160700,
+      "ARMOR_GENERATE_NANOS": 378000,
+      "COPY": 9,
+      "FRAME_CPU_NANOS": 15053111700,
+      "GENERATED": 6,
+      "GPU_BATCH_CPU_NANOS": 1274479400,
+      "GPU_DRAW_CALLS": 16352,
+      "GPU_DRAW_CPU_NANOS": 1129272600,
+      "GPU_PASS": 22888,
+      "GPU_POSE_CAPTURE_NANOS": 1165724200,
+      "GPU_VERTEX_COUNT": 272790784,
+      "HIT": 13085,
+      "NPC_GPU_DRAW_CALLS": 6536,
+      "NPC_GPU_PASS": 13072,
+      "NPC_GPU_POSE_CAPTURE_NANOS": 815766700,
+      "PLAYER_GPU_DRAW_CALLS": 9816,
+      "PLAYER_GPU_PASS": 9816,
+      "PLAYER_GPU_POSE_CAPTURE_NANOS": 352334600,
+      "POSE_GPU_REUSED": 6544,
+      "POSE_PASS_BYTES": 157056,
+      "POSE_UPLOAD": 9808,
+      "POSE_UPLOAD_BYTES": 519690240,
+      "RELEASE": 9,
+      "RELOAD_DELETED_SHADER_SAMPLERS": 3,
+      "RERENDER_POSE_REUSED": 6544,
+      "SKIN_CHECK_NANOS": 7438300,
+      "SKIN_GENERATE_NANOS": 2659600
+    },
+    "peaks": {
+      "GPU_RESOURCE_BYTES": 13240656,
+      "TEXTURE_RESOURCE_BYTES": 5242880
+    },
+    "fallbacks": {},
+    "attribution": {
+      "entity": {
+        "GPU_PASS": 19616
+      },
+      "glow/entity": {
+        "GPU_PASS": 3272
+      }
+    },
+    "dirtyTraces": [],
+    "longFrames": [
+      {
+        "observedAtEpochMs": 1796462389088,
+        "frame": 337,
+        "intervalMs": 358.3346
+      },
+      {
+        "observedAtEpochMs": 1796462389591,
+        "frame": 356,
+        "intervalMs": 105.4179
+      },
+      {
+        "observedAtEpochMs": 1796462389735,
+        "frame": 359,
+        "intervalMs": 116.3188
+      },
+      {
+        "observedAtEpochMs": 1796462390515,
+        "frame": 387,
+        "intervalMs": 338.7756
+      },
+      {
+        "observedAtEpochMs": 1796462394737,
+        "frame": 827,
+        "intervalMs": 108.6547
+      },
+      {
+        "observedAtEpochMs": 1796462396756,
+        "frame": 1040,
+        "intervalMs": 219.6357
+      },
+      {
+        "observedAtEpochMs": 1796462401250,
+        "frame": 1125,
+        "intervalMs": 3643.9368
+      },
+      {
+        "observedAtEpochMs": 1796462401353,
+        "frame": 1126,
+        "intervalMs": 102.6343
+      },
+      {
+        "observedAtEpochMs": 1796462404272,
+        "frame": 1429,
+        "intervalMs": 361.8162
+      },
+      {
+        "observedAtEpochMs": 1796462404681,
+        "frame": 1439,
+        "intervalMs": 179.9009
+      },
+      {
+        "observedAtEpochMs": 1796462406124,
+        "frame": 1461,
+        "intervalMs": 913.7098
+      },
+      {
+        "observedAtEpochMs": 1796462416439,
+        "frame": 2204,
+        "intervalMs": 3445.5813
+      },
+      {
+        "observedAtEpochMs": 1796462419434,
+        "frame": 2495,
+        "intervalMs": 352.58
+      },
+      {
+        "observedAtEpochMs": 1796462419987,
+        "frame": 2520,
+        "intervalMs": 133.0431
+      },
+      {
+        "observedAtEpochMs": 1796462425328,
+        "frame": 3066,
+        "intervalMs": 100.8857
+      },
+      {
+        "observedAtEpochMs": 1796462430650,
+        "frame": 3278,
+        "intervalMs": 3472.364
+      }
+    ],
+    "frameSamples": 3278,
+    "quantileSamples": 3278,
+    "frameTimeMs": {
+      "p99": 61.9487,
+      "p999": 913.7098,
+      "p50": 8.3857,
+      "p95": 12.3066
+    }
+  },
+  "afterClearTextureBytes": 0
+}

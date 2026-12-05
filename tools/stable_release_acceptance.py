@@ -32,6 +32,28 @@ def unit_tests(build: Path):
     return totals
 
 
+def runtime_smoke_checks(evidence: Path, candidate_hash: str, version: str):
+    """Optional bounded runtime evidence; this never grants full stable acceptance."""
+    path = evidence / 'runtime-smoke.json'
+    if not path.is_file():
+        return None
+    result = json.loads(path.read_text(encoding='utf-8'))
+    if result.get('version') != version or result.get('jarSha256') != candidate_hash:
+        raise ValueError('Runtime smoke evidence does not identify this candidate')
+    cases = result.get('cases', [])
+    if result.get('pass') is not True or not cases:
+        raise ValueError('Runtime smoke checks incomplete or failed')
+    for case in cases:
+        if case.get('pass') is not True or case.get('jarSha256') != candidate_hash:
+            raise ValueError('Runtime smoke case failed or used a different jar')
+        if any(case.get(key) != 0 for key in ('afterClearGpuBytes', 'afterClearTextureBytes')):
+            raise ValueError('Runtime smoke cleanup incomplete')
+    limitations = result.get('limitations')
+    if not isinstance(limitations, list) or not limitations or any(not isinstance(item, str) for item in limitations):
+        raise ValueError('Runtime smoke limitations must be recorded')
+    return result
+
+
 def validate(evidence: Path, candidate_hash: str, version: str):
     """Full stable acceptance: functional runtime checks, paired suite and visual review for this exact jar."""
     summary_path = evidence / 'summary.json'

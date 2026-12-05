@@ -4,7 +4,7 @@ from artifact_name import artifact_name
 
 project = pathlib.Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser(); p.add_argument('--build', type=pathlib.Path, default=pathlib.Path(os.environ['LOCALAPPDATA']) / 'Temp/DSBR-build'); p.add_argument('--incomplete-prerelease',action='store_true',help='Package a clearly labelled test build after the user stops remaining runtime tests')
-p.add_argument('--without-runtime-evidence', action='store_true', help='Stable version with unit and OpenGL checks only; recorded as releaseAcceptanceComplete=false'); a = p.parse_args()
+p.add_argument('--without-runtime-evidence', action='store_true', help='Stable version without full runtime/performance acceptance; records basic checks and optional bounded smoke evidence, with releaseAcceptanceComplete=false'); a = p.parse_args()
 dist = project / 'dist'; dist.mkdir(exist_ok=True)
 version = next(x.split('=', 1)[1] for x in (project / 'gradle.properties').read_text().splitlines() if x.startswith('mod_version='))
 name = artifact_name(project)
@@ -14,16 +14,18 @@ formal = False
 single_round = None
 stable_evidence = None
 basic_checks = None
+runtime_smoke = None
 prerelease = "-" in version
 if a.incomplete_prerelease and not prerelease:
     raise ValueError("Incomplete evidence cannot be packaged as a stable release")
 if a.without_runtime_evidence and prerelease:
     raise ValueError("--without-runtime-evidence is for stable version numbers; prereleases use their own evidence rules")
 if not prerelease:
-    from stable_release_acceptance import validate, gl_checks, unit_tests
+    from stable_release_acceptance import validate, gl_checks, unit_tests, runtime_smoke_checks
     candidate_hash = hashlib.sha256((a.build / "libs" / (name + ".jar")).read_bytes()).hexdigest()
     if a.without_runtime_evidence:
         basic_checks = {'unitTests': unit_tests(a.build), 'openGL': gl_checks(evidence_dir), 'openGLPath': evidence_path + '/gl-results.json'}
+        runtime_smoke = runtime_smoke_checks(evidence_dir, candidate_hash, version)
     else:
         stable_evidence = validate(evidence_dir, candidate_hash, version)
 elif (evidence_dir / 'gl-results.json').is_file():
@@ -80,6 +82,9 @@ if basic_checks is not None:
     manifest['basicChecks'] = basic_checks
     manifest['knownLimitations'] = (['Test build: beyond unit and OpenGL checks, only the short runs archived under ' + evidence_path + ' were made; no formal acceptance.']
                                     if prerelease else ['No in-game functional or performance acceptance was run for this version.'])
+if runtime_smoke is not None:
+    manifest['runtimeSmoke'] = {'pass': True, 'path': evidence_path + '/runtime-smoke.json', 'cases': len(runtime_smoke['cases'])}
+    manifest['knownLimitations'] = runtime_smoke['limitations']
 if single_round is not None:
     manifest['singleRoundEvidence'] = {'path': 'validation/alpha4/summary.json', 'pass': single_round['pass'],
                                      'complete': single_round['singleRoundComplete'], 'repetitions': 1,
@@ -96,5 +101,5 @@ for file in sorted(dist.glob(name + '*')):
     manifest['artifacts'].append({'name': file.name, 'bytes': file.stat().st_size, 'sha256': hashlib.sha256(file.read_bytes()).hexdigest()})
 (dist / 'build-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
 print(json.dumps({'name': manifest['name'], 'version': version, 'prerelease': manifest['prerelease'],
-                  'formalAcceptanceComplete': formal, 'startupSmokePassed': manifest.get('startupSmoke', {}).get('pass'),
+                  'formalAcceptanceComplete': formal, 'startupSmokePassed': manifest.get('startupSmoke', manifest.get('runtimeSmoke', {})).get('pass'),
                   'artifacts': manifest['artifacts']}, ensure_ascii=True, indent=2))
