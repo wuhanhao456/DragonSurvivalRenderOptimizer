@@ -112,6 +112,10 @@ public final class GpuComposedTexture extends DynamicTexture {
             cpu.close();
             cpu = null;
         }
+        // glDeleteTextures unbinds driver state, but RenderSystem keeps its own sampler IDs.
+        // Iris's next sky draw binds those IDs through DSA, which rejects a deleted name.
+        // Only detach this owned texture; leave other samplers and their owners untouched.
+        top.wu949.dsbr.optimizer.compat.ShaderTextureState.detach(getId());
         releaseId();
     }
 

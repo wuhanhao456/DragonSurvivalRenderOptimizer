@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Europe/Berlin",
+  "sourceParent": "cb62f112ba48b48b7774acef3cc76881f1e6fc4a",
+  "clientJarSha256": "721b23a0c6d6a18d1c1fd08a6fbdb459f56daf6082698ec8d7ffc46d5e0eeb56",
+  "javaTestsPassed": 43,
+  "pythonTestsPassed": 15,
+  "glResults": "gl-results.json",
+  "runtimeCases": {
+    "candidate-plain": {
+      "jarSha256": "721b23a0c6d6a18d1c1fd08a6fbdb459f56daf6082698ec8d7ffc46d5e0eeb56",
+      "pass": true,
+      "reloads": null,
+      "glErrors": 0,
+      "deletedSamplerReferencesCleared": 0,
+      "gpuPasses": 458,
+      "npcGpuPasses": 0,
+      "fallbacks": {},
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0
+    },
+    "candidate-iris-minimal": {
+      "jarSha256": "721b23a0c6d6a18d1c1fd08a6fbdb459f56daf6082698ec8d7ffc46d5e0eeb56",
+      "pass": true,
+      "reloads": 3,
+      "glErrors": 0,
+      "deletedSamplerReferencesCleared": 0,
+      "gpuPasses": 7005,
+      "npcGpuPasses": 0,
+      "fallbacks": {},
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0
+    },
+    "baseline-iris-minimal": {
+      "jarSha256": "7ca223e48785b8e0ec8abc551872d4637d66c24d3cd7c474c098f58bf62954fc",
+      "pass": true,
+      "reloads": 3,
+      "glErrors": 0,
+      "deletedSamplerReferencesCleared": 0,
+      "gpuPasses": 7026,
+      "npcGpuPasses": 0,
+      "fallbacks": {},
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0
+    },
+    "candidate-fullpack": {
+      "jarSha256": "721b23a0c6d6a18d1c1fd08a6fbdb459f56daf6082698ec8d7ffc46d5e0eeb56",
+      "pass": true,
+      "reloads": 3,
+      "glErrors": 0,
+      "deletedSamplerReferencesCleared": 3,
+      "gpuPasses": 28317,
+      "npcGpuPasses": 16170,
+      "fallbacks": {},
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0
+    },
+    "baseline-fullpack": {
+      "jarSha256": "7ca223e48785b8e0ec8abc551872d4637d66c24d3cd7c474c098f58bf62954fc",
+      "pass": false,
+      "reloads": 3,
+      "glErrors": 3,
+      "deletedSamplerReferencesCleared": 0,
+      "gpuPasses": 26706,
+      "npcGpuPasses": 15252,
+      "fallbacks": {},
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0
+    }
+  },
+  "oldTextureClassNegativeControl": {
+    "expectedFailure": "deleted texture retained in shader sampler 0",
+    "observedExpectedFailure": true
+  },
+  "baselineErrorCallSites": [
+    "at MC-BOOTSTRAP/org.lwjgl.opengl@3.3.3+5/org.lwjgl.opengl.GL45C.glBindTextureUnit(Native Method)",
+    "at TRANSFORMER/iris@1.8.14-beta.1+mc1.21.1/net.irisshaders.iris.gl.IrisRenderSystem$DSAARB.bindTextureToUnit(IrisRenderSystem.java:555)",
+    "at TRANSFORMER/iris@1.8.14-beta.1+mc1.21.1/net.irisshaders.iris.pipeline.programs.ExtendedShader.setupTextures(ExtendedShader.java:150)",
+    "at TRANSFORMER/iris@1.8.14-beta.1+mc1.21.1/net.irisshaders.iris.pathways.HorizonRenderer.renderHorizon(HorizonRenderer.java:164)",
+    "at TRANSFORMER/iris@1.8.14-beta.1+mc1.21.1/net.irisshaders.iris.pipeline.IrisRenderingPipeline.beginLevelRendering(IrisRenderingPipeline.java:1011)"
+  ],
+  "scope": "Isolated offline clients; fullpack uses a copy of the current BeLoong 1.4 pack, Unbound r5.9, current player and four Mo/Dihuang NPCs, three resource reloads. These are functional checks, not FPS benchmarks.",
+  "unresolved": [
+    "The previously observed 545 ms frame has no contemporaneous JFR. Its cause is still unknown; longFrames records future slow intervals and timestamps.",
+    "Pre-existing pack resource/animation/MountingBone errors are not repaired by this rendering patch."
+  ],
+  "limitations": [
+    "Minimal Iris runs did not reproduce the warning with either jar. Fullpack baseline reproduces it three times; the patched run clears three invalid sampler references and records no GL errors.",
+    "No claim of broader shader/driver coverage or formal long-duration performance acceptance."
+  ]
+}

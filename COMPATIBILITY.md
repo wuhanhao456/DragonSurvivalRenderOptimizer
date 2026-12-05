@@ -1,6 +1,7 @@
 # DSRO 0.2.3-beta.1 兼容边界
 
 - Minecraft 1.21.1、Java 21、NeoForge 21.1.248。
+- 渲染模式只提供 `GPU` 与 `VANILLA`；`TEXTURES` 模式及命令已删除。旧配置值由 NeoForge 校正为默认 `GPU`，其余有效配置保留。GPU 能力不足、特殊材质或故障时的原 CPU 提交保护仍保留。
 - 不锁定任何模组版本。验证版本为 Dragon Survival 2.0.71、GeckoLib 4.9.3、Iris 1.8.14-beta.1+mc1.21.1、Sodium 0.8.13+mc1.21.1、Core 0.10.1；其他版本在状态与日志中标为 `untested`。
 - 每组 Mixin（纹理、龙魂、低端支持、GPU、Iris）启动前检查目标方法签名、Shadow/Accessor 字段，以及 `@Redirect`/`@WrapOperation` 所需的方法内调用点；任一不符时只停用该组，并在 `/dsbr` 状态的 `missing=` 中列出缺失项。
 - 龙魂另行检查 DS `DragonSoulRenderer` 方法及其中的假玩家与动画查询调用；普通玩家优化不依赖龙魂路径。
@@ -11,7 +12,7 @@
 - 物品栏与界面预览保持原 CPU 几何。需排序的透明材质、特殊消费器和自定义立方体几何保持原提交路径。
 - 玩家、龙魂和 NPC 批次合并同一缓冲源与材质内渲染器类型、网格、顶点布局、Iris 属性和发光状态都相同的命令，中间夹着其他模型也会合并；队列只含不透明与加法发光材质，顺序不影响结果。不跨实体/阴影阶段。前 64 批及之后每 256 批检查一次 GL 错误。每条命令独占姿态直到绘制或丢弃，各实例光照、覆盖值、缩放和朝向独立。
 - 重渲染姿态复用（`reuseRerenderPoses`，默认开启）只用于 DS 自己的 `DragonRenderer`（玩家与龙魂），不用于 NPC 或其他 GeckoLib 渲染器。DS 的发光层和盔甲层以 `isReRender=true` 在同一帧再次调用 `actuallyRender`；复用要求同一渲染器、实体和模型，根矩阵逐位相同，每根骨骼的旋转、位移、缩放、枢轴和隐藏标志逐位相同，且基础通道的全部骨骼都走 GPU 捕获、颜色／光照／覆盖值一致。任一不符就照常遍历。复用时跳过 GeckoLib 的骨骼遍历，只保留 `updateAnimatedTextureFrame`。启动时检查 `GeoRenderer.actuallyRender` 除遍历外没有其他调用、DS 两个渲染层仍以重渲染方式调用；不符时只关闭复用（状态显示 `rerenderReuse=false`）。其他模组若在重渲染的骨骼遍历中注入逐骨逻辑，可关闭此项。模板只在一次世界渲染内有效，计入网格预算。
-- 骨骼姿态按批次打包，一次 `glBufferData` 上传；继续 orphan 工作缓冲，不使用 persistent mapping 或新的本地库。CPU 回退仅在标准 Gecko 几何路径复用临时矩阵和向量，特殊消费器继续收到原来的顶点调用。临时存储可重入，计入预算并在清理时释放。
+- 同帧的本体、发光与盔甲共享不可变骨骼快照和矩阵上传，各通道另传颜色／光照／覆盖值；共享 SSBO 每帧 orphan，后续分配以不重叠的 `glMapBufferRange` 写入。容量不足仍按批次使用普通 `glBufferData` 上传。没有 persistent mapping 或新的本地库。CPU 回退仅在标准 Gecko 几何路径复用临时矩阵和向量，特殊消费器继续收到原来的顶点调用。临时存储可重入，计入预算并在清理时释放。
 - NPC 网格解析异常只隔离对应渲染器；共享 GL 能力、shader 或驱动故障仍使用统一 GPU 回退。纹理优化独立保留。
 - 模式切换、资源重载、退出世界与断线统一清理。严重 GPU 故障停用本次会话的 GPU，计算故障回放已保存姿态；修复后重启。
 - 发现独立 `beloong_render_optimizer` 时关闭集成补丁，避免重复注入。
@@ -23,4 +24,6 @@
 
 测试版的单元测试、OpenGL 检查与配对短测见 `validation/0.2.3-beta.1`；最近一次完整功能验证仍是 `validation/0.2.1`；alpha.5 与 alpha.4 的历史证据保留。短测不替代完整兼容证明或三轮正式 Low 验收，未完成的范围会明确列出。
 
-资源重载的 Iris 天空无效纹理警告已在 alpha.4 同场景复现，本轮未修复；具体调用栈及未穷尽范围见 [最终运行记录](validation/alpha5/RUNTIME.md)。
+资源重载的 Iris 天空无效纹理警告曾在 alpha.4 同场景复现，历史调用栈见 [最终运行记录](validation/alpha5/RUNTIME.md)。本 PR 清理释放后残留在 RenderSystem 的已删除采样器 ID：关闭自有纹理时解除匹配引用；Iris 重载后在世界绘制之前校验失效引用，直到加载遮罩结束，活纹理保持原样。不屏蔽 GL 错误或重建其他模组的纹理。具体对照结果与范围见 [本 PR 的验证记录](validation/pr1-20261205/result.json)。
+
+逐骨 CPU/GPU 计时和 `*_CPU_BONE` 归因只在 `detailedDiagnostics` 开启时记录；默认回退保留原顶点调用，不执行逐骨计时。缺少这些诊断键不代表没有 CPU 提交。`longFrames` 只保留最近 32 个 ≥100 ms 帧间隔及观测时刻，便于关联 JFR／GC 或重载日志；它不是卡顿原因判定。

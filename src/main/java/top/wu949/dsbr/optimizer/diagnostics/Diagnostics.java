@@ -37,6 +37,7 @@ public final class Diagnostics {
     private final Map<String, Map<String, Long>> attributed = new LinkedHashMap<>();
     private final Map<String, String> reasons = new LinkedHashMap<>();
     private final Deque<String> traces = new ArrayDeque<>();
+    private final Deque<Map<String, Object>> longFrames = new ArrayDeque<>();
     private final double[] frames = new double[100000];
     private long frameCount;
     private boolean detailed;
@@ -87,6 +88,10 @@ public final class Diagnostics {
     /** Reservoir sample: quantiles stay bounded while the frame denominator stays exact. */
     public synchronized void frame(double milliseconds) {
         long index = frameCount++;
+        if (milliseconds >= 100) {
+            if (longFrames.size() == 32) longFrames.removeFirst();
+            longFrames.addLast(Map.of("frame", frameCount, "intervalMs", milliseconds, "observedAtEpochMs", System.currentTimeMillis()));
+        }
         if (index >= frames.length) index = ThreadLocalRandom.current().nextLong(frameCount);
         if (index < frames.length) frames[(int) index] = milliseconds;
     }
@@ -106,6 +111,7 @@ public final class Diagnostics {
         out.put("fallbacks", new TreeMap<>(reasons));
         out.put("attribution", owners);
         out.put("dirtyTraces", List.copyOf(traces));
+        out.put("longFrames", List.copyOf(longFrames));
         out.put("frameSamples", frameCount);
         out.put("quantileSamples", sorted.length);
         if (sorted.length > 0) {
@@ -123,6 +129,7 @@ public final class Diagnostics {
         peaks.clear();
         attributed.clear();
         traces.clear();
+        longFrames.clear();
         frameCount = 0;
     }
 

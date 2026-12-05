@@ -1,7 +1,7 @@
 {
   "dsbr.configuration.title": "DSRO Render Optimization",
   "dsbr.configuration.mode": "Rendering mode",
-  "dsbr.configuration.mode.tooltip": "GPU includes texture optimization and animated dragon soul batching. TEXTURES only caches textures. VANILLA uses the original renderer. Unsupported paths fall back automatically.",
+  "dsbr.configuration.mode.tooltip": "GPU includes texture optimization and animated dragon soul batching. VANILLA uses the original renderer. Unsupported paths fall back automatically.",
   "dsbr.configuration.textureBudgetMiB": "Texture budget (MiB)",
   "dsbr.configuration.textureBudgetMiB.tooltip": "Soft texture cache budget. Textures used by this frame remain protected.",
   "dsbr.configuration.meshBudgetMiB": "Geometry budget (MiB)",
@@ -19,7 +19,6 @@
   "dsbr.configuration.reuseRerenderPoses": "Reuse re-render poses",
   "dsbr.configuration.reuseRerenderPoses.tooltip": "GPU mode: DS glow and armor layers draw the dragon again in the same frame. Reuse its bone matrices instead of walking the skeleton again; only exact matches are reused.",
   "dsbr.configuration.mode.GPU": "GPU + textures",
-  "dsbr.configuration.mode.TEXTURES": "Textures only",
   "dsbr.configuration.mode.VANILLA": "Original renderer",
   "dsbr.configuration.lowEndGpuSupport": "Low-end graphics support",
   "dsbr.configuration.lowEndGpuSupport.tooltip": "Keep current models; hide soul models, use base skins, remove glow, armor and backpack cosmetics. Animations update at 5 Hz within 32 blocks and hold farther away. Works with CPU fallback; disable to restore."

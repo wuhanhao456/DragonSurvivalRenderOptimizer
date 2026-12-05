@@ -6,22 +6,22 @@
 
 ## 配置与操作
 
-NeoForge 模组配置界面只有一份有效配置：`config/dsbr-optimizer-client.toml`。十项设置均有中英文说明，旧配置键和值继续有效：
+NeoForge 模组配置界面只有一份有效配置：`config/dsbr-optimizer-client.toml`。设置均有中英文说明；旧 `mode = "TEXTURES"` 由 NeoForge 校正为默认 `GPU`，其余有效配置保留：
 
 | 设置 | 默认值 | 用途 |
 | --- | --- | --- |
-| `mode` | `GPU` | GPU 与纹理优化；`TEXTURES` 仅纹理缓存；`VANILLA` 原版渲染 |
+| `mode` | `GPU` | GPU 与纹理优化；`VANILLA` 原版渲染 |
 | `textureBudgetMiB` | 64 | 纹理缓存软预算，当前帧在用纹理受保护 |
 | `meshBudgetMiB` | 128 | 网格、独立姿态和 GPU 工作缓冲预算 |
 | `unusedTextureSeconds` | 30 | 闲置纹理保留时长，预算可能提前触发清理 |
 | `traceDirtyFlags` | false | 最多 32 条皮肤失效调用栈，仅排查时开启 |
-| `detailedDiagnostics` | false | 玩家和纹理归因，仅排查时开启 |
+| `detailedDiagnostics` | false | 逐骨 CPU/GPU 计时及玩家、纹理归因，仅排查时开启 |
 | `beloongNpcGpu` | true | GPU 模式下启用已验证的可选 NPC 适配，缺少 Core 时自然不生效 |
 | `reuseCpuVertexScratch` | true | GPU 模式或低端支持下复用标准 CPU 回退的临时矩阵和向量，包括物品栏 |
 | `reuseRerenderPoses` | true | GPU 模式下，DS 发光层和盔甲层在同一帧重渲染龙模型时复用已算好的骨骼矩阵，只在完全一致时复用（0.2.3-beta.1 新增） |
 | `lowEndGpuSupport` | false | 低端显卡支持；削减外观和动画成本，独立于 `mode` |
 
-`/dsbr` 显示启用状态与兼容检测；`vanilla`、`textures`、`gpu` 切换模式；`stats`、`reset`、`export` 查看、重置、导出统计。命令只有 `/dsbr`（旧 `/beloongrender` 别名已移除）；游戏内基准命令已移除，性能测试流程见 [BENCHMARK.md](BENCHMARK.md)。切换到当前环境无法完全支持的模式时，命令会说明原因。不支持的能力、材质、几何或消费器继续原 CPU 路径；物品栏预览保持 CPU 几何提交。
+`/dsbr` 显示启用状态与兼容检测；`vanilla`、`gpu` 切换模式；`stats`、`reset`、`export` 查看、重置、导出统计。命令只有 `/dsbr`（旧 `/beloongrender` 别名已移除）；游戏内基准命令已移除，性能测试流程见 [BENCHMARK.md](BENCHMARK.md)。切换到当前环境无法完全支持的模式时，命令会说明原因。不支持的能力、材质、几何或消费器继续原 CPU 路径；物品栏预览保持 CPU 几何提交。
 
 ## 低端显卡支持
 

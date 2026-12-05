@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class OptimizerConfig {
     public enum Mode implements net.neoforged.neoforge.common.TranslatableEnum {
-        VANILLA, TEXTURES, GPU;
+        VANILLA, GPU;
         @Override public net.minecraft.network.chat.Component getTranslatedName() { return net.minecraft.network.chat.Component.translatable("dsbr.configuration.mode." + name()); }
     }
     public static final ModConfigSpec SPEC;
@@ -13,7 +13,7 @@ public final class OptimizerConfig {
     public static final ModConfigSpec.BooleanValue DIRTY_TRACES, DETAILED_DIAGNOSTICS, NPC_GPU, CPU_SCRATCH, REUSE_RERENDER_POSES, LOW_END;
     static {
         var b = new ModConfigSpec.Builder();
-        MODE = b.translation("dsbr.configuration.mode").comment("GPU: textures and GPU geometry, including dragon souls. TEXTURES: texture cache only. VANILLA: original DS rendering. Unsupported paths fall back automatically.").defineEnum("mode", Mode.GPU);
+        MODE = b.translation("dsbr.configuration.mode").comment("GPU: textures and GPU geometry, including dragon souls. VANILLA: original DS rendering. Unsupported paths fall back automatically.").defineEnum("mode", Mode.GPU);
         TEXTURE_MIB = b.translation("dsbr.configuration.textureBudgetMiB").comment("Texture cache soft budget in MiB; textures used by the current frame remain protected.").defineInRange("textureBudgetMiB", 64, 8, 1024);
         MESH_MIB = b.translation("dsbr.configuration.meshBudgetMiB").comment("GPU geometry, retained poses and working buffer budget in MiB.").defineInRange("meshBudgetMiB", 128, 8, 2048);
         RETENTION_SECONDS = b.translation("dsbr.configuration.unusedTextureSeconds").comment("Retain unused textures for this many seconds; budgets may evict them sooner.").defineInRange("unusedTextureSeconds", 30, 1, 600);

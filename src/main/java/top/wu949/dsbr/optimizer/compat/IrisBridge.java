@@ -11,6 +11,18 @@ public final class IrisBridge {
     private static Field level;
     private static Object state, api;
     private static boolean initialized;
+    private static boolean checkReloadedSamplers;
+    public static void reloaded() { checkReloadedSamplers = true; }
+    public static void prepareWorld() {
+        if (!checkReloadedSamplers) return;
+        if (OptimizerMixinPlugin.irisCompatible) {
+            int cleared = ShaderTextureState.clearDeleted();
+            if (cleared > 0) top.wu949.dsbr.optimizer.diagnostics.Diagnostics.INSTANCE.add("RELOAD_DELETED_SHADER_SAMPLERS", cleared);
+        }
+        // A world can render behind the fading loading overlay. Keep guarding those frames
+        // while other reload listeners may still delete textures, then leave the hot path.
+        checkReloadedSamplers = net.minecraft.client.Minecraft.getInstance().getOverlay() != null;
+    }
     public static Attributes capture(VertexConsumer consumer) throws ReflectiveOperationException {
         if (!OptimizerMixinPlugin.irisCompatible) return new Attributes(DefaultVertexFormat.NEW_ENTITY, 0, 0, 0, false, false);
         initialize();

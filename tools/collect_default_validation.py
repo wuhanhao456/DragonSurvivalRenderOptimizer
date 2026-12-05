@@ -23,7 +23,7 @@ for label, directory in (('plain', a.plain), ('iris', a.iris)):
     for source, target in (('probe-result.json', label + '-result.json'), ('default-gpu.json', label + '-stats.json')):
         shutil.copyfile(directory / source, out / target)
     previews = {}
-    for mode in ('vanilla', 'textures', 'gpu'):
+    for mode in ('vanilla', 'gpu'):
         name = 'inventory-' + mode
         if not (directory / (name + '.json')).is_file(): continue
         gui = read(directory / (name + '.json'))

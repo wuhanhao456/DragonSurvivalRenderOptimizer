@@ -29,6 +29,8 @@ public final class GlIntegrationCheck {
         results.put("vendor", GL11.glGetString(GL11.GL_VENDOR)); results.put("renderer", GL11.glGetString(GL11.GL_RENDERER)); results.put("version", GL11.glGetString(GL11.GL_VERSION));
         try {
             textureCheck(); results.put("gpuTextureCopyAndLazyReadback", "pass");
+            deletedTextureCheck(); results.put("deletedTextureRemovedFromShaderSamplers", "pass");
+            reloadSamplerCheck(); results.put("reloadDeletedSamplersClearedWithoutChangingLiveTextures", "pass");
             shaderCheck(); results.put("computeVanillaAndIris54ByteOutput", "pass"); results.put("threeIndependentAnimatedInstances", "pass"); results.put("rerenderPoseReuseMatchesFreshCapture", "pass");
             bindingCheck(); results.put("batchBindingsRestoredAfterException", "pass");
             int error = GL11.glGetError(); if (error != GL11.GL_NO_ERROR) throw new AssertionError("GL error " + error);
@@ -85,6 +87,57 @@ public final class GlIntegrationCheck {
             for (int i = 0; i < 4; i++) GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, i, 0);
             GL30.glBindVertexArray(0); GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, 0); GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, 0);
             GL15.glDeleteBuffers(original); GL15.glDeleteBuffers(changed); GL30.glDeleteVertexArrays(vao); GL30.glDeleteVertexArrays(changedVao);
+        }
+    }
+    private static void deletedTextureCheck() {
+        int[] previous = new int[12];
+        for (int i = 0; i < previous.length; i++) previous[i] = RenderSystem.getShaderTexture(i);
+        var target = new TextureTarget(4, 4, false, false);
+        var texture = new GpuComposedTexture();
+        int id = texture.getId(), unrelated = target.getColorTextureId();
+        try {
+            // Same RenderSystem sampler IDs consumed by Iris ExtendedShader.setupTextures.
+            RenderSystem.setShaderTexture(0, id);
+            RenderSystem.setShaderTexture(1, unrelated);
+            RenderSystem.setShaderTexture(2, id);
+            RenderSystem.setShaderTexture(11, id);
+            texture.close(); texture.close();
+            if (GL11.glIsTexture(id)) throw new AssertionError("closed texture still allocated");
+            for (int i : new int[]{0, 2, 11}) if (RenderSystem.getShaderTexture(i) != 0)
+                throw new AssertionError("deleted texture retained in shader sampler " + i);
+            if (RenderSystem.getShaderTexture(1) != unrelated) throw new AssertionError("unrelated shader sampler changed");
+            if (GL.getCapabilities().OpenGL45 || GL.getCapabilities().GL_ARB_direct_state_access) {
+                // This was GL_INVALID_OPERATION before close detached the deleted texture.
+                for (int i = 0; i < 3; i++) GL45.glBindTextureUnit(i, RenderSystem.getShaderTexture(i));
+                if (GL11.glGetError() != GL11.GL_NO_ERROR) throw new AssertionError("DSA sampler bind failed after texture deletion");
+            }
+        } finally {
+            texture.close(); target.destroyBuffers();
+            for (int i = 0; i < previous.length; i++) RenderSystem.setShaderTexture(i, previous[i]);
+        }
+    }
+    private static void reloadSamplerCheck() {
+        int[] previous = new int[12];
+        for (int i = 0; i < previous.length; i++) previous[i] = RenderSystem.getShaderTexture(i);
+        var target = new TextureTarget(4, 4, false, false);
+        int deleted = GL11.glGenTextures();
+        try {
+            GL11.glBindTexture(GL11.GL_TEXTURE_2D, deleted);
+            RenderSystem.setShaderTexture(0, deleted);
+            RenderSystem.setShaderTexture(1, target.getColorTextureId());
+            RenderSystem.setShaderTexture(2, deleted);
+            GL11.glDeleteTextures(deleted); // Reload listeners can delete textures owned outside DSRO.
+            if (top.wu949.dsbr.optimizer.compat.ShaderTextureState.clearDeleted() != 2)
+                throw new AssertionError("reload failed to clear exactly the deleted samplers");
+            if (RenderSystem.getShaderTexture(0) != 0 || RenderSystem.getShaderTexture(2) != 0
+                    || RenderSystem.getShaderTexture(1) != target.getColorTextureId()) throw new AssertionError("reload changed live sampler state");
+            if (top.wu949.dsbr.optimizer.compat.ShaderTextureState.clearDeleted() != 0) throw new AssertionError("sampler cleanup not idempotent");
+            if (GL.getCapabilities().OpenGL45 || GL.getCapabilities().GL_ARB_direct_state_access)
+                for (int unit = 0; unit < 3; unit++) GL45.glBindTextureUnit(unit, RenderSystem.getShaderTexture(unit));
+            if (GL11.glGetError() != GL11.GL_NO_ERROR) throw new AssertionError("DSA bind failed after reload sampler cleanup");
+        } finally {
+            target.destroyBuffers();
+            for (int i = 0; i < previous.length; i++) RenderSystem.setShaderTexture(i, previous[i]);
         }
     }
     private static VertexFormat irisFormat() {

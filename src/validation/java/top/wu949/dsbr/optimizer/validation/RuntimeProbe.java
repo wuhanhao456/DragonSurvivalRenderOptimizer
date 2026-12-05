@@ -59,6 +59,7 @@ public final class RuntimeProbe {
             if (System.nanoTime() - started > 600_000_000_000L) throw new IllegalStateException("10 minute probe deadline");
             if (!creating) {
                 if (!(mc.screen instanceof TitleScreen)) return;
+                OptimizerConfig.DETAILED_DIAGNOSTICS.set(true);
                 startupMode = OptimizerConfig.MODE.get().name();
                 if (Boolean.getBoolean("beloongrender.defaultModeOnly")) {
                     if (OptimizerConfig.MODE.get() != OptimizerConfig.Mode.GPU) throw new IllegalStateException("Fresh config did not default to GPU");
@@ -67,7 +68,7 @@ public final class RuntimeProbe {
                         startupShader = (String)iris.getMethod("getCurrentPackName").invoke(null);
                         if (!(boolean)iris.getMethod("isPackInUseQuick").invoke(null) || !"ComplementaryReimagined_r5.9.zip".equals(startupShader)) throw new IllegalStateException("Startup shader was not enabled");
                     }
-                } else OptimizerConfig.MODE.set(OptimizerConfig.Mode.TEXTURES);
+                } else OptimizerConfig.MODE.set(OptimizerConfig.Mode.GPU);
                 GLFW.glfwHideWindow(mc.getWindow().getWindow());
                 mc.options.pauseOnLostFocus = false; mc.options.framerateLimit().set(120); mc.options.renderDistance().set(6);
                 if (Files.exists(mc.gameDirectory.toPath().resolve("saves/" + WORLD))) throw new IllegalStateException("Refusing to reuse an existing save");
@@ -78,7 +79,7 @@ public final class RuntimeProbe {
             }
             if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) return;
             if (step == 20) { if (ExtraVisualScenes.tick(mc)) finish(mc, null); return; }
-            if (mc.screen != null && (step < 14 || step > 16)) mc.setScreen(null);
+            if (mc.screen != null && (step < 14 || step > 15)) mc.setScreen(null);
             mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
             if (setup == null) {
                 setup = CompletableFuture.runAsync(() -> {
@@ -104,7 +105,7 @@ public final class RuntimeProbe {
                     mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID()).gameMode.changeGameModeForPlayer(GameType.SURVIVAL));
                     ticks = 0; step = 13; return;
                 }
-                Diagnostics.INSTANCE.export(mc.gameDirectory.toPath().resolve("baseline-textures.json"));
+                Diagnostics.INSTANCE.export(mc.gameDirectory.toPath().resolve("baseline-gpu-cache.json"));
                 if (!TextureCache.enabled()) throw new IllegalStateException("Texture patches did not enable");
                 Diagnostics.INSTANCE.reset(); ticks = 0; step++;
             } else if (step == 1) {
@@ -154,24 +155,24 @@ public final class RuntimeProbe {
                 Diagnostics.INSTANCE.export(mc.gameDirectory.toPath().resolve("after-reload.json"));
                 OptimizerConfig.MODE.set(OptimizerConfig.Mode.VANILLA); ticks = 0; step++;
             } else if (step == 4 && ticks >= 40) {
-                OptimizerConfig.MODE.set(OptimizerConfig.Mode.TEXTURES); ticks = 0; step++;
+                OptimizerConfig.MODE.set(OptimizerConfig.Mode.GPU); ticks = 0; step++;
             } else if (step == 5 && ticks >= 100) {
-                screenshot(mc, "plain-textures");
+                screenshot(mc, "plain-gpu");
                 mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID()).gameMode.changeGameModeForPlayer(GameType.SURVIVAL));
                 ticks = 0; step = 13;
             } else if (step == 13 && ticks >= 20) {
                 OptimizerConfig.MODE.set(OptimizerConfig.Mode.VANILLA); Diagnostics.INSTANCE.reset();
                 mc.gameMode.setLocalMode(GameType.SURVIVAL);
                 mc.setScreen(new InventoryScreen(mc.player)); ticks = 0; step = 14;
-            } else if (step >= 14 && step <= 16 && ticks >= 40) {
+            } else if (step >= 14 && step <= 15 && ticks >= 40) {
                 if (!(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof DragonInventoryScreen)) throw new IllegalStateException("Actual inventory screen was not open: " + mc.screen + "; mode=" + mc.gameMode.getPlayerMode());
                 var name = "inventory-" + OptimizerConfig.MODE.get().name().toLowerCase(Locale.ROOT);
                 screenshot(mc, name); Diagnostics.INSTANCE.export(mc.gameDirectory.toPath().resolve(name + ".json"));
                 Files.writeString(mc.gameDirectory.toPath().resolve(name + "-screen.txt"), mc.screen.getClass().getName());
                 var totals = (Map<?, ?>)Diagnostics.INSTANCE.snapshot().get("totals");
                 if (!totals.containsKey("CPU_VERTEX_SUBMIT_NANOS")) throw new IllegalStateException("Inventory preview did not submit CPU geometry");
-                if (step < 16) {
-                    OptimizerConfig.MODE.set(step == 14 ? OptimizerConfig.Mode.TEXTURES : OptimizerConfig.Mode.GPU);
+                if (step < 15) {
+                    OptimizerConfig.MODE.set(OptimizerConfig.Mode.GPU);
                     Diagnostics.INSTANCE.reset(); ticks = 0; step++; return;
                 }
                 if (!GpuDispatcher.enabled() || !totals.containsKey("GUI_CPU_PASS") || !totals.containsKey("GPU_PASS") || totals.containsKey("READBACK"))
@@ -186,7 +187,7 @@ public final class RuntimeProbe {
                 var iris = Class.forName("net.irisshaders.iris.Iris");
                 if ((boolean)iris.getMethod("loadedIncompatiblePack").invoke(null) || !(boolean)iris.getMethod("isPackInUseQuick").invoke(null)
                     || !shaderPacks.get(shaderIndex).equals(iris.getMethod("getCurrentPackName").invoke(null))) throw new IllegalStateException("Shader pipeline failed or wrong pack loaded for " + shaderPacks.get(shaderIndex));
-                screenshot(mc, "shader-" + shaderIndex + "-textures");
+                screenshot(mc, "shader-" + shaderIndex + "-vanilla");
                 Diagnostics.INSTANCE.reset(); OptimizerConfig.MODE.set(OptimizerConfig.Mode.GPU); ticks = 0; step = 7;
             } else if (step == 7 && ticks >= 120) {
                 Diagnostics.INSTANCE.export(mc.gameDirectory.toPath().resolve("shader-" + shaderIndex + "-gpu.json"));
@@ -195,7 +196,7 @@ public final class RuntimeProbe {
                 Files.writeString(mc.gameDirectory.toPath().resolve("shader-" + shaderIndex + "-name.txt"), shaderPacks.get(shaderIndex));
                 shaderIndex++;
                 if (shaderIndex == shaderPacks.size()) { finish(mc, null); return; }
-                OptimizerConfig.MODE.set(OptimizerConfig.Mode.TEXTURES); loadShader(mc); ticks = 0; step = 6;
+                OptimizerConfig.MODE.set(OptimizerConfig.Mode.VANILLA); loadShader(mc); ticks = 0; step = 6;
             }
         } catch (Throwable e) { finish(mc, e); }
     }

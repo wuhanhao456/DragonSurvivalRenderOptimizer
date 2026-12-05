@@ -51,7 +51,10 @@ public final class RenderOptimizer {
     }
 
     private void reload(RegisterClientReloadListenersEvent e) {
-        e.registerReloadListener((ResourceManagerReloadListener) manager -> onRenderThread(RenderOptimizer::clear));
+        e.registerReloadListener((ResourceManagerReloadListener) manager -> onRenderThread(() -> {
+            clear();
+            top.wu949.dsbr.optimizer.compat.IrisBridge.reloaded();
+        }));
     }
 
     private void logout(ClientPlayerNetworkEvent.LoggingOut e) {
@@ -118,7 +121,6 @@ public final class RenderOptimizer {
         if (mode == OptimizerConfig.Mode.VANILLA) return null;
         if (!OptimizerMixinPlugin.texturesCompatible) return "Texture patches are not active here; the original renderer is used. " + OptimizerMixinPlugin.status;
         if (!TextureCache.enabled()) return "Texture optimization was disabled earlier this session; restart after fixing the cause (see /dsbr stats).";
-        if (mode != OptimizerConfig.Mode.GPU) return null;
         if (!OptimizerMixinPlugin.gpuCompatible) return "GPU backend is not available here; only texture optimization is active. " + OptimizerMixinPlugin.status;
         if (!GpuDispatcher.enabled()) return "GPU backend was disabled earlier this session; restart after fixing the cause (see /dsbr stats).";
         return null;

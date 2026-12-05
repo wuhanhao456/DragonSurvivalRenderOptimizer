@@ -60,7 +60,7 @@ public final class NpcSmokeProbe {
         try{
             check(mc.gameDirectory.getName().startsWith("dsbr-validation-"),"Own instance required");
             if(!creating){
-                if(!(mc.screen instanceof TitleScreen))return;creating=true;GLFW.glfwHideWindow(mc.getWindow().getWindow());
+                if(!(mc.screen instanceof TitleScreen))return;creating=true;OptimizerConfig.DETAILED_DIAGNOSTICS.set(true);GLFW.glfwHideWindow(mc.getWindow().getWindow());
                 mc.options.pauseOnLostFocus=false;mc.options.renderDistance().set(6);mc.options.enableVsync().set(false);mc.options.framerateLimit().set(120);
                 mc.createWorldOpenFlows().openWorld("multi-render-validation",()->{throw new IllegalStateException("Fixture failed");});return;
             }
@@ -121,7 +121,7 @@ public final class NpcSmokeProbe {
             }
         },mc.getSingleplayerServer());
     }
-    private static void load(Minecraft mc)throws Exception{OptimizerConfig.MODE.set(OptimizerConfig.Mode.TEXTURES);loadShader();reset();phase=1;}
+    private static void load(Minecraft mc)throws Exception{OptimizerConfig.MODE.set(OptimizerConfig.Mode.VANILLA);loadShader();reset();phase=1;}
     private static void loadShader()throws Exception{var iris=Class.forName("net.irisshaders.iris.Iris");var config=iris.getMethod("getIrisConfig").invoke(null);config.getClass().getMethod("setShaderPackName",String.class).invoke(config,pack<0?"ComplementaryUnbound_r5.9.zip":packs.get(pack));config.getClass().getMethod("setShadersEnabled",boolean.class).invoke(config,pack>=0);config.getClass().getMethod("save").invoke(config);iris.getMethod("reload").invoke(null);}
     private static void verifyShader()throws Exception{var iris=Class.forName("net.irisshaders.iris.Iris");check((boolean)iris.getMethod("isPackInUseQuick").invoke(null)==(pack>=0),"Shader state incorrect");if(pack>=0)check(!(boolean)iris.getMethod("loadedIncompatiblePack").invoke(null)&&packs.get(pack).equals(iris.getMethod("getCurrentPackName").invoke(null)),"Shader failed");}
     private static void verifyGpu(){check(GpuDispatcher.enabled()&&total("NPC_GPU_PASS")>0&&total("PLAYER_GPU_PASS")>0,"GPU path failed");check(total("READBACK")==0,"Normal rendering CPU readback");check(((Map<?,?>)Diagnostics.INSTANCE.snapshot().get("fallbacks")).isEmpty(),"Unexpected fallback");}

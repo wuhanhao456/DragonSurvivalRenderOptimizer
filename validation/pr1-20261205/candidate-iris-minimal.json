@@ -1,0 +1,73 @@
+{
+  "afterClearGpuBytes": 0,
+  "pass": true,
+  "reloads": 3,
+  "compatibility": "versions=[dragonsurvival=2.0.71, dsbr=0.2.3-beta.1, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=absent (DS remains enabled)",
+  "stats": {
+    "totals": {
+      "ARMOR_CHECK_NANOS": 13479745,
+      "ARMOR_GENERATE_NANOS": 512701,
+      "COPY": 9,
+      "FRAME_CPU_NANOS": 4561715424,
+      "GENERATED": 6,
+      "GPU_BATCH_CPU_NANOS": 456555192,
+      "GPU_DRAW_CALLS": 7005,
+      "GPU_DRAW_CPU_NANOS": 399760043,
+      "GPU_PASS": 7005,
+      "GPU_POSE_CAPTURE_NANOS": 139370652,
+      "GPU_VERTEX_COUNT": 63549360,
+      "HIT": 9337,
+      "PLAYER_GPU_DRAW_CALLS": 7005,
+      "PLAYER_GPU_PASS": 7005,
+      "PLAYER_GPU_POSE_CAPTURE_NANOS": 140211464,
+      "POSE_GPU_REUSED": 4670,
+      "POSE_PASS_BYTES": 112080,
+      "POSE_UPLOAD": 2335,
+      "POSE_UPLOAD_BYTES": 91457280,
+      "RELEASE": 9,
+      "RERENDER_POSE_REUSED": 4670,
+      "SKIN_CHECK_NANOS": 5849314,
+      "SKIN_GENERATE_NANOS": 3618402
+    },
+    "peaks": {
+      "GPU_RESOURCE_BYTES": 5411520,
+      "TEXTURE_RESOURCE_BYTES": 5242880
+    },
+    "fallbacks": {},
+    "attribution": {
+      "entity": {
+        "GPU_PASS": 4670
+      },
+      "glow/entity": {
+        "GPU_PASS": 2335
+      }
+    },
+    "dirtyTraces": [],
+    "longFrames": [
+      {
+        "observedAtEpochMs": 1796460154401,
+        "frame": 481,
+        "intervalMs": 205.3996
+      },
+      {
+        "observedAtEpochMs": 1796460160874,
+        "frame": 1202,
+        "intervalMs": 164.1371
+      },
+      {
+        "observedAtEpochMs": 1796460167785,
+        "frame": 1976,
+        "intervalMs": 178.185201
+      }
+    ],
+    "frameSamples": 2344,
+    "quantileSamples": 2344,
+    "frameTimeMs": {
+      "p99": 13.241,
+      "p999": 164.1371,
+      "p50": 8.3629,
+      "p95": 9.311701
+    }
+  },
+  "afterClearTextureBytes": 0
+}
