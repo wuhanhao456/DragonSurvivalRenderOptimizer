@@ -4,6 +4,25 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 class PosePoolTest {
+    @Test void templateAndQueuedLayersKeepTheBasePoseAliveAfterItsFirstFlush() {
+        var pool = new PosePool();
+        var base = pool.acquire(2);
+        pool.retain(base); // template
+        pool.retain(base); // later layer
+        assertEquals(base.retainedBytes(), pool.leasedBytes());
+        pool.release(base); // first draw flushed
+        pool.release(base); // template invalidated
+        var unrelated = pool.acquire(2);
+        assertNotSame(base, unrelated);
+        assertEquals(base.retainedBytes() + unrelated.retainedBytes(), pool.leasedBytes());
+        pool.release(base); // later layer flushed
+        assertSame(base, pool.acquire(2));
+        pool.release(base);
+        pool.release(unrelated);
+        assertEquals(0, pool.leasedBytes());
+        pool.clear();
+    }
+
     @Test void commandsHaveIndependentLeasesAndHiddenBonesAreReset() {
         var pool = new PosePool(); var a = pool.acquire(2); var b = pool.acquire(2);
         assertNotSame(a, b); var stack = new PoseStack(); stack.translate(5, 0, 0);

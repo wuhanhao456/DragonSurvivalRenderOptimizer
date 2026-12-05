@@ -5,17 +5,34 @@ import java.util.*;
 public final class PosePool {
     private record Idle(PoseSnapshot pose, long since) {}
     private final Map<Integer, ArrayDeque<Idle>> idle = new HashMap<>();
-    private final Set<PoseSnapshot> leased = Collections.newSetFromMap(new IdentityHashMap<>());
+    private final Map<PoseSnapshot, Integer> leased = new IdentityHashMap<>();
     private long idleBytes;
+    private long leasedBytes;
     public long idleBytes() { return idleBytes; }
+    public long leasedBytes() { return leasedBytes; }
     public PoseSnapshot acquire(int bones) {
         var q = idle.get(bones); PoseSnapshot pose;
         if (q == null || q.isEmpty()) pose = new PoseSnapshot(bones);
         else { pose = q.removeFirst().pose; idleBytes -= pose.retainedBytes(); }
-        pose.reset(); if (!leased.add(pose)) throw new IllegalStateException("pose leased twice"); return pose;
+        pose.reset();
+        if (leased.putIfAbsent(pose, 1) != null) throw new IllegalStateException("pose leased twice");
+        leasedBytes += pose.retainedBytes();
+        return pose;
+    }
+    public PoseSnapshot retain(PoseSnapshot pose) {
+        if (leased.computeIfPresent(pose, (key, count) -> count + 1) == null)
+            throw new IllegalStateException("pose is not leased");
+        return pose;
     }
     public void release(PoseSnapshot pose) {
-        if (!leased.remove(pose)) throw new IllegalStateException("pose released twice");
+        Integer count = leased.get(pose);
+        if (count == null) throw new IllegalStateException("pose released twice");
+        if (count > 1) {
+            leased.put(pose, count - 1);
+            return;
+        }
+        leased.remove(pose);
+        leasedBytes -= pose.retainedBytes();
         idle.computeIfAbsent(pose.visible.length, ignored -> new ArrayDeque<>()).addLast(new Idle(pose, System.nanoTime())); idleBytes += pose.retainedBytes();
     }
     public void prune(long now, long budget) {

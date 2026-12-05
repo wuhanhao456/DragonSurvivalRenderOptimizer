@@ -1,0 +1,174 @@
+[
+  {
+    "class": "top.wu949.dsbr.optimizer.BatchLimitsTest",
+    "name": "memoryAndGlLimitsSplitExpandedInstances()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.BatchLimitsTest",
+    "name": "invalidOrOverflowingGeometryCannotBeDispatched()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.CachePolicyTest",
+    "name": "PoseSnapshotsDoNotChangeWhenNextPlayerMutatesSharedStack()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.CachePolicyTest",
+    "name": "ContentKeysSurviveEquivalentSyncAndChangeForAppearance()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.CachePolicyTest",
+    "name": "lruRespectsPendingBatchLeasesAndReleasesExactlyOnce()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.CachePolicyTest",
+    "name": "retentionPreservesUnseenTexturesAndExpiresAfterThirtySeconds()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.ContractTest",
+    "name": "pinnedDsJarHasAllTextureInjectionContractsIncludingFramebufferOwner()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.ContractTest",
+    "name": "rerenderReuseContractHoldsAndFailsClosedOnExtraWork()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.ContractTest",
+    "name": "absentModReportsMissingClassesInsteadOfThrowing()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.ContractTest",
+    "name": "everyMixinGroupMatchesTheBuildClasspath()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.ContractTest",
+    "name": "modifiedSignatureFailsClosed()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.ContractTest",
+    "name": "removedCallSiteFailsClosed()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.CpuFallbackDiagnosticsTest",
+    "name": "defaultCpuFallbackReplaysOriginalGeometryOnceWithoutPerBoneMeasurements()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.CpuGeometryTest",
+    "name": "allConsumerValuesMatchOriginalForPivotRotationNegativeScaleAndFlatCubes()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.CpuVertexScratchTest",
+    "name": "reentrantConsumersCannotOverwriteCallerAndExceptionReleases()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.CpuVertexScratchTest",
+    "name": "deepRecursionIsTrimmedOnlyAfterAllOwnersReturn()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.DeferredBatchesTest",
+    "name": "equivalentIrisWrappersFlushEveryPoseInSubmissionOrder()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.DeferredBatchesTest",
+    "name": "equalBufferOwnersKeepSeparateShaderStages()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.DiagnosticsTest",
+    "name": "boundedQuantilesKeepTotalFrameDenominator()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.DiagnosticsTest",
+    "name": "snapshotRetainsOwnerValuesAcrossLaterMutation()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.GeometryContractTest",
+    "name": "pinnedLibraryHasBothCpuHookSignaturesAndMissingEitherFailsClosed()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.LongFramesTest",
+    "name": "preservesBoundedSlowFrameEvidenceOutsideTheQuantileReservoir()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.LongFramesTest",
+    "name": "resetClearsSlowFramesWithoutChangingAnExportedSnapshot()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.LowEndAnimationTest",
+    "name": "holdsUntilFourGameTicksAndFarPosesDoNotAdvance()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.LowEndAnimationTest",
+    "name": "sharedBonesRestoreIndependentPosesFlagsAndPivots()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.LowEndAnimationTest",
+    "name": "rendererNeckVisibilityOverridesSavedPose()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.OptimizerConfigTest",
+    "name": "correctingAnOldConfigKeepsUnrelatedSettingsAndVanillaSelection()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.OptimizerConfigTest",
+    "name": "removedTextureOnlyValueIsCorrectedToTheGpuDefault()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.OptimizerConfigTest",
+    "name": "exposesOnlyOriginalAndGpuRendering()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.OptionalNpcAdapterTest",
+    "name": "absentCoreNeverAttemptsClassDiscovery()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.OptionalNpcAdapterTest",
+    "name": "missingClassesOrChangedHierarchyDisableOnlyNpcAdapter()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.OptionalNpcAdapterTest",
+    "name": "anyCoreVersionWithTheExpectedClassesIsAccepted()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.PosePoolTest",
+    "name": "templateAndQueuedLayersKeepTheBasePoseAliveAfterItsFirstFlush()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.PosePoolTest",
+    "name": "commandsHaveIndependentLeasesAndHiddenBonesAreReset()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.PoseStagingTest",
+    "name": "commandsRetainIndependentDataAndCursorsAcrossPackedUpload()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.RerenderPosesTest",
+    "name": "templatesLastOneWorldRenderAndAreBudgeted()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.RerenderPosesTest",
+    "name": "nestedRenderOrBoneChangeDuringTheBasePassIsNotRecorded()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.RerenderPosesTest",
+    "name": "differentlySizedModelsShareTheirOwnPosesAcrossInterleavedPasses()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.RerenderPosesTest",
+    "name": "anotherDragonRenderingTheSharedModelDropsTheTemplate()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.RerenderPosesTest",
+    "name": "anyChangedInputTraversesAgain()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.RerenderPosesTest",
+    "name": "mixedModelSizesReuseTheirOwnStorageAcrossRenderOrderChanges()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.RerenderPosesTest",
+    "name": "identicalRerenderBorrowsTheOriginalImmutablePose()"
+  },
+  {
+    "class": "top.wu949.dsbr.optimizer.RerenderPosesTest",
+    "name": "baseRootIsCopiedBeforeTraversal()"
+  }
+]

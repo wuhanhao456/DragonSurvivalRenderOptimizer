@@ -29,7 +29,7 @@ def summarize(root,version,jar,scene,sample):
     if version=='candidate' and not scene.startswith('players-'):
         count=12 if scene=='mixed-12' else 4
         if totals.get('NPC_GPU_PASS',0)<frames*count*.98:raise ValueError('NPCs missing from GPU scene')
-        if totals.get('NPC_CPU_BONE',0):raise ValueError('NPC vertex submission did not use GPU')
+        if totals.get('NPC_CPU_FALLBACK',0):raise ValueError('NPC vertex submission did not use GPU')
     if scene.startswith('players-') and totals.get('GPU_PASS',0)<frames*int(scene[8:])*1.8:raise ValueError('Dragon players missing from scene')
     return {'scene':scene,'version':version,'jarSha256':digest(jar),'driverSha256':digest(root/'mods/validation.jar'),'metrics':data,'row':row,'result':result,
             'instance':str(root),'rawSha256':digest(root/row['rawFrames'])}

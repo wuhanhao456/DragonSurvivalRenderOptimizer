@@ -45,7 +45,7 @@ final class ExtraVisualScenes {
         if (!sync.isDone()) return false; sync.join();
         if (!DragonStateProvider.getData(mc.player).speciesId().toString().equals("dragonsurvival:" + MODELS[model][0])) return false;
         if (ticks++ == 0) {
-            OptimizerConfig.MODE.set(mode == 0 ? OptimizerConfig.Mode.TEXTURES : OptimizerConfig.Mode.GPU); Diagnostics.INSTANCE.reset();
+            OptimizerConfig.MODE.set(mode == 0 ? OptimizerConfig.Mode.VANILLA : OptimizerConfig.Mode.GPU); Diagnostics.INSTANCE.reset();
             mc.setScreen(pose == 3 ? new InventoryScreen(mc.player) : null);
             mc.options.setCameraType(pose == 2 ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_FRONT);
         }

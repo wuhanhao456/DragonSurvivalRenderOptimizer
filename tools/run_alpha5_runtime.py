@@ -30,7 +30,7 @@ def run(a,name,flags,result_name):
     if name=='npc-final':
         assert 'NPC=Core 0.10.1 NPC interfaces verified' in result['compatibility']
         for row in read(root/'alpha5-scenes.json'):
-            totals=row['stats']['totals'];assert totals.get('NPC_GPU_PASS',0)>=row['stats']['frameSamples']*4*.98 and not totals.get('NPC_CPU_BONE',0) and not totals.get('READBACK',0)
+            totals=row['stats']['totals'];assert totals.get('NPC_GPU_PASS',0)>=row['stats']['frameSamples']*4*.98 and not totals.get('NPC_CPU_FALLBACK',0) and not totals.get('READBACK',0)
     print(json.dumps({'event':'runtime-passed','test':name,'instance':str(root),'result':result}),flush=True)
     return {'test':name,'instance':str(root),'jarSha256':digest(a.candidate),'driverSha256':digest(root/'mods/validation.jar'),'result':result}
 if __name__=='__main__':

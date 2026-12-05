@@ -1,0 +1,172 @@
+{
+  "reloads": 3,
+  "pass": true,
+  "afterClearGpuBytes": 0,
+  "afterClearTextureBytes": 0,
+  "stats": {
+    "totals": {
+      "ARMOR_CHECK_NANOS": 34338100,
+      "ARMOR_GENERATE_NANOS": 672400,
+      "COPY": 9,
+      "FRAME_CPU_NANOS": 23692701000,
+      "GENERATED": 6,
+      "GPU_BATCH_CPU_NANOS": 2001247500,
+      "GPU_DRAW_CALLS": 20233,
+      "GPU_DRAW_CPU_NANOS": 1797827900,
+      "GPU_PASS": 28317,
+      "GPU_POSE_CAPTURE_NANOS": 2836745700,
+      "GPU_VERTEX_COUNT": 337483104,
+      "HIT": 16193,
+      "NPC_GPU_DRAW_CALLS": 8086,
+      "NPC_GPU_PASS": 16170,
+      "NPC_GPU_POSE_CAPTURE_NANOS": 2305925200,
+      "PLAYER_GPU_DRAW_CALLS": 12147,
+      "PLAYER_GPU_PASS": 12147,
+      "PLAYER_GPU_POSE_CAPTURE_NANOS": 536126400,
+      "POSE_GPU_REUSED": 8098,
+      "POSE_PASS_BYTES": 194352,
+      "POSE_UPLOAD": 12135,
+      "POSE_UPLOAD_BYTES": 642915072,
+      "RELEASE": 9,
+      "RELOAD_DELETED_SHADER_SAMPLERS": 3,
+      "RERENDER_POSE_REUSED": 8098,
+      "SKIN_CHECK_NANOS": 15804300,
+      "SKIN_GENERATE_NANOS": 5859600
+    },
+    "peaks": {
+      "GPU_RESOURCE_BYTES": 13632048,
+      "TEXTURE_RESOURCE_BYTES": 5242880
+    },
+    "fallbacks": {},
+    "attribution": {
+      "entity": {
+        "GPU_PASS": 24268
+      },
+      "glow/entity": {
+        "GPU_PASS": 4049
+      }
+    },
+    "dirtyTraces": [],
+    "longFrames": [
+      {
+        "observedAtEpochMs": 1796460415739,
+        "intervalMs": 399.4803,
+        "frame": 309
+      },
+      {
+        "observedAtEpochMs": 1796460415845,
+        "intervalMs": 105.2851,
+        "frame": 310
+      },
+      {
+        "observedAtEpochMs": 1796460416819,
+        "intervalMs": 224.4564,
+        "frame": 360
+      },
+      {
+        "observedAtEpochMs": 1796460417656,
+        "intervalMs": 382.096,
+        "frame": 393
+      },
+      {
+        "observedAtEpochMs": 1796460418217,
+        "intervalMs": 103.5634,
+        "frame": 426
+      },
+      {
+        "observedAtEpochMs": 1796460424955,
+        "intervalMs": 102.7172,
+        "frame": 1142
+      },
+      {
+        "observedAtEpochMs": 1796460427287,
+        "intervalMs": 152.2838,
+        "frame": 1399
+      },
+      {
+        "observedAtEpochMs": 1796460429283,
+        "intervalMs": 131.971,
+        "frame": 1601
+      },
+      {
+        "observedAtEpochMs": 1796460436071,
+        "intervalMs": 6788.5884,
+        "frame": 1602
+      },
+      {
+        "observedAtEpochMs": 1796460436248,
+        "intervalMs": 177.2118,
+        "frame": 1603
+      },
+      {
+        "observedAtEpochMs": 1796460439180,
+        "intervalMs": 397.8713,
+        "frame": 1896
+      },
+      {
+        "observedAtEpochMs": 1796460439295,
+        "intervalMs": 115.3828,
+        "frame": 1897
+      },
+      {
+        "observedAtEpochMs": 1796460439638,
+        "intervalMs": 201.4934,
+        "frame": 1909
+      },
+      {
+        "observedAtEpochMs": 1796460440408,
+        "intervalMs": 202.8235,
+        "frame": 1957
+      },
+      {
+        "observedAtEpochMs": 1796460441620,
+        "intervalMs": 985.8826,
+        "frame": 1972
+      },
+      {
+        "observedAtEpochMs": 1796460447776,
+        "intervalMs": 115.9832,
+        "frame": 2626
+      },
+      {
+        "observedAtEpochMs": 1796460454676,
+        "intervalMs": 4839.9572,
+        "frame": 2859
+      },
+      {
+        "observedAtEpochMs": 1796460454829,
+        "intervalMs": 153.6339,
+        "frame": 2860
+      },
+      {
+        "observedAtEpochMs": 1796460457695,
+        "intervalMs": 354.5314,
+        "frame": 3145
+      },
+      {
+        "observedAtEpochMs": 1796460458431,
+        "intervalMs": 113.7898,
+        "frame": 3186
+      },
+      {
+        "observedAtEpochMs": 1796460458946,
+        "intervalMs": 168.2314,
+        "frame": 3219
+      },
+      {
+        "observedAtEpochMs": 1796460470391,
+        "intervalMs": 3647.8616,
+        "frame": 4058
+      }
+    ],
+    "frameSamples": 4058,
+    "quantileSamples": 4058,
+    "frameTimeMs": {
+      "p999": 399.4803,
+      "p99": 43.9672,
+      "p95": 13.0071,
+      "p50": 8.478
+    }
+  },
+  "compatibility": "versions=[beloong=0.10.4, dragonsurvival=2.0.71, dsbr=0.2.3-beta.1, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.4 NPC classes found; untested=[beloong=0.10.4]"
+}

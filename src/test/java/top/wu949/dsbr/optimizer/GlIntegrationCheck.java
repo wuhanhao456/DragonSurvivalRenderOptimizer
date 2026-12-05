@@ -29,6 +29,8 @@ public final class GlIntegrationCheck {
         results.put("vendor", GL11.glGetString(GL11.GL_VENDOR)); results.put("renderer", GL11.glGetString(GL11.GL_RENDERER)); results.put("version", GL11.glGetString(GL11.GL_VERSION));
         try {
             textureCheck(); results.put("gpuTextureCopyAndLazyReadback", "pass");
+            deletedTextureCheck(); results.put("deletedTextureRemovedFromShaderSamplers", "pass");
+            reloadSamplerCheck(); results.put("reloadDeletedSamplersClearedWithoutChangingLiveTextures", "pass");
             shaderCheck(); results.put("computeVanillaAndIris54ByteOutput", "pass"); results.put("threeIndependentAnimatedInstances", "pass"); results.put("rerenderPoseReuseMatchesFreshCapture", "pass");
             bindingCheck(); results.put("batchBindingsRestoredAfterException", "pass");
             int error = GL11.glGetError(); if (error != GL11.GL_NO_ERROR) throw new AssertionError("GL error " + error);
@@ -66,11 +68,11 @@ public final class GlIntegrationCheck {
         int alignment = GL11.glGetInteger(GL43.GL_SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT);
         try {
             GL30.glBindVertexArray(vao); GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, original);
-            GL15.glBufferData(GL15.GL_ARRAY_BUFFER, alignment * 3L, GL15.GL_STATIC_DRAW);
-            for (int i = 0; i < 3; i++) GL30.glBindBufferRange(GL43.GL_SHADER_STORAGE_BUFFER, i, original, alignment, alignment);
+            GL15.glBufferData(GL15.GL_ARRAY_BUFFER, alignment * 4L, GL15.GL_STATIC_DRAW);
+            for (int i = 0; i < 4; i++) GL30.glBindBufferRange(GL43.GL_SHADER_STORAGE_BUFFER, i, original, alignment, alignment);
             GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, original);
             try (var restore = new GlBindings()) {
-                for (int command = 0; command < 3; command++) {
+                for (int command = 0; command < 4; command++) {
                     GL30.glBindVertexArray(changedVao); GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, changed);
                     GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, command, changed);
                 }
@@ -78,13 +80,64 @@ public final class GlIntegrationCheck {
             } catch (IllegalArgumentException expected) { }
             if (GL11.glGetInteger(GL30.GL_VERTEX_ARRAY_BINDING) != vao || GL11.glGetInteger(GL15.GL_ARRAY_BUFFER_BINDING) != original
                 || GL11.glGetInteger(GL43.GL_SHADER_STORAGE_BUFFER_BINDING) != original) throw new AssertionError("batch did not restore bindings");
-            for (int i = 0; i < 3; i++) if (GL30.glGetIntegeri(GL43.GL_SHADER_STORAGE_BUFFER_BINDING, i) != original
+            for (int i = 0; i < 4; i++) if (GL30.glGetIntegeri(GL43.GL_SHADER_STORAGE_BUFFER_BINDING, i) != original
                 || GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_START, i) != alignment
                 || GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_SIZE, i) != alignment) throw new AssertionError("indexed range not restored");
         } finally {
-            for (int i = 0; i < 3; i++) GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, i, 0);
+            for (int i = 0; i < 4; i++) GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, i, 0);
             GL30.glBindVertexArray(0); GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, 0); GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, 0);
             GL15.glDeleteBuffers(original); GL15.glDeleteBuffers(changed); GL30.glDeleteVertexArrays(vao); GL30.glDeleteVertexArrays(changedVao);
+        }
+    }
+    private static void deletedTextureCheck() {
+        int[] previous = new int[12];
+        for (int i = 0; i < previous.length; i++) previous[i] = RenderSystem.getShaderTexture(i);
+        var target = new TextureTarget(4, 4, false, false);
+        var texture = new GpuComposedTexture();
+        int id = texture.getId(), unrelated = target.getColorTextureId();
+        try {
+            // Same RenderSystem sampler IDs consumed by Iris ExtendedShader.setupTextures.
+            RenderSystem.setShaderTexture(0, id);
+            RenderSystem.setShaderTexture(1, unrelated);
+            RenderSystem.setShaderTexture(2, id);
+            RenderSystem.setShaderTexture(11, id);
+            texture.close(); texture.close();
+            if (GL11.glIsTexture(id)) throw new AssertionError("closed texture still allocated");
+            for (int i : new int[]{0, 2, 11}) if (RenderSystem.getShaderTexture(i) != 0)
+                throw new AssertionError("deleted texture retained in shader sampler " + i);
+            if (RenderSystem.getShaderTexture(1) != unrelated) throw new AssertionError("unrelated shader sampler changed");
+            if (GL.getCapabilities().OpenGL45 || GL.getCapabilities().GL_ARB_direct_state_access) {
+                // This was GL_INVALID_OPERATION before close detached the deleted texture.
+                for (int i = 0; i < 3; i++) GL45.glBindTextureUnit(i, RenderSystem.getShaderTexture(i));
+                if (GL11.glGetError() != GL11.GL_NO_ERROR) throw new AssertionError("DSA sampler bind failed after texture deletion");
+            }
+        } finally {
+            texture.close(); target.destroyBuffers();
+            for (int i = 0; i < previous.length; i++) RenderSystem.setShaderTexture(i, previous[i]);
+        }
+    }
+    private static void reloadSamplerCheck() {
+        int[] previous = new int[12];
+        for (int i = 0; i < previous.length; i++) previous[i] = RenderSystem.getShaderTexture(i);
+        var target = new TextureTarget(4, 4, false, false);
+        int deleted = GL11.glGenTextures();
+        try {
+            GL11.glBindTexture(GL11.GL_TEXTURE_2D, deleted);
+            RenderSystem.setShaderTexture(0, deleted);
+            RenderSystem.setShaderTexture(1, target.getColorTextureId());
+            RenderSystem.setShaderTexture(2, deleted);
+            GL11.glDeleteTextures(deleted); // Reload listeners can delete textures owned outside DSRO.
+            if (top.wu949.dsbr.optimizer.compat.ShaderTextureState.clearDeleted() != 2)
+                throw new AssertionError("reload failed to clear exactly the deleted samplers");
+            if (RenderSystem.getShaderTexture(0) != 0 || RenderSystem.getShaderTexture(2) != 0
+                    || RenderSystem.getShaderTexture(1) != target.getColorTextureId()) throw new AssertionError("reload changed live sampler state");
+            if (top.wu949.dsbr.optimizer.compat.ShaderTextureState.clearDeleted() != 0) throw new AssertionError("sampler cleanup not idempotent");
+            if (GL.getCapabilities().OpenGL45 || GL.getCapabilities().GL_ARB_direct_state_access)
+                for (int unit = 0; unit < 3; unit++) GL45.glBindTextureUnit(unit, RenderSystem.getShaderTexture(unit));
+            if (GL11.glGetError() != GL11.GL_NO_ERROR) throw new AssertionError("DSA bind failed after reload sampler cleanup");
+        } finally {
+            target.destroyBuffers();
+            for (int i = 0; i < previous.length; i++) RenderSystem.setShaderTexture(i, previous[i]);
         }
     }
     private static VertexFormat irisFormat() {
@@ -99,7 +152,9 @@ public final class GlIntegrationCheck {
         // Odd/even quads exercise Iris's 54-byte two-byte alignment; hidden bones and flat wings included.
         for (int i = 0; i < 129; i++) {
             float z = random.nextFloat(); var positions = new Vector3f[]{new Vector3f(-1, -1, z), new Vector3f(1, -1, z), new Vector3f(1, 1, z), new Vector3f(-1, 1, z)};
-            mesh.quads.add(new StaticMesh.Quad(i % 3, positions, new Vector3f(0, 0, -1), new float[]{0, 0, 1, 0, 1, 1, 0, 1}, i % 2 == 0 ? 7 : 0));
+            // Fractional UVs exercise both halves of the Iris mid-texture floats.
+            float[] uv = {0.037f, 0.123f, 0.731f, 0.123f, 0.731f, 0.625f, 0.037f, 0.625f};
+            mesh.quads.add(new StaticMesh.Quad(i % 3, positions, new Vector3f(0, 0, -1), uv, i % 2 == 0 ? 7 : 0));
         }
         mesh.upload(); int poses = GL15.glGenBuffers(), output = GL15.glGenBuffers();
         try (var compute = new ComputeProgram(); var snapshot = new PoseSnapshot(3)) {
@@ -153,35 +208,101 @@ public final class GlIntegrationCheck {
             rerenderCheck(compute, mesh, poses, output, extended);
         } finally { GL15.glDeleteBuffers(poses); GL15.glDeleteBuffers(output); mesh.close(); }
     }
-    /** A re-render reusing the base pass's bones must produce exactly the bytes a fresh traversal would. */
+    private record Pass(PoseSnapshot pose, PoseMaterial material) implements SharedPoseBuffer.Instance {}
+
+    /** Exercises indexed pose sharing, streaming fallback and CPU replay with independent draw attributes. */
     private static void rerenderCheck(ComputeProgram compute, StaticMesh mesh, int poses, int output, VertexFormat extended) {
-        try (var base = new PoseSnapshot(3); var fresh = new PoseSnapshot(3); var reused = new PoseSnapshot(3)) {
-            for (var pair : List.of(new Object[]{base, 0xffffffff, 0xf000f0, 0}, new Object[]{fresh, 0x80ff8040, 0x00f000f0, 0x000a000b})) {
-                var stack = new PoseStack(); stack.translate(2, 1, -3); stack.mulPose(new Quaternionf().rotationXYZ(.7f, -.1f, .2f)); stack.scale(.9f, -.9f, .9f);
-                var pose = (PoseSnapshot)pair[0]; int colour = (int)pair[1], light = (int)pair[2], overlay = (int)pair[3];
-                pose.bone(0, stack.last(), colour, light, overlay); stack.translate(1, 2, 3); pose.bone(1, stack.last(), colour, light, overlay);
-            }
-            reused.copyFrom(base.data, base.visible, 0x80ff8040, 0x00f000f0, 0x000a000b);
-            if (reused.data.compareTo(fresh.data) != 0) throw new AssertionError("reused pose bytes differ from a fresh capture");
-            for (var format : List.of(DefaultVertexFormat.NEW_ENTITY, extended)) {
-                int size = mesh.quads.size() * 4 * format.getVertexSize();
-                var outputs = new ArrayList<ByteBuffer>();
+        var baseMaterial = new PoseMaterial(0xffffffff, 0x00f000f0, 0);
+        var glow = new PoseMaterial(0x80ff8040, 0x00f000f0, 0x000a000b);
+        var armour = new PoseMaterial(0xff2080c0, 0x00200030, 0x00030004);
+        try (var baseA = layerPose(2, baseMaterial); var baseB = layerPose(9, baseMaterial);
+             var freshA = layerPose(2, glow); var freshB = layerPose(9, armour);
+             var otherModel = new PoseSnapshot(5); var shared = new SharedPoseBuffer(); var staging = new PoseStaging()) {
+            var baseBatch = List.of(new Pass(baseA, null), new Pass(baseB, null));
+            // Reverse the order of the later batch and override the two instances independently.
+            var layers = List.of(new Pass(baseB, armour), new Pass(baseA, glow));
+            for (var format : List.of(DefaultVertexFormat.NEW_ENTITY, extended)) for (boolean recalc : List.of(false, true)) {
+                var attributes = new IrisBridge.Attributes(format, 65530, 124, 25000, recalc, false);
+                var ids = new ComputeProgram.IrisIds(attributes.entity(), attributes.blockEntity(), attributes.item(), attributes.recalculateNormal());
+                int stride = format.getVertexSize(), size = mesh.quads.size() * 4 * stride * 2;
+                GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, output);
+                GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, size, GL15.GL_STREAM_DRAW);
+                shared.finishFrame();
+                if (!shared.upload(baseBatch, 1_000_000, staging) || shared.uploadedBytes() != baseA.data.capacity() * 2)
+                    throw new AssertionError("base poses were not uploaded once each");
+                compute.dispatch(mesh.buffer, shared.buffer(), output, mesh.quads.size(), 2, 3, ids, stride, shared.instanceBuffer());
+                if (!shared.upload(List.of(new Pass(otherModel, null)), 0, staging) || shared.uploadedBytes() != otherModel.data.capacity())
+                    throw new AssertionError("differently sized poses did not append after an active dispatch");
+                if (!shared.upload(layers, 32, staging) || shared.uploadedBytes() != 0 || shared.reusedInstances() != 2)
+                    throw new AssertionError("re-render reuploaded bone matrices");
+                compute.dispatch(mesh.buffer, shared.buffer(), output, mesh.quads.size(), 2, 3, ids, stride, shared.instanceBuffer());
+                var actual = readOutput(output, size);
                 try {
-                    for (var pose : List.of(fresh, reused)) {
-                        GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, poses); GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, pose.data, GL15.GL_STREAM_DRAW);
-                        GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, output); GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, size, GL15.GL_STREAM_DRAW);
-                        compute.dispatch(mesh.buffer, poses, output, mesh.quads.size(), new ComputeProgram.IrisIds(65530, 124, 25000, false), format.getVertexSize());
-                        GL42.glMemoryBarrier(GL43.GL_BUFFER_UPDATE_BARRIER_BIT);
-                        var bytes = MemoryUtil.memAlloc(size); outputs.add(bytes);
-                        GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, output); GL15.glGetBufferSubData(GL43.GL_SHADER_STORAGE_BUFFER, 0, bytes);
-                    }
-                    if (outputs.get(0).compareTo(outputs.get(1)) != 0) throw new AssertionError("re-render reuse changed compute output");
-                } finally { outputs.forEach(MemoryUtil::memFree); }
+                    if (!shared.upload(layers, 0, staging) || shared.uploadedBytes() != 0 || shared.reusedInstances() != 2)
+                        throw new AssertionError("third pass should reuse the same matrix upload");
+                    compute.dispatch(mesh.buffer, shared.buffer(), output, mesh.quads.size(), 2, 3, ids, stride, shared.instanceBuffer());
+                    requireOutput(output, size, actual, "third pass changed vertex bytes");
+                    otherModel.reset();
+                    if (!shared.upload(List.of(new Pass(otherModel, null)), 32, staging) || shared.uploadedBytes() != otherModel.data.capacity())
+                        throw new AssertionError("a recycled pose must upload again within the same frame");
+
+                    var packed = staging.prepare(freshB.data.capacity() * 2);
+                    PoseStaging.copy(packed, 0, freshB.data);
+                    PoseStaging.copy(packed, freshB.data.capacity(), freshA.data);
+                    dispatchPacked(compute, mesh, poses, output, ids, stride, packed);
+                    requireOutput(output, size, actual, "shared re-render changed vertex bytes");
+
+                    if (shared.upload(layers, -shared.bytes(), staging)) throw new AssertionError("over-budget sharing should stream");
+                    packed = staging.prepare(freshB.data.capacity() * 2);
+                    PoseStaging.copy(packed, 0, baseB, armour);
+                    PoseStaging.copy(packed, freshB.data.capacity(), baseA, glow);
+                    dispatchPacked(compute, mesh, poses, output, ids, stride, packed);
+                    requireOutput(output, size, actual, "streaming fallback changed vertex bytes");
+                    var cpu = CpuVertexEncoder.encode(mesh, baseA, attributes, glow);
+                    var expectedCpu = CpuVertexEncoder.encode(mesh, freshA, attributes);
+                    try {
+                        if (!cpu.equals(expectedCpu)) throw new AssertionError("CPU replay changed re-render material");
+                    } finally { MemoryUtil.memFree(cpu); MemoryUtil.memFree(expectedCpu); }
+                } finally { MemoryUtil.memFree(actual); }
             }
         }
     }
+
+    private static PoseSnapshot layerPose(float x, PoseMaterial material) {
+        var pose = new PoseSnapshot(3);
+        var stack = new PoseStack(); stack.translate(x, 1, -3);
+        stack.mulPose(new Quaternionf().rotationXYZ(.7f, -.1f, .2f)); stack.scale(.9f, -.9f, .9f);
+        pose.bone(0, stack.last(), material.colour(), material.light(), material.overlay());
+        stack.translate(1, 2, 3);
+        pose.bone(1, stack.last(), material.colour(), material.light(), material.overlay());
+        return pose;
+    }
+
+    private static void dispatchPacked(ComputeProgram compute, StaticMesh mesh, int poses, int output,
+                                       ComputeProgram.IrisIds ids, int stride, ByteBuffer packed) {
+        GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, poses);
+        GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, packed, GL15.GL_STREAM_DRAW);
+        compute.dispatch(mesh.buffer, poses, output, mesh.quads.size(), 2, 3, ids, stride);
+    }
+
+    private static ByteBuffer readOutput(int output, int size) {
+        GL42.glMemoryBarrier(GL43.GL_BUFFER_UPDATE_BARRIER_BIT);
+        var bytes = MemoryUtil.memAlloc(size);
+        GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, output);
+        GL15.glGetBufferSubData(GL43.GL_SHADER_STORAGE_BUFFER, 0, bytes);
+        return bytes;
+    }
+
+    private static void requireOutput(int output, int size, ByteBuffer expected, String message) {
+        var actual = readOutput(output, size);
+        try {
+            if (!actual.equals(expected)) throw new AssertionError(message);
+        } finally { MemoryUtil.memFree(actual); }
+    }
+
     private static void compare(ByteBuffer actual, ByteBuffer expected, int stride, StaticMesh mesh) {
         for (int v = 0; v < mesh.quads.size() * 4; v++) {
+            if (actual.get(v * stride + 35) != 0) throw new AssertionError("nonzero normal padding");
             if (mesh.quads.get(v / 4).bone() == 2) {
                 for (int b = 0; b < 16; b++) if (actual.get(v * stride + b) != 0) throw new AssertionError("hidden bone emitted position/colour");
                 continue;

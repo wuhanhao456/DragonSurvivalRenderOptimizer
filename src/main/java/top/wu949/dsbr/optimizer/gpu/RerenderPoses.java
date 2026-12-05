@@ -1,9 +1,7 @@
 package top.wu949.dsbr.optimizer.gpu;
 
 import org.joml.*;
-import org.lwjgl.system.MemoryUtil;
 import software.bernie.geckolib.cache.object.GeoBone;
-import java.nio.ByteBuffer;
 import java.util.*;
 
 /**
@@ -19,32 +17,36 @@ import java.util.*;
 public final class RerenderPoses implements AutoCloseable {
     /** Why a re-render could not reuse; {@code null} means it did. */
     public enum Miss { NO_TEMPLATE, RENDERER, ROOT, BONES }
+    public record Match(PoseSnapshot pose, Miss miss) {}
+    private static final Match NO_TEMPLATE = new Match(null, Miss.NO_TEMPLATE);
+    private static final Match RENDERER = new Match(null, Miss.RENDERER);
+    private static final Match ROOT = new Match(null, Miss.ROOT);
+    private static final Match BONES = new Match(null, Miss.BONES);
     static final int FLOATS = 12, MAX_TEMPLATES = 256, MAX_IDLE = 64;
     public static final class Template {
         Object renderer, model, animatable; StaticMesh mesh; long generation;
         final Matrix4f root = new Matrix4f(); final Matrix3f rootNormal = new Matrix3f();
-        float[] state = new float[0]; byte[] flags = new byte[0];
-        ByteBuffer data; boolean[] visible;
-        void size(int bones) {
-            if (visible != null && visible.length == bones) return;
-            if (data != null) MemoryUtil.memFree(data);
-            data = MemoryUtil.memAlloc(bones * PoseSnapshot.STRIDE); visible = new boolean[bones];
+        final float[] state; final byte[] flags;
+        Match match;
+        Template(int bones) {
             state = new float[bones * FLOATS]; flags = new byte[bones];
         }
-        long bytes() { return visible == null ? 0 : estimate(visible.length); }
-        void close() { if (data != null) MemoryUtil.memFree(data); data = null; visible = null; }
+        long bytes() { return estimate(flags.length); }
     }
+    private final PosePool poses;
     private final IdentityHashMap<Object, Template> live = new IdentityHashMap<>();
     private final Set<Template> pending = Collections.newSetFromMap(new IdentityHashMap<>());
     private final IdentityHashMap<Object, Object> owners = new IdentityHashMap<>();
     /** Per model, how often a different animatable took it over; catches A -> B -> A nesting inside one base pass. */
     private final IdentityHashMap<Object, long[]> handovers = new IdentityHashMap<>();
-    private final ArrayDeque<Template> idle = new ArrayDeque<>();
+    private final ArrayList<Template> idle = new ArrayList<>();
     private float[] state = new float[0];
     private byte[] flags = new byte[0];
     private long bytes;
 
-    public static long estimate(int bones) { return 256L + bones * (PoseSnapshot.STRIDE + FLOATS * 4L + 2); }
+    public RerenderPoses(PosePool poses) { this.poses = poses; }
+
+    public static long estimate(int bones) { return 256L + bones * (FLOATS * 4L + 1); }
 
     /** Reads every value GeckoLib's traversal derives a bone matrix or its visibility from. */
     static void state(List<GeoBone> bones, float[] out, byte[] flags) {
@@ -69,32 +71,52 @@ public final class RerenderPoses implements AutoCloseable {
         var previous = owners.put(model, animatable);
         if (previous == null || previous == animatable) return;
         handovers.computeIfAbsent(model, k -> new long[1])[0]++;
-        for (var it = live.entrySet().iterator(); it.hasNext();) {
-            var e = it.next();
-            if (e.getValue().model == model && e.getKey() != animatable) { recycle(e.getValue()); it.remove(); }
+        // Only the previous owner can have a live template for this model.
+        var old = live.get(previous);
+        if (old != null && old.model == model) {
+            live.remove(previous);
+            recycle(old);
         }
     }
 
     /** Starts a base-pass template: the bone state the traversal will read, recorded before it runs. */
-    public Template prepare(Object model, Object animatable, StaticMesh mesh) {
+    public Template prepare(Object model, Object animatable, StaticMesh mesh, Matrix4fc root, Matrix3fc rootNormal) {
         if (live.size() + pending.size() >= MAX_TEMPLATES) return null;
-        var t = idle.isEmpty() ? new Template() : idle.removeFirst();
-        bytes -= t.bytes(); t.size(mesh.order.size()); bytes += t.bytes();
+        var t = acquire(mesh.order.size());
         t.model = model; t.animatable = animatable; t.mesh = mesh; t.generation = handovers(model);
+        t.root.set(root); t.rootNormal.set(rootNormal);
         state(mesh.order, t.state, t.flags);
         pending.add(t); return t;
+    }
+
+    private Template acquire(int bones) {
+        // A mixed-model scene can return templates in a different order each frame.
+        // Keep their native buffers and arrays sized for the meshes that use them.
+        for (int i = idle.size() - 1; i >= 0; i--) {
+            var t = idle.get(i);
+            if (t.flags.length != bones) continue;
+            var last = idle.removeLast();
+            if (i < idle.size()) idle.set(i, last);
+            return t;
+        }
+        if (idle.size() == MAX_IDLE) {
+            var evicted = idle.removeFirst();
+            bytes -= evicted.bytes();
+        }
+        var t = new Template(bones);
+        bytes += t.bytes();
+        return t;
     }
 
     /**
      * Completes a template after a clean base pass. It is dropped when another animatable rendered the model meanwhile
      * (nested render) or the bones changed during the traversal.
      */
-    public boolean commit(Template t, Object renderer, Matrix4fc root, Matrix3fc rootNormal, PoseSnapshot pose) {
+    public boolean commit(Template t, Object renderer, PoseSnapshot pose) {
         if (!pending.remove(t)) return false;
-        if (owners.get(t.model) != t.animatable || handovers(t.model) != t.generation || !unchanged(t.mesh, t.state, t.flags) || pose.visible.length != t.visible.length) { recycle(t); return false; }
-        t.renderer = renderer; t.root.set(root); t.rootNormal.set(rootNormal);
-        MemoryUtil.memCopy(MemoryUtil.memAddress0(pose.data), MemoryUtil.memAddress0(t.data), t.data.capacity());
-        System.arraycopy(pose.visible, 0, t.visible, 0, t.visible.length);
+        if (owners.get(t.model) != t.animatable || handovers(t.model) != t.generation || !unchanged(t.mesh, t.state, t.flags) || pose.visible.length != t.flags.length) { recycle(t); return false; }
+        t.renderer = renderer;
+        t.match = new Match(poses.retain(pose), null);
         var old = live.put(t.animatable, t);
         if (old != null && old != t) recycle(old);
         return true;
@@ -104,16 +126,14 @@ public final class RerenderPoses implements AutoCloseable {
 
     public void discard(Template t) { if (pending.remove(t)) recycle(t); }
 
-    /** On a match fills {@code target} with the base pass's bones and this pass's colour/light/overlay. */
-    public Miss reuse(Object renderer, Object animatable, Object model, StaticMesh mesh, Matrix4fc root, Matrix3fc rootNormal,
-                      PoseSnapshot target, int colour, int light, int overlay) {
+    /** A match borrows the template's immutable pose. The caller retains it before queuing a draw. */
+    public Match find(Object renderer, Object animatable, Object model, StaticMesh mesh, Matrix4fc root, Matrix3fc rootNormal) {
         var t = live.get(animatable);
-        if (t == null) return Miss.NO_TEMPLATE;
-        if (t.renderer != renderer || t.model != model || t.mesh != mesh || t.visible.length != target.visible.length) return Miss.RENDERER;
-        if (!t.root.equals(root) || !t.rootNormal.equals(rootNormal)) return Miss.ROOT;
-        if (!unchanged(mesh, t.state, t.flags)) return Miss.BONES;
-        target.copyFrom(t.data, t.visible, colour, light, overlay);
-        return null;
+        if (t == null) return NO_TEMPLATE;
+        if (t.renderer != renderer || t.model != model || t.mesh != mesh) return RENDERER;
+        if (!t.root.equals(root) || !t.rootNormal.equals(rootNormal)) return ROOT;
+        if (!unchanged(mesh, t.state, t.flags)) return BONES;
+        return t.match;
     }
 
     public int size() { return live.size(); }
@@ -121,7 +141,11 @@ public final class RerenderPoses implements AutoCloseable {
 
     private void recycle(Template t) {
         t.renderer = t.model = t.animatable = null; t.mesh = null;
-        if (t.data != null && idle.size() < MAX_IDLE) idle.addLast(t); else { bytes -= t.bytes(); t.close(); }
+        if (t.match != null) {
+            poses.release(t.match.pose());
+            t.match = null;
+        }
+        if (idle.size() < MAX_IDLE) idle.add(t); else bytes -= t.bytes();
     }
 
     /** Templates are valid within one world render only. Pending base passes keep their slot until they end. */
@@ -131,9 +155,7 @@ public final class RerenderPoses implements AutoCloseable {
 
     @Override public void close() {
         clear();
-        for (var t : pending) { bytes -= t.bytes(); t.close(); }
         pending.clear();
-        for (var t : idle) { bytes -= t.bytes(); t.close(); }
         idle.clear(); bytes = 0;
     }
 }

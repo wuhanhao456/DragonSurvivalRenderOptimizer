@@ -11,6 +11,7 @@ import top.wu949.dsbr.optimizer.gpu.GpuDispatcher;
 public abstract class GameRendererScopeMixin {
     @WrapMethod(method = "renderLevel")
     private void dsbr$worldScope(DeltaTracker delta, Operation<Void> original) {
+        top.wu949.dsbr.optimizer.compat.IrisBridge.prepareWorld();
         GpuDispatcher.enterWorld();
         try { original.call(delta); }
         finally { GpuDispatcher.exitWorld(); }

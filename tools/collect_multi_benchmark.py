@@ -1,18 +1,18 @@
 """Archive the bounded render-only short benchmark; do not label it formal acceptance."""
-import argparse, hashlib, json, math, pathlib, shutil, statistics
+import argparse, datetime, hashlib, json, math, pathlib, shutil, statistics
 
 project = pathlib.Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser(); p.add_argument('--instance', required=True, type=pathlib.Path); a = p.parse_args()
 read = lambda path: json.loads(path.read_text(encoding='utf-8'))
 result = read(a.instance / 'multi-result.json'); rows = read(a.instance / 'multi-comparison.json')
-assert result['pass'] and result['rows'] == len(rows) == 18, 'Incomplete or failed matrix'
+assert result['pass'] and result['rows'] == len(rows) == 12, 'Incomplete or failed matrix'
 assert result['textureBytesAfterClear'] == result['meshBytesAfterClear'] == 0
 out = project / 'validation/multi-dragon-iris'; out.mkdir(exist_ok=True)
 points = [tuple(float(v) for v in r['camera'].strip('()').split(',')) for r in rows]
 assert all(max(p[i] for p in points) - min(p[i] for p in points) < .1 for i in range(3)), 'Camera moved'
 groups = []
 for count in (1, 4, 12):
-    for mode in ('VANILLA', 'TEXTURES', 'GPU'):
+    for mode in ('VANILLA', 'GPU'):
         group = [r for r in rows if r['dragonPlayers'] == count and r['mode'] == mode]
         assert len(group) == 2 and {r['repetition'] for r in group} == {1, 2}
         for row in group:
@@ -25,7 +25,9 @@ for count in (1, 4, 12):
                 stats = row['stats']; assert stats['attribution']['entity']['GPU_PASS'] / stats['frameSamples'] >= count * 1.8
             if mode != 'VANILLA': assert row['stats']['totals'].get('READBACK', 0) == 0
         frames = sum(r['stats']['frameSamples'] for r in group)
-        def stage_ms(stage): return sum(r['stats']['totals'].get(stage + '_NANOS', 0) for r in group) / frames / 1e6
+        def stage_ms(stage):
+            values = [r['stats']['totals'].get(stage + '_NANOS') for r in group]
+            return sum(values) / frames / 1e6 if all(v is not None for v in values) else None
         groups.append({'dragonPlayers': count, 'mode': mode, 'averageFps': frames / sum(r['samplingSeconds'] for r in group),
                        'meanRunP50Ms': statistics.mean(r['stats']['frameTimeMs']['p50'] for r in group),
                        'meanRunP95Ms': statistics.mean(r['stats']['frameTimeMs']['p95'] for r in group),
@@ -37,9 +39,9 @@ for count in (1, 4, 12):
                        'peakTextureBytes': max(r['stats'].get('peaks', {}).get('TEXTURE_RESOURCE_BYTES', 0) for r in group),
                        'peakGpuResourceBytes': max(r['stats'].get('peaks', {}).get('GPU_RESOURCE_BYTES', 0) for r in group)})
 for name in ('multi-result.json', 'multi-comparison.json', 'players-1.png', 'players-4.png', 'players-12.png'): shutil.copyfile(a.instance / name, out / name)
-summary = {'date': '2026-10-06', 'testedJarSha256': hashlib.sha256((a.instance / 'mods/optimizer.jar').read_bytes()).hexdigest(),
-           'hardware': {'cpu': 'Intel Core i7-13700K', 'gpu': 'NVIDIA RTX 5070 Ti', 'driver': '596.49'},
-           'shader': 'ComplementaryReimagined_r5.9', 'renderOnlySyntheticPlayers': True, 'networkLoadMeasured': False,
+summary = {'date': datetime.date.today().isoformat(), 'testedJarSha256': hashlib.sha256((a.instance / 'mods/optimizer.jar').read_bytes()).hexdigest(),
+           'hardware': None,  # This collector does not query hardware; do not copy old machine metadata.
+           'shader': next((line.split('=', 1)[1] for line in (a.instance / 'config/iris.properties').read_text(encoding='utf-8').splitlines() if line.startswith('shaderPack=')), None) if (a.instance / 'config/iris.properties').is_file() else None, 'renderOnlySyntheticPlayers': True, 'networkLoadMeasured': False,
            'warmupSeconds': 5, 'sampleSecondsPerRun': 15, 'repetitions': 2, 'secondRunModeOrderReversed': True,
            'resolution': '1280x720', 'renderDistance': 6, 'vsync': False, 'fpsUncapped': True,
            'quantileMethod': 'Average of two run quantiles, not pooled quantiles',

@@ -35,15 +35,17 @@ public interface GeoRendererMixin {
     }
     @WrapMethod(method = "renderCubesOfBone")
     default void beloong$cubes(PoseStack pose, GeoBone bone, VertexConsumer buffer, int light, int overlay, int colour, Operation<Void> original) {
+        // Keep normal GPU submission and CPU fallback free of per-bone clocks, attribution and
+        // renderer-kind branches. Switching to a cold CPU/SOUL branch caused repeated C2 traps.
+        if (!Diagnostics.INSTANCE.detailed()) {
+            if (!GpuDispatcher.bone(pose, bone, buffer, light, overlay, colour)) original.call(pose, bone, buffer, light, overlay, colour);
+            return;
+        }
         var kind = RendererAdmission.kind(this);
         if (kind == RendererAdmission.Kind.OTHER) { original.call(pose, bone, buffer, light, overlay, colour); return; }
-        // Per-bone timing of the GPU capture costs two clock reads per bone; only detailed diagnostics pay for it.
-        // CPU submission is always timed: validation relies on it and the CPU path dwarfs the clock reads.
-        boolean timed = Diagnostics.INSTANCE.detailed();
-        long start = timed ? System.nanoTime() : 0;
-        if (GpuDispatcher.bone(pose, bone, buffer, light, overlay, colour)) { if (timed) Diagnostics.INSTANCE.nanos("GPU_BONE_SUBMIT", System.nanoTime() - start); }
+        long start = System.nanoTime();
+        if (GpuDispatcher.bone(pose, bone, buffer, light, overlay, colour)) Diagnostics.INSTANCE.nanos("GPU_BONE_SUBMIT", System.nanoTime() - start);
         else {
-            if (!timed) start = System.nanoTime();
             original.call(pose, bone, buffer, light, overlay, colour);
             long elapsed = System.nanoTime() - start;
             Diagnostics.INSTANCE.nanos("CPU_VERTEX_SUBMIT", elapsed);

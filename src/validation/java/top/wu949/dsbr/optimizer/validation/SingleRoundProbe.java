@@ -188,8 +188,7 @@ public final class SingleRoundProbe {
                 screenshot(mc,"inventory"); var totals=(Map<?,?>)Diagnostics.INSTANCE.snapshot().get("totals"); check(number(totals,"GUI_CPU_PASS")>0,"Inventory did not use protected CPU preview");
                 mc.setScreen(null); OptimizerConfig.MODE.set(OptimizerConfig.Mode.VANILLA); stage=6; ticks=0; return;
             }
-            if(stage==6 && ticks>=10) { OptimizerConfig.MODE.set(OptimizerConfig.Mode.TEXTURES); stage=7; ticks=0; return; }
-            if(stage==7 && ticks>=10) { OptimizerConfig.MODE.set(OptimizerConfig.Mode.GPU); reload=mc.reloadResourcePacks(); stage=8; ticks=0; return; }
+            if(stage==6 && ticks>=10) { OptimizerConfig.MODE.set(OptimizerConfig.Mode.GPU); reload=mc.reloadResourcePacks(); stage=8; ticks=0; return; }
             if(stage==8 && reload.isDone() && ticks>=60) {
                 reload.join(); check(GpuDispatcher.enabled(),"GPU disabled after mode/reload lifecycle checks");
                 finish(mc,null);

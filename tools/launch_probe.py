@@ -175,7 +175,7 @@ for lib in libraries:
 values = {'auth_player_name': 'RenderProbe', 'auth_uuid': uuid.UUID(bytes=hashlib.md5(b'OfflinePlayer:RenderProbe').digest(), version=3).hex, 'auth_access_token': '0',
           'clientid': '', 'auth_xuid': '', 'user_type': 'legacy', 'version_type': 'release', 'version_name': args.game_jar.stem,
           'game_directory': str(root), 'assets_root': str(args.runtime / 'assets'), 'assets_index_name': spec['assetIndex']['id'],
-          'natives_directory': str(natives), 'launcher_name': 'BeLoongRenderValidation', 'launcher_version': '1',
+          'natives_directory': str(natives), 'launcher_name': 'BeLoongRenderValidation', 'launcher_version': '1', 'primary_jar_name': args.game_jar.name,
           'classpath': os.pathsep.join(map(str, [*libraries, root / args.game_jar.name])), 'library_directory': str(args.runtime / 'libraries'), 'classpath_separator': os.pathsep}
 def expand(items):
     output = []

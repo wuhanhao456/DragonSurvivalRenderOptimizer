@@ -14,9 +14,9 @@ assert digest(jar) == tested_hash == digest(a.fallback / 'mods/optimizer.jar'), 
 assert runtime['afterClearTextureBytes'] == runtime['afterClearMeshBytes'] == 0, 'Resource cleanup failed'
 assert runtime['modId'] == 'dsbr', 'Wrong identity or legacy takeover'
 out = project / 'validation'; target = out / 'runtime-iris'; target.mkdir(parents=True, exist_ok=True)
-files = ['probe-result.json', 'baseline-textures.json', 'equivalent-state.json', 'changed-skin.json', 'changed-armor.json', 'restored-skin.json', 'gpu-mode.json', 'after-reload.json', 'plain-textures.png']
+files = ['probe-result.json', 'baseline-gpu-cache.json', 'equivalent-state.json', 'changed-skin.json', 'changed-armor.json', 'restored-skin.json', 'gpu-mode.json', 'after-reload.json', 'plain-gpu.png']
 inventory = {}
-for mode in ('vanilla', 'textures', 'gpu'):
+for mode in ('vanilla', 'gpu'):
     name = 'inventory-' + mode
     files.extend((name + '.json', name + '.png', name + '-screen.txt'))
     stats = read(a.runtime / (name + '.json'))
@@ -27,7 +27,7 @@ for mode in ('vanilla', 'textures', 'gpu'):
     inventory[mode] = {'pass': True, 'screen': (a.runtime / (name + '-screen.txt')).read_text(), 'guiCpuPasses': stats['totals'].get('GUI_CPU_PASS', 0), 'worldGpuPasses': stats['totals'].get('GPU_PASS', 0)}
 shaders = []
 for i in range(8):
-    prefix = f'shader-{i}'; files.extend(prefix + suffix for suffix in ('-name.txt', '-gpu.json', '-textures.png', '-gpu.png'))
+    prefix = f'shader-{i}'; files.extend(prefix + suffix for suffix in ('-name.txt', '-gpu.json', '-vanilla.png', '-gpu.png'))
     stats = read(a.runtime / (prefix + '-gpu.json')); totals = stats['totals']
     faults = {k: v for k, v in stats['fallbacks'].items() if k != 'benchmark cancelled'}
     assert totals.get('GPU_PASS', 0) > 0 and totals.get('READBACK', 0) == 0 and not faults, 'Shader rendering failed'

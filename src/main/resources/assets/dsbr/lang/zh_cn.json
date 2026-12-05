@@ -1,7 +1,7 @@
 {
   "dsbr.configuration.title": "DSRO 渲染优化",
   "dsbr.configuration.mode": "渲染模式",
-  "dsbr.configuration.mode.tooltip": "GPU：纹理优化与 GPU 渲染，包含动态龙魂合批。TEXTURES：仅纹理优化。VANILLA：原版渲染。不支持的路径自动回退。",
+  "dsbr.configuration.mode.tooltip": "GPU：纹理优化与 GPU 渲染，包含动态龙魂合批。VANILLA：原版渲染。不支持的路径自动回退。",
   "dsbr.configuration.textureBudgetMiB": "纹理预算（MiB）",
   "dsbr.configuration.textureBudgetMiB.tooltip": "纹理缓存软预算；当前帧使用的纹理仍受保护。",
   "dsbr.configuration.meshBudgetMiB": "几何预算（MiB）",
@@ -19,7 +19,6 @@
   "dsbr.configuration.reuseRerenderPoses": "复用重渲染姿态",
   "dsbr.configuration.reuseRerenderPoses.tooltip": "GPU 模式下，DS 的发光层和盔甲层会在同一帧再次绘制龙模型。复用本帧已算好的骨骼矩阵，不再重新遍历骨骼；只在完全一致时复用。",
   "dsbr.configuration.mode.GPU": "GPU 与纹理优化",
-  "dsbr.configuration.mode.TEXTURES": "仅纹理优化",
   "dsbr.configuration.mode.VANILLA": "原版渲染",
   "dsbr.configuration.lowEndGpuSupport": "低端显卡支持",
   "dsbr.configuration.lowEndGpuSupport.tooltip": "保留当前模型；隐藏龙魂模型，使用基础皮肤，关闭发光、盔甲外观和背包装饰。32 格内动画降至每秒 5 次，远处固定姿态。也支持 CPU 回退，关闭后恢复。"
