@@ -5,12 +5,15 @@ struct Bone { mat4 position; mat4 normal; uvec4 draw; };
 layout(std430,binding=0) readonly buffer Geometry { Quad quads[]; };
 layout(std430,binding=1) readonly buffer Poses { Bone bones[]; };
 layout(std430,binding=2) writeonly buffer Output { uint outputWords[]; };
+// First bone (high bit: material override), followed by colour, light and overlay.
+layout(std430,binding=3) readonly buffer Passes { uvec4 passes[]; };
 uniform uint quadCount;
 uniform uint instanceCount;
 uniform uint boneCount;
 uniform uint stride;
 uniform uvec3 entityIds;
 uniform bool recalculateNormal;
+uniform bool indexedPoses;
 uint normByte(float x) { return uint(int(clamp(x,-1.0,1.0)*127.0))&255u; }
 uint packNormal(vec3 n) { return normByte(n.x) | (normByte(n.y)<<8u) | (normByte(n.z)<<16u); }
 vec3 safeUnit(vec3 v) { float s=dot(v,v); return s>1e-30 ? v*inversesqrt(s) : vec3(0.0); }
@@ -58,7 +61,16 @@ void storeIrisPair(uint at, uvec3 first, uvec2 firstUv, uvec3 second, uvec2 seco
 void main() {
     uint id=gl_GlobalInvocationID.x;
     if(id>=quadCount*instanceCount) return;
-    Quad q=quads[id%quadCount]; Bone b=bones[(id/quadCount)*boneCount+q.meta.x];
+    Quad q=quads[id%quadCount];
+    uint instance=id/quadCount;
+    Bone b;
+    if(indexedPoses) {
+        uvec4 pass=passes[instance];
+        b=bones[(pass.x&0x7fffffffu)+q.meta.x];
+        if((pass.x&0x80000000u)!=0u && b.draw.w!=0u) b.draw.xyz=pass.yzw;
+    } else {
+        b=bones[instance*boneCount+q.meta.x];
+    }
     vec3 p[4]; vec2 uv[4];
     uv[0]=q.uv01.xy; uv[1]=q.uv01.zw; uv[2]=q.uv23.xy; uv[3]=q.uv23.zw;
     for(int i=0;i<4;i++) p[i]=(b.position*q.p[i]).xyz;

@@ -14,7 +14,6 @@ import org.joml.Matrix4f;
 import org.lwjgl.opengl.*;
 import org.lwjgl.system.MemoryUtil;
 import software.bernie.geckolib.cache.object.*;
-import java.nio.ByteBuffer;
 import java.util.*;
 
 public final class GpuDispatcher {
@@ -35,9 +34,10 @@ public final class GpuDispatcher {
         RendererAdmission.Kind kind;
         Class<?> family;
         /** Same-frame re-render reuse: only DS's own renderer, whose traversal and layers are audited. */
-        boolean clean = true, reused;
+        boolean clean = true, reused, sharePose;
         Object renderer;
         int light, overlay, colour;
+        PoseMaterial material;
         PoseSnapshot expected;
         List<Tracked> tracked;
         RerenderPoses.Template template;
@@ -45,15 +45,18 @@ public final class GpuDispatcher {
         Binding lastBinding;
         long bindingGeneration = -1;
     }
-    private record Command(StaticMesh mesh, BudgetCache.Entry<StaticMesh> entry, PoseSnapshot pose, IrisBridge.Attributes attributes, boolean glow, boolean soul, RendererAdmission.Kind kind, Class<?> family) {}
+    private record Command(StaticMesh mesh, BudgetCache.Entry<StaticMesh> entry, PoseSnapshot pose, PoseMaterial material,
+                           IrisBridge.Attributes attributes, boolean sharePose, boolean glow, boolean soul,
+                           RendererAdmission.Kind kind, Class<?> family) implements SharedPoseBuffer.Instance {}
     private static final ComputeProgram compute = new ComputeProgram();
     private static final PosePool poses = new PosePool();
     private static final PoseStaging staging = new PoseStaging();
+    private static final SharedPoseBuffer sharedPoses = new SharedPoseBuffer();
     private static final BudgetCache<ModelKey, StaticMesh> meshes = new BudgetCache<>(StaticMesh::close);
     private static final Map<VertexConsumer, Binding> bindings = new WeakHashMap<>();
     private static final DeferredBatches<Object, RenderType, Command> queues = new DeferredBatches<>();
     private static final Deque<Context> contexts = new ArrayDeque<>();
-    private static final RerenderPoses rerenders = new RerenderPoses();
+    private static final RerenderPoses rerenders = new RerenderPoses(poses);
     private static boolean failed;
     private static int glowDepth;
     private static long bindingGeneration;
@@ -64,6 +67,7 @@ public final class GpuDispatcher {
     public static void exitGlow() { glowDepth--; }
     private static long pendingBytes;
     private static long workingBytes;
+    private static int streamingPoseBytes;
     private static int poseBuffer, outputBuffer, arrayObject;
     private static long ssboLimit, workGroupLimit;
     /** Batches checked with glGetError after a (re)start; later batches are only sampled to avoid a CPU/GPU sync each time. */
@@ -103,29 +107,43 @@ public final class GpuDispatcher {
         boolean reuse = reuseEnabled();
         // Any render of a shared baked model, even one that stays on the CPU, may rewrite its bones' tracked matrices.
         if (reuse) rerenders.touch(model, animatable);
-        var c = begin(renderer, model, type, buffer);
-        if (!reuse || c.mesh == null || !reusable(renderer, c.kind)) return c;
-        c.light = light; c.overlay = overlay; c.colour = colour;
-        var root = stack.last();
-        if (!rerender) {
+        var c = admit(renderer, model, type, buffer);
+        if (c.mesh == null) return c;
+        boolean eligible = reuse && reusable(renderer, c.kind);
+        if (eligible && rerender) findRerender(c, renderer, animatable, model, stack.last(), colour, light, overlay);
+        if (c.pose == null) {
+            int bones = c.mesh.bones.size();
+            c.pose = OptimizationStage.VALUE >= 3 ? poses.acquire(bones) : new PoseSnapshot(bones);
+        }
+        if (eligible && !rerender) {
             // Templates count against the geometry budget; over budget the re-render simply traverses.
-            if (bytes() + RerenderPoses.estimate(c.mesh.order.size()) <= OptimizerConfig.meshMiB() * 1048576L) {
+            if (bytes() + RerenderPoses.estimate(c.mesh.order.size()) <= meshBudget()) {
+                c.light = light; c.overlay = overlay; c.colour = colour;
                 c.renderer = renderer;
+                var root = stack.last();
                 c.template = rerenders.prepare(model, animatable, c.mesh, root.pose(), root.normal());
             }
-            return c;
-        }
-        // Verification still traverses and compares the traversal's capture with the reused bones at end().
-        var target = VERIFY_RERENDER ? new PoseSnapshot(c.mesh.bones.size()) : c.pose;
-        var miss = rerenders.reuse(renderer, animatable, model, c.mesh, root.pose(), root.normal(), target, colour, light, overlay);
-        if (miss == null) {
-            Diagnostics.INSTANCE.count(Diagnostics.Counter.RERENDER_POSE_REUSED, "reuse");
-            if (VERIFY_RERENDER) { c.expected = target; c.tracked = tracked(c.mesh); } else c.reused = true;
-        } else {
-            if (target != c.pose) target.close();
-            Diagnostics.INSTANCE.count(Diagnostics.Counter.RERENDER_POSE_MISS, "miss/" + miss.name());
         }
         return c;
+    }
+    private static void findRerender(Context c, Object renderer, Object animatable, BakedGeoModel model, PoseStack.Pose root,
+                                     int colour, int light, int overlay) {
+        var match = rerenders.find(renderer, animatable, model, c.mesh, root.pose(), root.normal());
+        if (match.miss() != null) {
+            Diagnostics.INSTANCE.count(Diagnostics.Counter.RERENDER_POSE_MISS, "miss/" + match.miss().name());
+            return;
+        }
+        // Verification still traverses and compares the traversal's capture with the reused bones at end().
+        var pose = poses.retain(match.pose());
+        c.material = new PoseMaterial(colour, light, overlay);
+        Diagnostics.INSTANCE.count(Diagnostics.Counter.RERENDER_POSE_REUSED, "reuse");
+        if (VERIFY_RERENDER) {
+            c.expected = pose;
+            c.tracked = tracked(c.mesh);
+        } else {
+            c.pose = pose;
+            c.reused = c.sharePose = true;
+        }
     }
     /** Validation only: traverse anyway and compare with the reused bones and the tracked matrices left in place. */
     private static final boolean VERIFY_RERENDER = Boolean.getBoolean("dsbr.verifyRerenderPoses");
@@ -140,19 +158,24 @@ public final class GpuDispatcher {
     private static void verify(Context c, boolean completed) {
         try {
             boolean same = completed && Arrays.equals(c.expected.visible, c.pose.visible);
-            for (int i = 0; same && i < c.pose.visible.length; i++)
-                if (c.pose.visible[i] && c.pose.data.slice(i * PoseSnapshot.STRIDE, PoseSnapshot.STRIDE).compareTo(c.expected.data.slice(i * PoseSnapshot.STRIDE, PoseSnapshot.STRIDE)) != 0) same = false;
+            for (int i = 0; same && i < c.pose.visible.length; i++) {
+                if (!c.pose.visible[i]) continue;
+                int at = i * PoseSnapshot.STRIDE;
+                same = c.pose.data.slice(at, PoseSnapshot.DRAW_OFFSET).equals(c.expected.data.slice(at, PoseSnapshot.DRAW_OFFSET))
+                        && c.pose.colours[i] == c.material.colour() && c.pose.lights[i] == c.material.light()
+                        && c.pose.overlays[i] == c.material.overlay();
+            }
             Diagnostics.INSTANCE.count(same ? Diagnostics.Counter.RERENDER_POSE_VERIFIED : Diagnostics.Counter.RERENDER_POSE_MISMATCH, "verify");
             // Skipping the traversal leaves the tracked matrices of the base pass; the traversal must not have changed them.
             for (var t : c.tracked) {
                 boolean kept = Objects.equals(t.model, t.bone.getModelSpaceMatrix()) && Objects.equals(t.local, t.bone.getLocalSpaceMatrix()) && Objects.equals(t.world, t.bone.getWorldSpaceMatrix());
                 Diagnostics.INSTANCE.count(kept ? Diagnostics.Counter.RERENDER_TRACKED_VERIFIED : Diagnostics.Counter.RERENDER_TRACKED_MISMATCH, "verify");
             }
-        } finally { c.expected.close(); c.expected = null; c.tracked = null; }
+        } finally { poses.release(c.expected); c.expected = null; c.tracked = null; c.material = null; }
     }
     /** True when this re-render already holds the base pass's bones and must not traverse the skeleton again. */
     public static boolean reused(Context c) { return c.reused; }
-    private static Context begin(Object renderer, BakedGeoModel model, RenderType type, VertexConsumer buffer) {
+    private static Context admit(Object renderer, BakedGeoModel model, RenderType type, VertexConsumer buffer) {
         var c = new Context(); contexts.push(c);
         c.soul = top.wu949.dsbr.optimizer.soul.SoulRenderContext.active();
         c.kind = RendererAdmission.kind(renderer); c.family = renderer.getClass();
@@ -180,20 +203,23 @@ public final class GpuDispatcher {
                     RendererAdmission.quarantine(renderer, e); fallback("NPC mesh rejected"); return c;
                 }
                 if (mesh.quads.isEmpty() || mesh.bytes() > OptimizerConfig.meshMiB() * 1048576L) { fallback("mesh exceeds budget or empty model"); return c; }
-                poses.prune(System.nanoTime(), OptimizerConfig.meshMiB() * 1048576L - meshes.bytes() - workingBytes - pendingBytes - mesh.bytes());
-                long available = OptimizerConfig.meshMiB() * 1048576L - workingBytes - pendingBytes - poses.idleBytes() - mesh.bytes() - auxiliaryBytes() - top.wu949.dsbr.optimizer.lowend.LowEndAnimations.bytes();
+                poses.prune(System.nanoTime(), meshBudget() - (bytes() - poses.idleBytes()) - mesh.bytes());
+                long available = meshBudget() - (bytes() - meshes.bytes()) - mesh.bytes();
                 meshes.prune(System.nanoTime(), Long.MAX_VALUE, available);
                 if (meshes.bytes() > available) { fallback("leased meshes exhaust budget"); return c; }
                 mesh.upload(); meshes.put(key, mesh, mesh.bytes(), System.nanoTime()); entry = meshes.get(key, System.nanoTime());
             }
-            long reserve = (long)entry.value.quads.size() * attributes.format().getVertexSize() * 4 + PoseSnapshot.retainedBytes(entry.value.bones.size());
-            if (BatchLimits.instances(entry.value.quads.size(), entry.value.bones.size(), attributes.format().getVertexSize(), OptimizerConfig.meshMiB() * 1048576L,
+            long output = outputBytes(entry.value, attributes);
+            long snapshot = PoseSnapshot.retainedBytes(entry.value.bones.size());
+            long reserve = output + snapshot;
+            if (BatchLimits.instances(entry.value.quads.size(), entry.value.bones.size(), attributes.format().getVertexSize(), meshBudget(),
                     ssboLimit, workGroupLimit) < 1) { fallback("geometry exceeds GL dispatch limits"); return c; }
-            poses.prune(System.nanoTime(), OptimizerConfig.meshMiB() * 1048576L - meshes.bytes() - workingBytes - pendingBytes - reserve);
-            long singleWorkingBytes = (long)entry.value.quads.size() * attributes.format().getVertexSize() * 4 + (long)entry.value.bones.size() * 288;
-            if (bytes() + reserve + singleWorkingBytes > OptimizerConfig.meshMiB() * 1048576L) { fallback("pending pose/vertex budget exhausted"); return c; }
+            poses.prune(System.nanoTime(), meshBudget() - (bytes() - poses.idleBytes()) - reserve);
+            long singleWorkingBytes = output + (long)entry.value.bones.size() * PoseSnapshot.STRIDE * 2;
+            if (bytes() + reserve + singleWorkingBytes > meshBudget()) { fallback("pending pose/vertex budget exhausted"); return c; }
             c.mesh = entry.value; c.entry = entry; c.binding = binding; c.attributes = attributes;
-            c.pose = OptimizationStage.VALUE >= 3 ? poses.acquire(c.mesh.bones.size()) : new PoseSnapshot(c.mesh.bones.size()); c.start = System.nanoTime(); entry.leases++; pendingBytes += reserve;
+            c.start = System.nanoTime(); entry.leases++;
+            pendingBytes += output + (OptimizationStage.VALUE >= 3 ? 0 : snapshot);
             c.glow = glowDepth > 0;
             Diagnostics.INSTANCE.peak("GPU_RESOURCE_BYTES", bytes());
         } catch (Exception | LinkageError e) { disable("GPU initialization", e); }
@@ -209,7 +235,7 @@ public final class GpuDispatcher {
         if (binding == null || binding.source != c.binding.source || !Objects.equals(binding.type, c.binding.type)) { c.clean = false; fallback("bone consumer changed"); return false; }
         var index = c.mesh.bones.get(bone); if (index == null) { c.clean = false; return false; }
         if (!bone.isHidden() && c.pose.visible[index]) { c.clean = false; fallback("bone submitted twice in a single pass"); return false; }
-        if (colour != c.colour || light != c.light || overlay != c.overlay) c.clean = false;
+        if (c.template != null && (colour != c.colour || light != c.light || overlay != c.overlay)) c.clean = false;
         if (!bone.isHidden()) c.pose.bone(index, pose.last(), colour, light, overlay);
         return true;
     }
@@ -219,34 +245,36 @@ public final class GpuDispatcher {
         if (context.expected != null) verify(context, completed);
         Diagnostics.INSTANCE.nanos("GPU_POSE_CAPTURE", System.nanoTime() - context.start);
         Diagnostics.INSTANCE.nanos(context.kind == RendererAdmission.Kind.NPC ? "NPC_GPU_POSE_CAPTURE" : context.kind == RendererAdmission.Kind.SOUL ? "SOUL_GPU_POSE_CAPTURE" : "PLAYER_GPU_POSE_CAPTURE", System.nanoTime() - context.start);
+        boolean drawable = completed && context.pose.anyVisible();
         if (context.template != null) {
-            if (completed && context.clean && context.pose.anyVisible()) rerenders.commit(context.template, context.renderer, context.pose);
+            if (drawable && context.clean) context.sharePose = rerenders.commit(context.template, context.renderer, context.pose);
             else rerenders.discard(context.template);
             context.template = null;
         }
-        if (completed && context.pose.anyVisible()) {
-            queues.add(context.binding.source, context.binding.type, new Command(context.mesh, context.entry, context.pose, context.attributes, context.glow, context.soul, context.kind, context.family));
-        } else release(new Command(context.mesh, context.entry, context.pose, context.attributes, context.glow, context.soul, context.kind, context.family));
+        var command = new Command(context.mesh, context.entry, context.pose, context.material, context.attributes,
+                context.sharePose, context.glow, context.soul, context.kind, context.family);
+        if (drawable) queues.add(context.binding.source, context.binding.type, command);
+        else release(command);
     }
     public static boolean has(Object source, RenderType type) { return queues.has(source, type); }
     /** Caller owns RenderType state and the original Iris phase. */
     public static void draw(Object source, RenderType type) {
         var commands = queues.take(source, type); if (commands == null) return;
         long stateStart = System.nanoTime();
-        try (var restore = OptimizationStage.VALUE >= 4 ? new GlBindings() : null) {
+        try (var restore = OptimizationStage.VALUE >= 4 ? new GlBindings(commands.stream().anyMatch(Command::sharePose)) : null) {
             // Group compatible commands even when other models are interleaved between them.
             var groups = new LinkedHashMap<BatchKey, List<Command>>();
             for (var command : commands) groups.computeIfAbsent(BatchKey.of(command), k -> new ArrayList<>()).add(command);
             for (var group : groups.values()) {
                 var command = group.getFirst();
-                long available = OptimizerConfig.meshMiB() * 1048576L - meshes.bytes() - pendingBytes - poses.idleBytes() - auxiliaryBytes() - top.wu949.dsbr.optimizer.lowend.LowEndAnimations.bytes();
+                long available = meshBudget() - (bytes() - workingBytes);
                 int max = Math.max(1, BatchLimits.instances(command.mesh.quads.size(), command.mesh.bones.size(), command.attributes.format().getVertexSize(), available,
                         ssboLimit, workGroupLimit));
                 for (int i = 0; i < group.size(); i += max) {
                     var batch = group.subList(i, Math.min(group.size(), i + max));
                     try {
                         if (OptimizationStage.VALUE >= 4) drawCommands(batch);
-                        else try (var perCommand = new GlBindings()) { drawCommands(batch); }
+                        else try (var perCommand = new GlBindings(false)) { drawCommands(batch); }
                     } catch (RuntimeException | LinkageError e) {
                         disable("GPU dispatch/draw", e);
                     }
@@ -267,29 +295,33 @@ public final class GpuDispatcher {
             // Errors left by unrelated earlier GL calls must not be blamed on (and disable) the GPU path.
             if (check) for (int i = 0; i < 16 && GL11.glGetError() != GL11.GL_NO_ERROR; i++) {}
             if (poseBuffer == 0) { poseBuffer = GL15.glGenBuffers(); outputBuffer = GL15.glGenBuffers(); arrayObject = GL30.glGenVertexArrays(); }
-            // A single snapshot already has the contiguous upload layout.
-            var packed = c.pose.data;
-            if (count > 1) {
-                int poseSize = packed.capacity();
-                packed = staging.prepare(Math.multiplyExact(poseSize, count));
-                for (int i = 0; i < count; i++) PoseStaging.copy(packed, i * poseSize, batch.get(i).pose.data);
-            }
-            GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, poseBuffer); GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, packed, GL15.GL_STREAM_DRAW);
-            Diagnostics.INSTANCE.count(Diagnostics.Counter.POSE_UPLOAD, "upload");
             int stride = c.attributes.format().getVertexSize();
-            GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, outputBuffer); GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, (long)quads * count * 4 * stride, GL15.GL_STREAM_DRAW);
-            workingBytes = ((long)quads * 4 * stride + c.pose.data.capacity()) * count;
-            Diagnostics.INSTANCE.peak("GPU_RESOURCE_BYTES", bytes());
+            long output = outputBytes(c.mesh, c.attributes) * count;
+            GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, outputBuffer); GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, output, GL15.GL_STREAM_DRAW);
+            workingBytes = output + streamingPoseBytes;
             try {
                 if (failed) throw new IllegalStateException("GPU was disabled earlier in this batch");
-                compute.dispatch(c.mesh.buffer, poseBuffer, outputBuffer, quads, count, c.mesh.bones.size(),
-                        new ComputeProgram.IrisIds(c.attributes.entity(), c.attributes.blockEntity(), c.attributes.item(), c.attributes.recalculateNormal()), stride);
+                boolean shared = batch.stream().anyMatch(Command::sharePose)
+                        && sharedPoses.upload(batch, Math.min(meshBudget() - bytes(), meshBudget() / 16 - sharedPoses.bytes()), staging);
+                if (shared) {
+                    if (sharedPoses.uploadedBytes() > 0) recordPoseUpload(sharedPoses.uploadedBytes());
+                    Diagnostics.INSTANCE.add("POSE_GPU_REUSED", sharedPoses.reusedInstances());
+                    Diagnostics.INSTANCE.add("POSE_PASS_BYTES", 16L * count);
+                } else {
+                    uploadStreamingPoses(batch);
+                    workingBytes = output + streamingPoseBytes;
+                }
+                Diagnostics.INSTANCE.peak("GPU_RESOURCE_BYTES", bytes());
+                compute.dispatch(c.mesh.buffer, shared ? sharedPoses.buffer() : poseBuffer, outputBuffer, quads, count, c.mesh.bones.size(),
+                        new ComputeProgram.IrisIds(c.attributes.entity(), c.attributes.blockEntity(), c.attributes.item(), c.attributes.recalculateNormal()),
+                        stride, shared ? sharedPoses.instanceBuffer() : 0);
                 if (check) throwOnError("OpenGL compute error");
             } catch (RuntimeException | LinkageError e) {
                 disable("compute dispatch; replaying captured geometry on CPU", e);
                 GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, outputBuffer);
                 for (int i = 0; i < count; i++) {
-                    var cpu = CpuVertexEncoder.encode(c.mesh, batch.get(i).pose, c.attributes);
+                    var command = batch.get(i);
+                    var cpu = CpuVertexEncoder.encode(c.mesh, command.pose, c.attributes, command.material);
                     try { GL15.glBufferSubData(GL15.GL_ARRAY_BUFFER, (long)i * quads * 4 * stride, cpu); }
                     finally { MemoryUtil.memFree(cpu); }
                 }
@@ -315,8 +347,33 @@ public final class GpuDispatcher {
             Diagnostics.INSTANCE.vertices(quads * count * 4);
         } finally { Diagnostics.INSTANCE.nanos("GPU_DRAW_CPU", System.nanoTime() - drawStart); }
     }
+    private static void uploadStreamingPoses(List<Command> batch) {
+        var first = batch.getFirst();
+        var packed = first.pose.data;
+        // A single unmodified snapshot already has the contiguous upload layout.
+        if (batch.size() > 1 || first.material != null) {
+            int poseSize = packed.capacity();
+            packed = staging.prepare(Math.multiplyExact(poseSize, batch.size()));
+            for (int i = 0; i < batch.size(); i++) {
+                var command = batch.get(i);
+                PoseStaging.copy(packed, i * poseSize, command.pose, command.material);
+            }
+        }
+        GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, poseBuffer);
+        GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, packed, GL15.GL_STREAM_DRAW);
+        streamingPoseBytes = packed.remaining();
+        recordPoseUpload(streamingPoseBytes);
+    }
+    private static void recordPoseUpload(int bytes) {
+        Diagnostics.INSTANCE.count(Diagnostics.Counter.POSE_UPLOAD, "upload");
+        Diagnostics.INSTANCE.add("POSE_UPLOAD_BYTES", bytes);
+    }
+    private static long outputBytes(StaticMesh mesh, IrisBridge.Attributes attributes) {
+        return (long)mesh.quads.size() * attributes.format().getVertexSize() * 4;
+    }
     private static void release(Command c) {
-        c.entry.leases--; pendingBytes -= (long)c.mesh.quads.size() * c.attributes.format().getVertexSize() * 4 + c.pose.retainedBytes();
+        c.entry.leases--;
+        pendingBytes -= outputBytes(c.mesh, c.attributes) + (OptimizationStage.VALUE >= 3 ? 0 : c.pose.retainedBytes());
         if (OptimizationStage.VALUE >= 3) poses.release(c.pose); else c.pose.close();
     }
     public static boolean enabled() { return !failed && OptimizerMixinPlugin.gpuCompatible && OptimizerConfig.MODE.get() == OptimizerConfig.Mode.GPU; }
@@ -326,22 +383,28 @@ public final class GpuDispatcher {
         if (c != null && c.kind != RendererAdmission.Kind.OTHER) Diagnostics.INSTANCE.count(c.kind == RendererAdmission.Kind.NPC ? Diagnostics.Counter.NPC_CPU_FALLBACK : c.kind == RendererAdmission.Kind.SOUL ? Diagnostics.Counter.SOUL_CPU_FALLBACK : Diagnostics.Counter.PLAYER_CPU_FALLBACK, reason);
     }
     public static void disable(String reason, Throwable error) { failed = true; Diagnostics.INSTANCE.reason("GPU", reason + (error == null ? "" : ": " + error)); if (error != null) RenderOptimizer.LOGGER.warn("GPU fallback: {}", reason, error); }
-    private static long auxiliaryBytes() { return staging.bytes() + CpuVertexScratch.INSTANCE.bytes() + rerenders.bytes(); }
+    private static long meshBudget() { return OptimizerConfig.meshMiB() * 1048576L; }
+    private static long auxiliaryBytes() { return staging.bytes() + sharedPoses.bytes() + CpuVertexScratch.INSTANCE.bytes() + rerenders.bytes(); }
     /** Live same-frame re-render templates; for diagnostics and tests. */
     public static int rerenderTemplates() { return rerenders.size(); }
-    public static long bytes() { return meshes.bytes() + pendingBytes + workingBytes + poses.idleBytes() + auxiliaryBytes() + top.wu949.dsbr.optimizer.lowend.LowEndAnimations.bytes(); }
+    public static long bytes() { return meshes.bytes() + pendingBytes + workingBytes + poses.idleBytes() + poses.leasedBytes() + auxiliaryBytes() + top.wu949.dsbr.optimizer.lowend.LowEndAnimations.bytes(); }
     public static void finishFrame() {
         rerenders.clear();
         if (!queues.isEmpty()) {
             disable("buffer source left commands unflushed at end of frame", null);
             queues.forEach(GpuDispatcher::release); queues.clear();
         }
+        sharedPoses.finishFrame();
     }
-    public static void maintenance() { poses.prune(System.nanoTime(), OptimizerConfig.meshMiB() * 1048576L - meshes.bytes() - workingBytes - pendingBytes - auxiliaryBytes() - top.wu949.dsbr.optimizer.lowend.LowEndAnimations.bytes()); meshes.prune(System.nanoTime(), OptimizerConfig.LOW_END.get() ? 10_000_000_000L : 30_000_000_000L, OptimizerConfig.meshMiB() * 1048576L - workingBytes - pendingBytes - poses.idleBytes() - auxiliaryBytes() - top.wu949.dsbr.optimizer.lowend.LowEndAnimations.bytes()); }
+    public static void maintenance() {
+        long now = System.nanoTime();
+        poses.prune(now, meshBudget() - (bytes() - poses.idleBytes()));
+        meshes.prune(now, OptimizerConfig.LOW_END.get() ? 10_000_000_000L : 30_000_000_000L, meshBudget() - (bytes() - meshes.bytes()));
+    }
     public static void clear() {
         queues.forEach(GpuDispatcher::release); queues.clear(); bindings.clear();
-        poses.clear(); rerenders.close(); meshes.clear(); compute.close(); staging.close(); CpuVertexScratch.INSTANCE.clear();
+        rerenders.close(); poses.clear(); meshes.clear(); compute.close(); staging.close(); sharedPoses.close(); CpuVertexScratch.INSTANCE.clear();
         if (poseBuffer != 0) { GL15.glDeleteBuffers(poseBuffer); GL15.glDeleteBuffers(outputBuffer); GL30.glDeleteVertexArrays(arrayObject); }
-        poseBuffer = outputBuffer = arrayObject = 0; pendingBytes = workingBytes = 0; checkedBatches = 0;
+        poseBuffer = outputBuffer = arrayObject = streamingPoseBytes = 0; pendingBytes = workingBytes = 0; checkedBatches = 0;
     }
 }

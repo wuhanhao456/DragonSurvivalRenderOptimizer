@@ -10,10 +10,13 @@ public final class GlBindings implements AutoCloseable {
     private final int vao = GL11.glGetInteger(GL30.GL_VERTEX_ARRAY_BINDING);
     private final int array = GL11.glGetInteger(GL15.GL_ARRAY_BUFFER_BINDING);
     private final int storage = GL11.glGetInteger(GL43.GL_SHADER_STORAGE_BUFFER_BINDING);
-    private final int[] indexed = new int[3];
-    private final long[] start = new long[3], size = new long[3];
-    public GlBindings() {
-        for (int i = 0; i < 3; i++) {
+    private final int[] indexed;
+    private final long[] start, size;
+    public GlBindings() { this(true); }
+    public GlBindings(boolean sharedPoses) {
+        int slots = sharedPoses ? 4 : 3;
+        indexed = new int[slots]; start = new long[slots]; size = new long[slots];
+        for (int i = 0; i < slots; i++) {
             indexed[i] = GL30.glGetIntegeri(GL43.GL_SHADER_STORAGE_BUFFER_BINDING, i);
             start[i] = GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_START, i);
             size[i] = GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_SIZE, i);
@@ -23,7 +26,7 @@ public final class GlBindings implements AutoCloseable {
         // Raw glUseProgram during compute leaves GlStateManager's cached value at the old program.
         GL20.glUseProgram(program); GlStateManager._glUseProgram(program);
         GlStateManager._glBindVertexArray(vao); GlStateManager._glBindBuffer(GL15.GL_ARRAY_BUFFER, array);
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < indexed.length; i++) {
             if (indexed[i] != 0 && size[i] > 0) GL30.glBindBufferRange(GL43.GL_SHADER_STORAGE_BUFFER, i, indexed[i], start[i], size[i]);
             else GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, i, indexed[i]);
         }
