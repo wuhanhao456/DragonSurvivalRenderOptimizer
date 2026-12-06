@@ -34,6 +34,32 @@ class ContractTest {
         var problems = Contracts.rerender(name -> name.equals("software.bernie.geckolib.renderer.GeoRenderer") ? geo : load(name));
         assertTrue(problems.contains("GeoRenderer#actuallyRender -> some/Mod.sideEffect"), problems.toString());
     }
+    @Test void flatNormalRuleIsDetectedFromRenderCubeAndFailsClosed() {
+        // GeckoLib 4.9.6 on the build classpath uses the camera-facing rule introduced in 4.9.4.
+        assertEquals(Contracts.FlatNormals.FACING, Contracts.flatNormals(this::load));
+        String geo = "software.bernie.geckolib.renderer.GeoRenderer";
+        java.util.function.Function<java.util.function.UnaryOperator<org.objectweb.asm.tree.MethodInsnNode>, Contracts.FlatNormals> rewritten = edit -> {
+            var node = load(geo);
+            var cube = node.methods.stream().filter(m -> m.name.equals("renderCube")).findFirst().orElseThrow();
+            for (var insn : cube.instructions.toArray())
+                if (insn instanceof org.objectweb.asm.tree.MethodInsnNode call && call.owner.equals("software/bernie/geckolib/util/RenderUtil")) {
+                    var replacement = edit.apply(call);
+                    if (replacement != call) cube.instructions.set(call, replacement);
+                }
+            return Contracts.flatNormals(name -> name.equals(geo) ? node : load(name));
+        };
+        // The pre-4.9.4 call is recognised as LEGACY.
+        assertEquals(Contracts.FlatNormals.LEGACY, rewritten.apply(call -> call.name.equals("isFlatQuad")
+                ? new org.objectweb.asm.tree.MethodInsnNode(org.objectweb.asm.Opcodes.INVOKESTATIC, call.owner, "fixInvertedFlatCube", "(Lsoftware/bernie/geckolib/cache/object/GeoCube;Lorg/joml/Vector3f;)V", false)
+                : call.name.equals("isFacingCamera") ? new org.objectweb.asm.tree.MethodInsnNode(org.objectweb.asm.Opcodes.INVOKESTATIC, "some/Mod", "facing", call.desc, false) : call));
+        // An unknown rule, or a mix of both, disables the geometry patches.
+        assertNull(rewritten.apply(call -> call.name.equals("isFacingCamera") ? new org.objectweb.asm.tree.MethodInsnNode(org.objectweb.asm.Opcodes.INVOKESTATIC, "some/Mod", "facing", call.desc, false) : call));
+        var node = load(geo);
+        node.methods.stream().filter(m -> m.name.equals("renderCube")).findFirst().orElseThrow().instructions.insert(
+                new org.objectweb.asm.tree.MethodInsnNode(org.objectweb.asm.Opcodes.INVOKESTATIC, "software/bernie/geckolib/util/RenderUtil", "fixInvertedFlatCube", "(Lsoftware/bernie/geckolib/cache/object/GeoCube;Lorg/joml/Vector3f;)V", false));
+        assertNull(Contracts.flatNormals(name -> name.equals(geo) ? node : load(name)));
+        assertNull(Contracts.flatNormals(name -> null));
+    }
     @Test void absentModReportsMissingClassesInsteadOfThrowing() {
         var problems = Contracts.check(name -> null, Contracts.IRIS_GROUP);
         assertTrue(problems.contains("class FullyBufferedMultiBufferSource"), problems.toString());

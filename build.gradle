@@ -18,8 +18,8 @@ neoForge {
     mods { dsbr { sourceSet(sourceSets.main) } }
 }
 dependencies {
-    implementation 'curse.maven:dragons-survival-420799:8973485'
-    implementation 'curse.maven:geckolib-388172:8350073'
+    implementation 'curse.maven:dragons-survival-420799:10073669'
+    implementation 'curse.maven:geckolib-388172:9939003'
     annotationProcessor 'net.fabricmc:sponge-mixin:0.15.2+mixin.0.8.7'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'

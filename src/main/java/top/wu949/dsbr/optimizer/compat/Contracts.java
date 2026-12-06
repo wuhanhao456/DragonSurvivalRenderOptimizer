@@ -64,11 +64,11 @@ public final class Contracts {
 
     /** Versions the releases were validated with; others are allowed and only reported as untested. */
     public static final Map<String, String> VALIDATED = Map.of(
-            "dragonsurvival", "2.0.71",
-            "geckolib", "4.9.3",
+            "dragonsurvival", "2.0.78",
+            "geckolib", "4.9.6",
             "iris", "1.8.14-beta.1+mc1.21.1",
             "sodium", "0.8.13+mc1.21.1",
-            "beloong", "0.10.1");
+            "beloong", "1.1.1");
 
     public static final Map<String, List<Method>> TEXTURES = Map.of(
             EDITOR, List.of(
@@ -206,6 +206,34 @@ public final class Contracts {
             }
         }
         return out;
+    }
+
+    /**
+     * How GeckoLib's default {@code renderCube} treats the normals of zero-thickness cubes. Up to 4.9.3 it calls
+     * {@code RenderUtil.fixInvertedFlatCube} (per-axis absolute values); from 4.9.4 it negates the normal of a flat
+     * quad that faces away from the camera ({@code isFlatQuad}/{@code isFacingCamera}) and skips the pivot
+     * translations of unrotated cubes. The CPU scratch path and the compute shader reproduce whichever is installed.
+     */
+    public enum FlatNormals { LEGACY, FACING }
+
+    private static final String RENDER_UTIL = "software/bernie/geckolib/util/RenderUtil";
+    private static final String RENDER_CUBE = "(" + POSE + "Lsoftware/bernie/geckolib/cache/object/GeoCube;" + CONSUMER + "III)V";
+    private static final Call FIX_INVERTED = new Call("renderCube", RENDER_CUBE, RENDER_UTIL, "fixInvertedFlatCube",
+            "(Lsoftware/bernie/geckolib/cache/object/GeoCube;Lorg/joml/Vector3f;)V");
+    private static final Call FLAT_QUAD = new Call("renderCube", RENDER_CUBE, RENDER_UTIL, "isFlatQuad",
+            "(Lsoftware/bernie/geckolib/cache/object/GeoCube;Lsoftware/bernie/geckolib/cache/object/GeoQuad;)Z");
+    private static final Call FACING_CAMERA = new Call("renderCube", RENDER_CUBE, RENDER_UTIL, "isFacingCamera",
+            "(Lorg/joml/Vector3f;Lorg/joml/Vector3f;)Z");
+    /** Reported in {@code missing=} when neither rule is recognised; the geometry patches then stay off. */
+    public static final String FLAT_NORMALS_MISSING = "GeoRenderer#renderCube -> flat-normal rule";
+
+    /** The installed GeckoLib's flat-cube normal rule, or null when {@code renderCube} matches neither. */
+    public static FlatNormals flatNormals(Function<String, ClassNode> loader) {
+        var node = loader.apply(GEO_RENDERER);
+        if (node == null) return null;
+        boolean facing = invokes(node, FLAT_QUAD) && invokes(node, FACING_CAMERA), legacy = invokes(node, FIX_INVERTED);
+        // A renderCube that mixes both rules is not one we have audited.
+        return facing == legacy ? null : facing ? FlatNormals.FACING : FlatNormals.LEGACY;
     }
 
     public static final Group IRIS_GROUP = new Group(

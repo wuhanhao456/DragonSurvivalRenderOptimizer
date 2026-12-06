@@ -22,6 +22,8 @@ import java.util.function.Function;
 public final class OptimizerMixinPlugin implements IMixinConfigPlugin {
     public static boolean texturesCompatible, gpuCompatible, irisCompatible, soulCompatible, lowEndCompatible, rerenderCompatible;
     public static String status = "not checked";
+    /** The installed GeckoLib's flat-cube normal rule; null until checked or when unrecognised (geometry patches off). */
+    public static Contracts.FlatNormals flatNormals;
     private static boolean geometryContracts;
 
     @Override
@@ -44,7 +46,9 @@ public final class OptimizerMixinPlugin implements IMixinConfigPlugin {
         texturesCompatible = !duplicate && check(loader, Contracts.TEXTURE_GROUP, problems);
         soulCompatible = texturesCompatible && check(loader, Contracts.SOUL_GROUP, problems);
         lowEndCompatible = soulCompatible && check(loader, Contracts.LOW_END_GROUP, problems);
-        geometryContracts = texturesCompatible && check(loader, Contracts.GPU_GROUP, problems);
+        flatNormals = Contracts.flatNormals(loader);
+        if (flatNormals == null) problems.add(Contracts.FLAT_NORMALS_MISSING);
+        geometryContracts = texturesCompatible && check(loader, Contracts.GPU_GROUP, problems) && flatNormals != null;
         gpuCompatible = geometryContracts;
         // Do not combine competing geometry backends.
         boolean otherBackend = versions.keySet().stream().anyMatch(id -> !id.equals("dsbr") && id.contains("bedrockrenderer"));
@@ -68,7 +72,7 @@ public final class OptimizerMixinPlugin implements IMixinConfigPlugin {
                 .toList();
         status = "versions=" + versions.entrySet().stream().filter(e -> relevant.contains(e.getKey())).toList()
                 + "; texture=" + texturesCompatible + "; GPU=" + gpuCompatible + "; Iris=" + irisCompatible + "; souls=" + soulCompatible
-                + "; lowEnd=" + lowEndCompatible + "; rerenderReuse=" + rerenderCompatible + "; NPC=" + OptionalNpcAdapter.status
+                + "; lowEnd=" + lowEndCompatible + "; rerenderReuse=" + rerenderCompatible + "; flatNormals=" + flatNormals + "; NPC=" + OptionalNpcAdapter.status
                 + (otherBackend ? "; other bedrock renderer detected: GPU disabled" : "")
                 + (duplicate ? "; duplicate standalone optimizer detected: integrated patches disabled" : "")
                 + (untested.isEmpty() ? "" : "; untested=" + untested)

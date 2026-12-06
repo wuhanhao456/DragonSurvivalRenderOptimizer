@@ -5,7 +5,8 @@ public final class NpcGeometryMeasurements {
     public static long calls, nanos;
     private static final ClassValue<Boolean> npc = new ClassValue<>() {
         @Override protected Boolean computeValue(Class<?> type) {
-            return type.getName().equals("com.zonlong.beloong.client.MoRenderer") || type.getName().equals("com.zonlong.beloong.client.DihuangLoongRenderer");
+            return java.util.Set.of("com.zonlong.beloong.client.MoRenderer", "com.zonlong.beloong.client.DihuangLoongRenderer",
+                    "com.zonlong.beloong.client.WhiteDragonRenderer").contains(type.getName());
         }
     };
     public static long begin(Object renderer) { return npc.get(renderer.getClass()) ? System.nanoTime() : 0; }

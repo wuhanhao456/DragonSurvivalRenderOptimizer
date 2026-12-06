@@ -14,6 +14,8 @@ uniform uint stride;
 uniform uvec3 entityIds;
 uniform bool recalculateNormal;
 uniform bool indexedPoses;
+// GeckoLib 4.9.4+ flat quads face the camera; in orthographic (GUI) sorting "towards the camera" is +z.
+uniform bool orthographicFacing;
 uint normByte(float x) { return uint(int(clamp(x,-1.0,1.0)*127.0))&255u; }
 uint packNormal(vec3 n) { return normByte(n.x) | (normByte(n.y)<<8u) | (normByte(n.z)<<16u); }
 vec3 safeUnit(vec3 v) { float s=dot(v,v); return s>1e-30 ? v*inversesqrt(s) : vec3(0.0); }
@@ -78,6 +80,7 @@ void main() {
     if((q.meta.y&1u)!=0u) n.x=abs(n.x);
     if((q.meta.y&2u)!=0u) n.y=abs(n.y);
     if((q.meta.y&4u)!=0u) n.z=abs(n.z);
+    if((q.meta.y&8u)!=0u && !(orthographicFacing ? n.z>=0.0 : dot(n,p[0])<=0.0)) n=-n;
     uint colour=b.draw.x;
     uint rgba=((colour>>16u)&255u)|(colour&65280u)|((colour&255u)<<16u)|(colour&4278190080u);
     // Unvisited/hidden bones emit degenerate, zero-alpha quads while keeping static indices.

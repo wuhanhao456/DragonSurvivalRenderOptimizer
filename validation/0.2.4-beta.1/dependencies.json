@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-06",
+  "reference": "BeLoong Core ccd7a1b (1.1.1): dragons-survival-420799:10073669, geckolib-388172:9939003",
+  "dragonsurvival": {
+    "coordinate": "curse.maven:dragons-survival-420799:10073669",
+    "version": "2.0.78",
+    "sha256": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+    "sourceComparison": "DragonSurvival 1.21.1 branch 90070efb8^ (last 2.0.71) .. b54e00aa1 (2.0.78)",
+    "relevantChanges": [
+      "DragonModel overrides handleAnimations and calls super (inventory resets lastRenderedInstance)",
+      "DragonEditorHandler.generateSkinTextures disables scissor inside the wrapped method",
+      "DragonSoulRenderer sets FakeClientPlayer.pauseAnimationsWithGame"
+    ],
+    "mixinTargetsChanged": false
+  },
+  "geckolib": {
+    "coordinate": "curse.maven:geckolib-388172:9939003",
+    "version": "4.9.6",
+    "sha256": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee",
+    "sourceComparison": "geckolib 1.21.1 branch c85142e (4.9.3) .. cc08a27 (4.9.6)",
+    "relevantChanges": [
+      "4.9.4 76ddd06d: flat-quad normals negated when facing away from the camera (isFlatQuad/isFacingCamera) instead of fixInvertedFlatCube",
+      "4.9.4: unrotated cubes skip pivot translations; prepMatrixForBone skips identity rotation/scale",
+      "4.9.4: handleAnimations uses AnimatableManager.getLastUpdateTime() instead of a tick accumulator",
+      "4.9.5: buffer refresh around actuallyRender in defaultRender"
+    ],
+    "mixinTargetsChanged": false,
+    "flatNormalsDetected": "FACING"
+  },
+  "beloong": {
+    "version": "1.1.1",
+    "inspected": "ccd7a1b",
+    "npcs": {
+      "Mo": "MoRenderer/MoEntity/MoModel",
+      "DihuangLoong": "DihuangLoongRenderer/DihuangLoongEntity/DihuangLoongModel",
+      "WhiteDragon": "WhiteDragonRenderer/WhiteDragonEntity/WhiteDragonModel (final renderer extends NpcRenderer, no render layers; 235 bones, 889 cubes, no flat cubes)"
+    }
+  },
+  "localBuildJar": {
+    "file": "dsro-0.2.4-beta.1.jar",
+    "sha256": "60ce1e5e2284d4aeac137a0269ca6f1c6e35401cd6ee245f981a624b58ab348d",
+    "checks": {
+      "dragonsurvivalDependency": "optional [0,)",
+      "geckolibDependencyDeclared": false,
+      "coreClassesOrReferences": 0,
+      "clientMixins": 17
+    },
+    "note": "Local build of this source; jars are not reproducible byte-for-byte across builds."
+  }
+}

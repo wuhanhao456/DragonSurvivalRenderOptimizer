@@ -10,9 +10,13 @@ import java.nio.ByteBuffer;
 /** Emergency replay using already captured matrices; also serves as an independent GL test oracle. */
 public final class CpuVertexEncoder {
     public static ByteBuffer encode(StaticMesh mesh, PoseSnapshot pose, IrisBridge.Attributes attributes) {
-        return encode(mesh, pose, attributes, null);
+        return encode(mesh, pose, attributes, null, false);
     }
     public static ByteBuffer encode(StaticMesh mesh, PoseSnapshot pose, IrisBridge.Attributes attributes, PoseMaterial material) {
+        return encode(mesh, pose, attributes, material, false);
+    }
+    /** {@code orthographic}: captured under {@code VertexSorting.ORTHOGRAPHIC_Z}, as the compute shader's uniform. */
+    public static ByteBuffer encode(StaticMesh mesh, PoseSnapshot pose, IrisBridge.Attributes attributes, PoseMaterial material, boolean orthographic) {
         int stride = attributes.format().getVertexSize();
         var out = MemoryUtil.memCalloc(mesh.quads.size() * 4 * stride);
         int quadIndex = 0;
@@ -25,6 +29,8 @@ public final class CpuVertexEncoder {
             if ((q.flatMask() & 1) != 0) normal.x = Math.abs(normal.x);
             if ((q.flatMask() & 2) != 0) normal.y = Math.abs(normal.y);
             if ((q.flatMask() & 4) != 0) normal.z = Math.abs(normal.z);
+            // GeckoLib 4.9.4+ RenderUtil.isFacingCamera on the first vertex.
+            if ((q.flatMask() & StaticMesh.FACING_FLAT) != 0 && !(orthographic ? normal.z >= 0 : normal.dot(p[0]) <= 0)) normal.negate();
             var face = unit(new Vector3f(p[2]).sub(p[0]).cross(new Vector3f(p[3]).sub(p[1])));
             if (stride == 54 && attributes.recalculateNormal()) normal = face;
             var uv = q.uv(); float au = uv[2] - uv[0], av = uv[3] - uv[1], cu = uv[4] - uv[0], cv = uv[5] - uv[1];

@@ -1,13 +1,14 @@
-# DSRO 0.2.3 兼容边界
+# DSRO 0.2.4-beta.1 兼容边界
 
 - Minecraft 1.21.1、Java 21、NeoForge 21.1.248。
 - 渲染模式只提供 `GPU` 与 `VANILLA`；`TEXTURES` 模式及命令已删除。旧配置值由 NeoForge 校正为默认 `GPU`，其余有效配置保留。GPU 能力不足、特殊材质或故障时的原 CPU 提交保护仍保留。
-- 不锁定任何模组版本。验证版本为 Dragon Survival 2.0.71、GeckoLib 4.9.3、Iris 1.8.14-beta.1+mc1.21.1、Sodium 0.8.13+mc1.21.1、Core 0.10.1；其他版本在状态与日志中标为 `untested`。
+- 不锁定任何模组版本。验证版本为 Dragon Survival 2.0.78、GeckoLib 4.9.6、Iris 1.8.14-beta.1+mc1.21.1、Sodium 0.8.13+mc1.21.1、Core 1.1.1（与 BeLoong Core 1.1.1 的构建依赖一致）；其他版本在状态与日志中标为 `untested`。`neoforge.mods.toml` 不加版本下限，龙生仍为可选依赖。DS 2.0.71→2.0.78 与 GeckoLib 4.9.3→4.9.6 之间，各组 Mixin 的目标签名、字段与调用点均未变化。
+- GeckoLib 4.9.4 起改了平面（零厚度）立方体的法线：旧版 `renderCube` 调用 `fixInvertedFlatCube` 逐轴取绝对值；新版对 `isFlatQuad` 为真且 `isFacingCamera` 为假的面整条取反，并跳过无旋转立方体的枢轴平移。启动时按 `GeoRenderer#renderCube` 的字节码识别已安装的规则（状态 `flatNormals=LEGACY|FACING`），CPU 回退、网格烘焙与计算着色器按同一规则计算；GPU 命令记录捕获时的顶点排序（透视或 `ORTHOGRAPHIC_Z`），不同排序不合批。两种都识别不了时记为 `missing=` 并关闭 GPU 与 CPU 几何补丁。
 - 每组 Mixin（纹理、龙魂、低端支持、GPU、Iris）启动前检查目标方法签名、Shadow/Accessor 字段，以及 `@Redirect`/`@WrapOperation` 所需的方法内调用点；任一不符时只停用该组，并在 `/dsbr` 状态的 `missing=` 中列出缺失项。
 - 龙魂另行检查 DS `DragonSoulRenderer` 方法及其中的假玩家与动画查询调用；普通玩家优化不依赖龙魂路径。
 - GPU 要求 OpenGL 4.3。Iris 路径检查其批次钩子、反射成员及运行时 54 字节实体布局。
 - BeLoong Core 完全可选。只有龙生及其官方必需前置时可启动和使用优化；DSRO 不增加 Core、Iris、Sodium、Xaero、FancyMenu 或 KubeJS 的必需依赖。
-- NPC 适配支持任意 Core 版本的末与地黄龙，检查所需类存在、渲染器继承 `NpcRenderer`，运行时再按渲染器检查默认几何接口，网格异常时隔离该渲染器。只使用类名字符串，不在类型签名或生产 Mixin 目标中引用 Core，不打包其代码或资源。缺少 Core 或结构不符时仅关闭 NPC 适配。
+- NPC 适配支持任意 Core 版本的末、地黄龙与白龙。先检查 `NpcRenderer`、`NpcEntity` 存在，再逐个 NPC 检查渲染器、实体、模型三类存在且渲染器继承 `NpcRenderer`；某个 NPC 不符只关闭它（状态列出已启用与跳过的 NPC），运行时再按渲染器检查默认几何接口，网格异常时隔离该渲染器。只使用类名字符串，不在类型签名或生产 Mixin 目标中引用 Core，不打包其代码或资源。缺少 Core 或结构不符时仅关闭 NPC 适配。
 - 单个玩家的外观数据无法生成缓存键时，只让该玩家回到 DS 原路径；GL、合成失败或 DS 结构变化才全局停用纹理优化。未知 NPC、龙卷风及传送门使用原渲染。
 - 物品栏与界面预览保持原 CPU 几何。需排序的透明材质、特殊消费器和自定义立方体几何保持原提交路径。
 - 玩家、龙魂和 NPC 批次合并同一缓冲源与材质内渲染器类型、网格、顶点布局、Iris 属性和发光状态都相同的命令，中间夹着其他模型也会合并；队列只含不透明与加法发光材质，顺序不影响结果。不跨实体/阴影阶段。前 64 批及之后每 256 批检查一次 GL 错误。每条命令独占姿态直到绘制或丢弃，各实例光照、覆盖值、缩放和朝向独立。
@@ -22,7 +23,7 @@
 
 旧同帧动画复用原型在 alpha.5 Unbound 短测中未命中，未进入发布源集或配置；0.2.1 使用单独的跨帧局部姿态缓存，未重新启用那个实验。记录见 `experiments/frame-animations`。
 
-0.2.3 正式 jar 的单元、OpenGL 和有界实机功能检查见 `validation/0.2.3`；原 beta 的配对短测保留在 `validation/0.2.3-beta.1`；最近一次完整功能验证仍是 `validation/0.2.1`；alpha.5 与 alpha.4 的历史证据保留。短测不替代完整兼容证明或三轮正式 Low 验收，未完成的范围会明确列出。
+0.2.4-beta.1 的单元、契约与 OpenGL（Mesa 软件渲染）检查见 `validation/0.2.4-beta.1`，未做实机检查；0.2.3 正式 jar 的单元、OpenGL 和有界实机功能检查见 `validation/0.2.3`；原 beta 的配对短测保留在 `validation/0.2.3-beta.1`；最近一次完整功能验证仍是 `validation/0.2.1`；alpha.5 与 alpha.4 的历史证据保留。短测不替代完整兼容证明或三轮正式 Low 验收，未完成的范围会明确列出。
 
 资源重载的 Iris 天空无效纹理警告曾在 alpha.4 同场景复现，历史调用栈见 [最终运行记录](validation/alpha5/RUNTIME.md)。本 PR 清理释放后残留在 RenderSystem 的已删除采样器 ID：关闭自有纹理时解除匹配引用；Iris 重载后在世界绘制之前校验失效引用，直到加载遮罩结束，活纹理保持原样。不屏蔽 GL 错误或重建其他模组的纹理。具体对照结果与范围见 [本 PR 的验证记录](validation/pr1-20261205/result.json)。
 

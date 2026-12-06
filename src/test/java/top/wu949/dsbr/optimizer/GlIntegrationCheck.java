@@ -32,6 +32,7 @@ public final class GlIntegrationCheck {
             deletedTextureCheck(); results.put("deletedTextureRemovedFromShaderSamplers", "pass");
             reloadSamplerCheck(); results.put("reloadDeletedSamplersClearedWithoutChangingLiveTextures", "pass");
             shaderCheck(); results.put("computeVanillaAndIris54ByteOutput", "pass"); results.put("threeIndependentAnimatedInstances", "pass"); results.put("rerenderPoseReuseMatchesFreshCapture", "pass");
+            facingCheck(); results.put("geckolib494FlatQuadsFaceCameraPerspectiveAndOrthographic", "pass");
             bindingCheck(); results.put("batchBindingsRestoredAfterException", "pass");
             int error = GL11.glGetError(); if (error != GL11.GL_NO_ERROR) throw new AssertionError("GL error " + error);
             results.put("glError", error);
@@ -140,7 +141,13 @@ public final class GlIntegrationCheck {
             for (int i = 0; i < previous.length; i++) RenderSystem.setShaderTexture(i, previous[i]);
         }
     }
+    private static VertexFormat irisFormat;
+    /** Vertex format elements register globally once per JVM; every check shares the format. */
     private static VertexFormat irisFormat() {
+        if (irisFormat == null) irisFormat = buildIrisFormat();
+        return irisFormat;
+    }
+    private static VertexFormat buildIrisFormat() {
         return VertexFormat.builder().add("Position", VertexFormatElement.POSITION).add("Color", VertexFormatElement.COLOR).add("UV0", VertexFormatElement.UV0)
                 .add("UV1", VertexFormatElement.UV1).add("UV2", VertexFormatElement.UV2).add("Normal", VertexFormatElement.NORMAL).padding(1)
                 .add("iris_Entity", VertexFormatElement.register(10, 3, VertexFormatElement.Type.USHORT, VertexFormatElement.Usage.UV, 3))
@@ -209,6 +216,44 @@ public final class GlIntegrationCheck {
         } finally { GL15.glDeleteBuffers(poses); GL15.glDeleteBuffers(output); mesh.close(); }
     }
     private record Pass(PoseSnapshot pose, PoseMaterial material) implements SharedPoseBuffer.Instance {}
+
+    /** GeckoLib 4.9.4+ flat quads: the shader must negate exactly the normals the Java oracle negates, in both projections. */
+    private static void facingCheck() throws Exception {
+        var extended = irisFormat(); var mesh = new StaticMesh(); var random = new Random(4904);
+        for (int i = 0; i < 128; i++) {
+            float z = (random.nextFloat() - .5f) * 20;
+            var positions = new Vector3f[]{new Vector3f(-1, -1, z), new Vector3f(1, -1, z), new Vector3f(1, 1, z), new Vector3f(-1, 1, z)};
+            float[] uv = {0.037f, 0.123f, 0.731f, 0.123f, 0.731f, 0.625f, 0.037f, 0.625f};
+            mesh.quads.add(new StaticMesh.Quad(i % 2, positions, new Vector3f(0, 0, random.nextBoolean() ? 1 : -1), uv, i % 4 == 3 ? 0 : StaticMesh.FACING_FLAT));
+        }
+        mesh.upload(); int poses = GL15.glGenBuffers(), output = GL15.glGenBuffers();
+        try (var compute = new ComputeProgram(); var snapshot = new PoseSnapshot(2)) {
+            compute.compile(); var stack = new PoseStack(); stack.translate(.5, -1, -2); stack.mulPose(new Quaternionf().rotationXYZ(.2f, -.4f, .1f));
+            snapshot.bone(0, stack.last(), 0xffffffff, 0xf000f0, 0);
+            stack.mulPose(new Quaternionf().rotationXYZ(0, 3.1f, 0)); snapshot.bone(1, stack.last(), 0xffffffff, 0xf000f0, 0);
+            // The case must reach both outcomes, otherwise a shader that never (or always) negates would pass.
+            int towards = 0, away = 0; var position = new org.joml.Matrix4f(); var normal = new org.joml.Matrix3f();
+            for (var q : mesh.quads) {
+                if (q.flatMask() != StaticMesh.FACING_FLAT) continue;
+                snapshot.position(q.bone(), position); snapshot.normal(q.bone(), normal);
+                if (normal.transform(new Vector3f(q.normal())).dot(position.transformPosition(new Vector3f(q.positions()[0]))) <= 0) towards++; else away++;
+            }
+            if (towards == 0 || away == 0) throw new AssertionError("facing case degenerate: towards=" + towards + " away=" + away);
+            GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, poses); GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, snapshot.data, GL15.GL_STREAM_DRAW);
+            for (var format : List.of(DefaultVertexFormat.NEW_ENTITY, extended)) for (boolean orthographic : List.of(false, true)) {
+                var attributes = new IrisBridge.Attributes(format, 65530, 124, 25000, false, false);
+                int size = mesh.quads.size() * 4 * format.getVertexSize();
+                GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, output); GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, size, GL15.GL_STREAM_DRAW);
+                compute.dispatch(mesh.buffer, poses, output, mesh.quads.size(), 1, 0, new ComputeProgram.IrisIds(65530, 124, 25000, false), format.getVertexSize(), 0, orthographic);
+                GL42.glMemoryBarrier(GL43.GL_BUFFER_UPDATE_BARRIER_BIT);
+                var actual = MemoryUtil.memAlloc(size); var expected = CpuVertexEncoder.encode(mesh, snapshot, attributes, null, orthographic);
+                try {
+                    GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, output); GL15.glGetBufferSubData(GL43.GL_SHADER_STORAGE_BUFFER, 0, actual);
+                    compare(actual, expected, format.getVertexSize(), mesh);
+                } finally { MemoryUtil.memFree(actual); MemoryUtil.memFree(expected); }
+            }
+        } finally { GL15.glDeleteBuffers(poses); GL15.glDeleteBuffers(output); mesh.close(); }
+    }
 
     /** Exercises indexed pose sharing, streaming fallback and CPU replay with independent draw attributes. */
     private static void rerenderCheck(ComputeProgram compute, StaticMesh mesh, int poses, int output, VertexFormat extended) {
