@@ -1,0 +1,195 @@
+{
+  "platform": "Minecraft 1.21.1 / NeoForge 21.1.248",
+  "officialArtifacts": [
+    {
+      "id": "t3ruzodq",
+      "version_number": "1.8.12+1.21.1-neoforge",
+      "version_type": "release",
+      "game_versions": [
+        "1.21.1"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": "Pb3OXVqC",
+          "project_id": "AANobbMI",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "filename": "iris-neoforge-1.8.12+mc1.21.1.jar",
+      "sha256": "3e3f94d2d5cdcb8145c4385d521974aa2d8669b2cc212351f70cf06488182e83",
+      "priorFixtureMatches": null
+    },
+    {
+      "id": "Pb3OXVqC",
+      "version_number": "mc1.21.1-0.6.13-neoforge",
+      "version_type": "release",
+      "game_versions": [
+        "1.21.1"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "dependencies": [],
+      "filename": "sodium-neoforge-0.6.13+mc1.21.1.jar",
+      "sha256": "7acd7af2ef75ec883a6872c17494ead65e38025151eb08a1d60e36d34377f403",
+      "priorFixtureMatches": null
+    },
+    {
+      "id": "KduFYu4t",
+      "version_number": "1.8.14-beta.1+1.21.1-neoforge",
+      "version_type": "release",
+      "game_versions": [
+        "1.21.1"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "dependencies": [
+        {
+          "version_id": "uMOpc5uV",
+          "project_id": "AANobbMI",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "filename": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+      "sha256": "60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314",
+      "priorFixtureMatches": true
+    },
+    {
+      "id": "uMOpc5uV",
+      "version_number": "mc1.21.1-0.8.13-neoforge",
+      "version_type": "release",
+      "game_versions": [
+        "1.21.1"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "dependencies": [],
+      "filename": "sodium-neoforge-0.8.13+mc1.21.1.jar",
+      "sha256": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d",
+      "priorFixtureMatches": true
+    }
+  ],
+  "noDsroControls": [
+    {
+      "iris": true,
+      "stable": true,
+      "mods": {
+        "iris-neoforge-1.8.12+mc1.21.1.jar": "3e3f94d2d5cdcb8145c4385d521974aa2d8669b2cc212351f70cf06488182e83",
+        "sodium-neoforge-0.6.13+mc1.21.1.jar": "7acd7af2ef75ec883a6872c17494ead65e38025151eb08a1d60e36d34377f403"
+      },
+      "shader": "ComplementaryUnbound_r5.9.zip",
+      "shaderSha256": "8b7a55b4303ca5ef47a42948ca27435857a70bb0d4f40d4f81096deb1afe1344",
+      "pipelineReached": true,
+      "uniformEvents": 1,
+      "examples": [
+        "[0712月2026 00:52:35.994] [Render thread/INFO] [Iris/]: Using shaderpack: ComplementaryUnbound_r5.9.zip",
+        "[0712月2026 00:52:44.580] [Render thread/INFO] [Iris/]: Creating pipeline for dimension minecraft:overworld",
+        "[0712月2026 00:52:44.706] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+      ]
+    },
+    {
+      "iris": true,
+      "stable": false,
+      "mods": {
+        "[钠] sodium-neoforge-0.8.13+mc1.21.1.jar": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d",
+        "[钠：光影] iris-neoforge-1.8.14-beta.1+mc1.21.1.jar": "60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314"
+      },
+      "shader": "ComplementaryUnbound_r5.9.zip",
+      "shaderSha256": "8b7a55b4303ca5ef47a42948ca27435857a70bb0d4f40d4f81096deb1afe1344",
+      "pipelineReached": true,
+      "uniformEvents": 1,
+      "examples": [
+        "[0712月2026 00:53:25.619] [Render thread/INFO] [Iris/]: Using shaderpack: ComplementaryUnbound_r5.9.zip",
+        "[0712月2026 00:53:33.873] [Render thread/INFO] [Iris/]: Creating pipeline for dimension minecraft:overworld",
+        "[0712月2026 00:53:34.026] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+      ]
+    },
+    {
+      "iris": true,
+      "stable": true,
+      "mods": {
+        "iris-neoforge-1.8.12+mc1.21.1.jar": "3e3f94d2d5cdcb8145c4385d521974aa2d8669b2cc212351f70cf06488182e83",
+        "sodium-neoforge-0.6.13+mc1.21.1.jar": "7acd7af2ef75ec883a6872c17494ead65e38025151eb08a1d60e36d34377f403"
+      },
+      "shader": "ComplementaryUnbound_r5.7.1.zip",
+      "shaderSha256": "5cbf4d99bc7ce4f0df5c15974d276e0949bf6974d48d88a77d5e307b0b9be8af",
+      "pipelineReached": true,
+      "uniformEvents": 0,
+      "examples": [
+        "[0712月2026 00:54:12.540] [Render thread/INFO] [Iris/]: Using shaderpack: ComplementaryUnbound_r5.7.1.zip",
+        "[0712月2026 00:54:19.906] [Render thread/INFO] [Iris/]: Creating pipeline for dimension minecraft:overworld"
+      ]
+    }
+  ],
+  "stableFullpackDependencyRejection": {
+    "iris": true,
+    "shader": true,
+    "stage": 5,
+    "kind": "reload",
+    "productSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+    "driverSha256": "2cfd7977dd5be45d9f1467792102404c11b4420df1ad1d2facc3dbb1b68cbfa6",
+    "reloadResult": null,
+    "resourceReloadLogEntries": 0,
+    "observations": {
+      "uniformEndFlash": [],
+      "gl1282": [],
+      "irisSkyStack": [],
+      "modDependencySodium": [
+        "Mod ID: 'sodium', Requested by: 'reeses_sodium_options', Expected range: '[0.8.13+mc1.21.1,0.8.13+mc1.21.1]', Actual version: '0.6.13+mc1.21.1'",
+        "Mod ID: 'sodium', Requested by: 'chloride', Expected range: '[0.8.12,)', Actual version: '0.6.13+mc1.21.1'"
+      ],
+      "sodiumLoaded": [
+        "Sodium 0.6.13+mc1.21.1 (sodium)"
+      ],
+      "irisLoaded": [
+        "Iris 1.8.12-snapshot+mc1.21.1-local (iris)"
+      ],
+      "dsroLoaded": [
+        "Dragon Survival Render Optimizer 0.2.3-beta.1 (dsbr)"
+      ]
+    }
+  },
+  "stableFullpackWithTwoSodium08AddonsExcluded": {
+    "iris": true,
+    "shader": true,
+    "stage": 5,
+    "kind": "reload",
+    "productSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+    "driverSha256": "2cfd7977dd5be45d9f1467792102404c11b4420df1ad1d2facc3dbb1b68cbfa6",
+    "reloadResult": {
+      "pass": true,
+      "compatibility": "versions=[beloong=0.10.1, dragonsurvival=2.0.71, dsbr=0.2.3-beta.1, geckolib=4.9.3, iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.1 NPC classes found; untested=[iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]"
+    },
+    "resourceReloadLogEntries": 3,
+    "observations": {
+      "uniformEndFlash": [
+        "[0712月2026 00:50:01.060] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })",
+        "[0712月2026 00:51:01.356] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+      ],
+      "gl1282": [
+        "[0712月2026 00:51:56.835] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1282, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION error generated. <texture> is not a valid texture name.'"
+      ],
+      "irisSkyStack": [
+        "at TRANSFORMER/iris@1.8.12-snapshot+mc1.21.1-local/net.irisshaders.iris.pipeline.programs.ExtendedShader.setupTextures(ExtendedShader.java:150) ~[iris-neoforge-1.8.12+mc1.21.1.jar%23556!/:?]",
+        "at TRANSFORMER/iris@1.8.12-snapshot+mc1.21.1-local/net.irisshaders.iris.pathways.HorizonRenderer.renderHorizon(HorizonRenderer.java:164) ~[iris-neoforge-1.8.12+mc1.21.1.jar%23556!/:?]"
+      ],
+      "modDependencySodium": [],
+      "sodiumLoaded": [
+        "Sodium 0.6.13+mc1.21.1 (sodium)"
+      ],
+      "irisLoaded": [
+        "Iris 1.8.12-snapshot+mc1.21.1-local (iris)"
+      ],
+      "dsroLoaded": [
+        "Dragon Survival Render Optimizer 0.2.3-beta.1 (dsbr)"
+      ]
+    }
+  }
+}

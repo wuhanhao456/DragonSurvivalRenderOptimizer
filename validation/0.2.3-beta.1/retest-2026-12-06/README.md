@@ -47,8 +47,22 @@ Unbound 开启复用时，单玩家第 5226 帧为 106.54 ms，12 玩家第 2688
 四次性能运行均正常退出。日志中的已确认问题包括以下几项。 [日志计数与摘录](evidence.json)
 
 - 苔原人形 Liebel 与星界人形青龙的模型都缺少 `MountingBone`。同时有 GeckoLib 动画解析错误。配方引用和若干模型资源也有整包启动日志告警。 [资源 Issue #3](https://github.com/wuhanhao456/DragonSurvivalRenderOptimizer/issues/3)
-- Iris 加载 Unbound 时找不到 `endFlashIntensity`，依赖它的末地闪光参数解析失败。对照测量在主世界进行，验证驱动确认 Unbound 在每个光影场景采样时处于启用状态。 [光影兼容 Issue #4](https://github.com/wuhanhao456/DragonSurvivalRenderOptimizer/issues/4)
+- Iris 加载 Unbound 时找不到 `endFlashIntensity`，依赖它的末地闪光参数解析失败。对照测量在主世界进行，验证驱动确认 Unbound 在每个光影场景采样时处于启用状态。 [Iris 版本复核](#iris-版本复核)
 - 资源重载单独检查。两版各复制相同离线世界，使用 Unbound、默认 GPU、1 名龙玩家和 4 个 NPC。探针调用一次资源重载。beta 在后续天空绘制调用 `glBindTextureUnit` 时记录 1 次 `GL_INVALID_OPERATION`（1282），0.2.3 正式版同流程为 0 次。两边的探针均返回 `pass=true`，该值只反映 GPU 与清理条件。正式版 JAR 的 SHA‑256 为 `ed6f9d16b346a78daa83149d57b5780a1e52abb9343e3b129932d1026a553bc1`。 [重载日志](evidence.json) · [既有修复提交](https://github.com/wuhanhao456/DragonSurvivalRenderOptimizer/commit/a38e138bc87f6fbc9717a4cd24428aef326c1536)
+
+## Iris 版本复核
+
+原整包的 Iris `1.8.14-beta.1+mc1.21.1` 和 Sodium `0.8.13+mc1.21.1` 都与 Modrinth 官方附件逐字节一致。它们对应 Minecraft 1.21.1 NeoForge，且该 Iris 官方条目配对这版 Sodium。Modrinth 把该 Iris 条目标为 Release，文件名和发布说明均标明 Beta 1。不带 Beta 的官方稳定配对是 Iris 1.8.12 与 Sodium 0.6.13。 [Iris 1.8.14 Beta 1](https://modrinth.com/mod/iris/version/KduFYu4t) · [Iris 1.8.12](https://modrinth.com/mod/iris/version/t3ruzodq) · [Sodium 0.6.13](https://modrinth.com/mod/sodium/version/Pb3OXVqC)
+
+| 1.21.1 NeoForge 精简客户端 | Unbound | 管线初始化时 `endFlashIntensity` 解析失败 |
+| --- | --- | ---: |
+| Iris 1.8.12 / Sodium 0.6.13 | r5.9 | 1 |
+| Iris 1.8.14-beta.1 / Sodium 0.8.13 | r5.9 | 1 |
+| Iris 1.8.12 / Sodium 0.6.13 | r5.7.1 | 0 |
+
+精简对照的两个模组文件仅为 Iris 与 Sodium。Unbound r5.9 的配置引用了这两版 1.21.1 Iris 均未提供的 `endFlashIntensity`，对应游戏在 1.21.9 加入的末地闪光。按复测结果移除了原 DSRO 仓库的 Issue #4。 [Iris 上游同类日志](https://github.com/IrisShaders/Iris/issues/3326) · [Minecraft 1.21.9 更新说明](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-9)
+
+版本复核还用 Iris 1.8.12 / Sodium 0.6.13 重做了 DSRO beta 的同场景 Unbound r5.9 资源重载。原整包的 Chloride 与 Reese’s Sodium Options 要求 Sodium 0.8，因此这个测试副本移除了这两个附属模组。仍复现 1 次 GL 1282，调用位置仍是 Iris 天空绘制绑定失效纹理。 [复测日志和附件哈希](iris-version-evidence.json) · [资源重载 Issue #7](https://github.com/wuhanhao456/DragonSurvivalRenderOptimizer/issues/7)
 
 ## 环境和复现
 
