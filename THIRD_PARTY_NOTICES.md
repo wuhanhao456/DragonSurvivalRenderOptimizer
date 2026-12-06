@@ -54,8 +54,8 @@ Original optimizer source from BeLoong Render Optimizer (MIT; copyright (c) 2026
 
 - Minecraft 1.21.1: Mojang/Microsoft proprietary software, supplied by the user's installation.
 - NeoForge 21.1.248: LGPL-2.1-only, external loader/API.
-- Dragon Survival 2.0.71: Dragon Survival License 1.0, January 2024; all rights reserved to Viktoria Ershova (BlackAures1). Supplied separately by the user; not bundled or relicensed.
-- GeckoLib 4.9.3: MIT, external model/animation library.
+- Dragon Survival 2.0.78 (previously validated with 2.0.71): Dragon Survival License 1.0, January 2024; all rights reserved to Viktoria Ershova (BlackAures1). Supplied separately by the user; not bundled or relicensed.
+- GeckoLib 4.9.6 (previously validated with 4.9.3): MIT, external model/animation library.
 - Sodium 0.8.13: PolyForm Shield 1.0.0, optional external renderer.
 - LWJGL: BSD-3-Clause, Minecraft-supplied Java/OpenGL binding. This project supplies no additional native libraries.
 - Gradle wrapper: Apache-2.0; build tooling only. JUnit 5: EPL-2.0; test tooling only. Mixin/MixinExtras are supplied by NeoForge and are not shaded into this mod.
@@ -64,4 +64,4 @@ The optimizer's MIT license covers its original source only and does not change 
 
 ## Optional BeLoong NPC adapter (0.2.0-alpha.5)
 
-BeLoong Core 0.10.1 is an optional external mod. Its public renderer/animation behavior was inspected to verify compatibility. The adapter stores class names and verification hashes only; no Core classes, models, textures or animations are redistributed. The geometry scratch path follows GeckoLib 4.9.3's MIT-licensed default vertex calculations and continues to call the supplied library's pivot, rotation and flat-cube helpers.
+BeLoong Core is an optional external mod (inspected at 0.10.1 and 1.1.1, including the white dragon NPC added in 1.1.0). Its public renderer/animation behavior was inspected to verify compatibility. The adapter stores class names only; no Core classes, models, textures or animations are redistributed. The geometry scratch path and compute shader follow the MIT-licensed default vertex calculations of GeckoLib 4.9.3 and of 4.9.4+ (4.9.6 inspected), selected at startup from the installed library, and continue to call the supplied library's pivot, rotation and flat-cube helpers.

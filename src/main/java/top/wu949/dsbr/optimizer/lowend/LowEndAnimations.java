@@ -30,10 +30,7 @@ public final class LowEndAnimations {
     public static boolean eligible(GeoAnimatable actor, GeoModel<?> model) {
         if (!LowEndSupport.enabled() || LowEndSupport.editor()) return false;
         if (actor instanceof DragonEntity && model.getClass() == DragonModel.class) return true;
-        if (!OptionalNpcAdapter.compatible) return false;
-        String a=actor.getClass().getName(), m=model.getClass().getName();
-        return a.equals("com.zonlong.beloong.entity.MoEntity") && m.equals("com.zonlong.beloong.client.model.MoModel")
-            || a.equals("com.zonlong.beloong.entity.DihuangLoongEntity") && m.equals("com.zonlong.beloong.client.model.DihuangLoongModel");
+        return OptionalNpcAdapter.animated(actor.getClass().getName(), model.getClass().getName());
     }
     public static Scope enter(GeoAnimatable actor, GeoModel<?> model) {
         Entry e=null; boolean update=true; long tick=0;

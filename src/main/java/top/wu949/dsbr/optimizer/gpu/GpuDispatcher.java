@@ -31,6 +31,8 @@ public final class GpuDispatcher {
         long start;
         boolean glow;
         boolean soul;
+        /** GeckoLib 4.9.4+'s flat-quad facing test reads the vertex sorting at render time; captured with the pose. */
+        boolean orthographic;
         RendererAdmission.Kind kind;
         Class<?> family;
         /** Same-frame re-render reuse: only DS's own renderer, whose traversal and layers are audited. */
@@ -46,7 +48,7 @@ public final class GpuDispatcher {
         long bindingGeneration = -1;
     }
     private record Command(StaticMesh mesh, BudgetCache.Entry<StaticMesh> entry, PoseSnapshot pose, PoseMaterial material,
-                           IrisBridge.Attributes attributes, boolean sharePose, boolean glow, boolean soul,
+                           IrisBridge.Attributes attributes, boolean sharePose, boolean glow, boolean soul, boolean orthographic,
                            RendererAdmission.Kind kind, Class<?> family) implements SharedPoseBuffer.Instance {}
     private static final ComputeProgram compute = new ComputeProgram();
     private static final PosePool poses = new PosePool();
@@ -80,8 +82,8 @@ public final class GpuDispatcher {
         }
     };
     /** Commands that can share one dispatch and draw; order inside a (source, type) queue does not matter (opaque or additive only). */
-    private record BatchKey(RendererAdmission.Kind kind, Class<?> family, StaticMesh mesh, boolean glow, IrisBridge.Attributes attributes) {
-        static BatchKey of(Command c) { return new BatchKey(c.kind, c.family, c.mesh, c.glow, c.attributes); }
+    private record BatchKey(RendererAdmission.Kind kind, Class<?> family, StaticMesh mesh, boolean glow, boolean orthographic, IrisBridge.Attributes attributes) {
+        static BatchKey of(Command c) { return new BatchKey(c.kind, c.family, c.mesh, c.glow, c.orthographic, c.attributes); }
     }
     public static void remember(Object source, RenderType type, VertexConsumer buffer) {
         // Runs for every getBuffer in the game: stay allocation-free unless the GPU path is live.
@@ -221,6 +223,7 @@ public final class GpuDispatcher {
             c.start = System.nanoTime(); entry.leases++;
             pendingBytes += output + (OptimizationStage.VALUE >= 3 ? 0 : snapshot);
             c.glow = glowDepth > 0;
+            c.orthographic = RenderSystem.getVertexSorting() == VertexSorting.ORTHOGRAPHIC_Z;
             Diagnostics.INSTANCE.peak("GPU_RESOURCE_BYTES", bytes());
         } catch (Exception | LinkageError e) { disable("GPU initialization", e); }
         return c;
@@ -252,7 +255,7 @@ public final class GpuDispatcher {
             context.template = null;
         }
         var command = new Command(context.mesh, context.entry, context.pose, context.material, context.attributes,
-                context.sharePose, context.glow, context.soul, context.kind, context.family);
+                context.sharePose, context.glow, context.soul, context.orthographic, context.kind, context.family);
         if (drawable) queues.add(context.binding.source, context.binding.type, command);
         else release(command);
     }
@@ -314,14 +317,14 @@ public final class GpuDispatcher {
                 Diagnostics.INSTANCE.peak("GPU_RESOURCE_BYTES", bytes());
                 compute.dispatch(c.mesh.buffer, shared ? sharedPoses.buffer() : poseBuffer, outputBuffer, quads, count, c.mesh.bones.size(),
                         new ComputeProgram.IrisIds(c.attributes.entity(), c.attributes.blockEntity(), c.attributes.item(), c.attributes.recalculateNormal()),
-                        stride, shared ? sharedPoses.instanceBuffer() : 0);
+                        stride, shared ? sharedPoses.instanceBuffer() : 0, c.orthographic);
                 if (check) throwOnError("OpenGL compute error");
             } catch (RuntimeException | LinkageError e) {
                 disable("compute dispatch; replaying captured geometry on CPU", e);
                 GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, outputBuffer);
                 for (int i = 0; i < count; i++) {
                     var command = batch.get(i);
-                    var cpu = CpuVertexEncoder.encode(c.mesh, command.pose, c.attributes, command.material);
+                    var cpu = CpuVertexEncoder.encode(c.mesh, command.pose, c.attributes, command.material, c.orthographic);
                     try { GL15.glBufferSubData(GL15.GL_ARRAY_BUFFER, (long)i * quads * 4 * stride, cpu); }
                     finally { MemoryUtil.memFree(cpu); }
                 }

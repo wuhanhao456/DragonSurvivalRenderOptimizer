@@ -6,29 +6,44 @@ import org.lwjgl.opengl.GL15;
 import org.lwjgl.system.MemoryUtil;
 import software.bernie.geckolib.cache.object.*;
 import software.bernie.geckolib.util.RenderUtil;
+import top.wu949.dsbr.optimizer.compat.Contracts.FlatNormals;
+import top.wu949.dsbr.optimizer.compat.OptimizerMixinPlugin;
 import java.nio.ByteBuffer;
 import java.util.*;
 
 /** Immutable geometry extracted from Gecko's baked cubes, retaining cube pivot rotations. */
 public final class StaticMesh implements AutoCloseable {
+    /**
+     * Flat-normal flag bits. GeckoLib up to 4.9.3: bits 0-2 take the absolute value of the normal's x/y/z for cubes
+     * flat in another axis. GeckoLib 4.9.4+: this bit marks a quad lying in a zero-thickness axis, whose normal is
+     * negated when it faces away from the camera.
+     */
+    public static final int FACING_FLAT = 8;
     public record Quad(int bone, Vector3f[] positions, Vector3f normal, float[] uv, int flatMask) {}
     public final IdentityHashMap<GeoBone, Integer> bones = new IdentityHashMap<>();
     /** Bones by snapshot index. */
     public final List<GeoBone> order = new ArrayList<>();
     public final List<Quad> quads = new ArrayList<>();
     public int buffer;
-    public static StaticMesh bake(BakedGeoModel model) {
-        var mesh = new StaticMesh(); for (var bone : model.topLevelBones()) mesh.bakeBone(bone); return mesh;
+    public static StaticMesh bake(BakedGeoModel model) { return bake(model, OptimizerMixinPlugin.flatNormals); }
+    public static StaticMesh bake(BakedGeoModel model, FlatNormals rule) {
+        if (rule == null) throw new IllegalStateException("unrecognised GeckoLib flat-normal rule");
+        var mesh = new StaticMesh(); for (var bone : model.topLevelBones()) mesh.bakeBone(bone, rule); return mesh;
     }
-    private void bakeBone(GeoBone bone) {
+    private void bakeBone(GeoBone bone, FlatNormals rule) {
         int index = bones.size(); bones.put(bone, index); order.add(bone);
         for (var cube : bone.getCubes()) {
-            var stack = new PoseStack(); RenderUtil.translateToPivotPoint(stack, cube);
-            RenderUtil.rotateMatrixAroundCube(stack, cube); RenderUtil.translateAwayFromPivotPoint(stack, cube);
-            int flat = (cube.size().y == 0 || cube.size().z == 0 ? 1 : 0)
+            var stack = new PoseStack(); var rotation = cube.rotation();
+            // Like the installed renderCube: 4.9.4+ only pivots rotated cubes.
+            if (rule == FlatNormals.LEGACY || rotation.x != 0 || rotation.y != 0 || rotation.z != 0) {
+                RenderUtil.translateToPivotPoint(stack, cube); RenderUtil.rotateMatrixAroundCube(stack, cube); RenderUtil.translateAwayFromPivotPoint(stack, cube);
+            }
+            int legacy = rule != FlatNormals.LEGACY ? 0 : (cube.size().y == 0 || cube.size().z == 0 ? 1 : 0)
                     | (cube.size().x == 0 || cube.size().z == 0 ? 2 : 0) | (cube.size().x == 0 || cube.size().y == 0 ? 4 : 0);
             for (var quad : cube.quads()) {
                 if (quad == null) continue;
+                // Same test as RenderUtil.isFlatQuad, written with vanilla calls so older GeckoLib can bake too.
+                int flat = rule == FlatNormals.FACING ? (cube.size().get(quad.direction().getAxis()) == 0 ? FACING_FLAT : 0) : legacy;
                 if (quad.vertices().length != 4) throw new IllegalArgumentException("non-quad Gecko geometry");
                 var positions = new Vector3f[4]; var uv = new float[8];
                 for (int i = 0; i < 4; i++) {
@@ -38,7 +53,7 @@ public final class StaticMesh implements AutoCloseable {
                 quads.add(new Quad(index, positions, stack.last().normal().transform(new Vector3f(quad.normal())), uv, flat));
             }
         }
-        for (var child : bone.getChildBones()) bakeBone(child);
+        for (var child : bone.getChildBones()) bakeBone(child, rule);
     }
     public ByteBuffer encoded() {
         var data = MemoryUtil.memAlloc(quads.size() * 128);

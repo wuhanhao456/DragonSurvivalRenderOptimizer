@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets;
 public final class ComputeProgram implements AutoCloseable {
     private int program;
     private int quadCountLocation, strideLocation, entityIdsLocation, normalLocation;
-    private int instanceCountLocation, boneCountLocation, indexedPosesLocation;
+    private int instanceCountLocation, boneCountLocation, indexedPosesLocation, orthographicLocation;
     public int id() { return program; }
     public void compile() throws java.io.IOException {
         if (program != 0) return;
@@ -25,7 +25,9 @@ public final class ComputeProgram implements AutoCloseable {
             entityIdsLocation = GL20.glGetUniformLocation(candidate, "entityIds"); normalLocation = GL20.glGetUniformLocation(candidate, "recalculateNormal");
             instanceCountLocation = GL20.glGetUniformLocation(candidate, "instanceCount"); boneCountLocation = GL20.glGetUniformLocation(candidate, "boneCount");
             indexedPosesLocation = GL20.glGetUniformLocation(candidate, "indexedPoses");
-            if (quadCountLocation < 0 || strideLocation < 0 || entityIdsLocation < 0 || normalLocation < 0 || instanceCountLocation < 0 || boneCountLocation < 0 || indexedPosesLocation < 0) throw new IllegalStateException("missing compute uniform");
+            orthographicLocation = GL20.glGetUniformLocation(candidate, "orthographicFacing");
+            if (quadCountLocation < 0 || strideLocation < 0 || entityIdsLocation < 0 || normalLocation < 0 || instanceCountLocation < 0 || boneCountLocation < 0
+                    || indexedPosesLocation < 0 || orthographicLocation < 0) throw new IllegalStateException("missing compute uniform");
             program = candidate; candidate = 0;
         } finally { GL20.glDeleteShader(shader); if (candidate != 0) GL20.glDeleteProgram(candidate); }
     }
@@ -33,9 +35,13 @@ public final class ComputeProgram implements AutoCloseable {
         dispatch(mesh, pose, output, quads, 1, 0, ids, stride);
     }
     public void dispatch(int mesh, int pose, int output, int quads, int instances, int bones, IrisIds ids, int stride) {
-        dispatch(mesh, pose, output, quads, instances, bones, ids, stride, 0);
+        dispatch(mesh, pose, output, quads, instances, bones, ids, stride, 0, false);
     }
     public void dispatch(int mesh, int pose, int output, int quads, int instances, int bones, IrisIds ids, int stride, int passBuffer) {
+        dispatch(mesh, pose, output, quads, instances, bones, ids, stride, passBuffer, false);
+    }
+    /** {@code orthographic}: the commands were captured under {@code VertexSorting.ORTHOGRAPHIC_Z} (GeckoLib's facing test). */
+    public void dispatch(int mesh, int pose, int output, int quads, int instances, int bones, IrisIds ids, int stride, int passBuffer, boolean orthographic) {
         GL20.glUseProgram(program);
         boolean cached = top.wu949.dsbr.optimizer.OptimizationStage.VALUE >= 4;
         GL30.glUniform1ui(cached ? quadCountLocation : GL20.glGetUniformLocation(program, "quadCount"), quads);
@@ -44,6 +50,7 @@ public final class ComputeProgram implements AutoCloseable {
         GL20.glUniform1i(cached ? normalLocation : GL20.glGetUniformLocation(program, "recalculateNormal"), ids.recalculateNormal ? 1 : 0);
         GL30.glUniform1ui(instanceCountLocation, instances); GL30.glUniform1ui(boneCountLocation, bones);
         GL20.glUniform1i(indexedPosesLocation, passBuffer == 0 ? 0 : 1);
+        GL20.glUniform1i(orthographicLocation, orthographic ? 1 : 0);
         GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, 0, mesh); GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, 1, pose); GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, 2, output);
         if (passBuffer != 0) GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, 3, passBuffer);
         GL43.glDispatchCompute((int)(((long)quads * instances + 63) / 64), 1, 1);

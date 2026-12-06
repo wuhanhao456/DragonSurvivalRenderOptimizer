@@ -1,8 +1,8 @@
 # Dragon Survival Render Optimizer — DSRO
 
-当前正式版 **0.2.3**（共享骨骼姿态上传、移除 TEXTURES 模式、修复 Iris 资源重载失效纹理引用；见 [正式版验证](validation/0.2.3/runtime-smoke.json) 和 [修补对照](validation/pr1-20261205/result.json)）。原名 Dragon Survival Bedrock Renderer（DSBR），现为 Dragon Survival Render Optimizer（DSRO）。兼容 mod ID `dsbr`，默认开启 GPU 和纹理缓存。面向 Minecraft 1.21.1、Java 21、NeoForge 21.1.248；验证于 Dragon Survival 2.0.71 和 GeckoLib 4.9.3，但不锁定版本：启动时按字节码契约逐组决定是否启用补丁，其他版本标为 untested。
+当前测试版 **0.2.4-beta.1**（对齐 BeLoong Core 1.1.1 的龙生 2.0.78 / GeckoLib 4.9.6，适配 GeckoLib 4.9.4 起的平面法线规则，新增白龙 NPC 适配；见 [测试版验证](validation/0.2.4-beta.1/SUMMARY.md)，尚未实机验收）。最新正式版仍为 **0.2.3**（共享骨骼姿态上传、移除 TEXTURES 模式、修复 Iris 资源重载失效纹理引用；见 [正式版验证](validation/0.2.3/runtime-smoke.json) 和 [修补对照](validation/pr1-20261205/result.json)）。原名 Dragon Survival Bedrock Renderer（DSBR），现为 Dragon Survival Render Optimizer（DSRO）。兼容 mod ID `dsbr`，默认开启 GPU 和纹理缓存。面向 Minecraft 1.21.1、Java 21、NeoForge 21.1.248；验证于 Dragon Survival 2.0.78 和 GeckoLib 4.9.6（此前为 2.0.71 / 4.9.3），但不锁定版本：启动时按字节码契约逐组决定是否启用补丁，其他版本标为 untested。
 
-新增可选 Core（验证于 0.10.1）的末、地黄龙 GPU 适配，玩家/NPC 同类合批、批次姿态一次上传，以及 CPU 回退临时存储复用。**Core 不是必需依赖**，只有龙生及其前置也能使用。Core 不锁版本；所需类缺失或继承关系改变时仅关闭 NPC 适配，不影响龙生路径。低端支持关闭时保留原动画与渲染层；物品栏使用 CPU 预览，技能骨骼定位保留。
+可选 Core（验证于 1.1.1）的末、地黄龙、白龙 GPU 适配，玩家/NPC 同类合批、批次姿态一次上传，以及 CPU 回退临时存储复用。**Core 不是必需依赖**，只有龙生及其前置也能使用。Core 不锁版本；每个 NPC 单独检查所需类和继承关系，缺失或改变时只关闭该 NPC（例如没有白龙的旧 Core 仍适配末和地黄龙），不影响龙生路径。低端支持关闭时保留原动画与渲染层；物品栏使用 CPU 预览，技能骨骼定位保留。
 
 ## 配置与操作
 
@@ -27,7 +27,7 @@ NeoForge 模组配置界面只有一份有效配置：`config/dsbr-optimizer-cli
 
 在模组配置中打开 **低端显卡支持**（`lowEndGpuSupport`）。玩家当前几何模型保持不变；标准模型使用对应种族／成长阶段的默认皮肤，自定义模型使用当前 body 的默认 BASE 基础材质。省去多层皮肤合成、染色、发光、外观盔甲和背包层；手持物与名字保留。找不到对应基础材质时使用原缓存皮肤并记录原因，皮肤编辑器仍显示原预览，不修改外观或服务器数据。
 
-龙魂只显示原方块位置指示，不创建用于显示的假玩家，也不求值龙魂动画或皮肤。玩家及已验证的 Core 0.10.1 末／地黄龙在镜头 32 格内每四个游戏 tick 更新一次动画；远处保持最后姿态，首次出现求值一次。自己的玩家和物品栏视为近处。吐息等玩法继续走原逻辑，骨骼定位每帧按当前模型变换计算。
+龙魂只显示原方块位置指示，不创建用于显示的假玩家，也不求值龙魂动画或皮肤。玩家及已验证的 Core NPC（末、地黄龙、白龙）在镜头 32 格内每四个游戏 tick 更新一次动画；远处保持最后姿态，首次出现求值一次。自己的玩家和物品栏视为近处。吐息等玩法继续走原逻辑，骨骼定位每帧按当前模型变换计算。
 
 低端模式的受管纹理缓存软预算上限为 16 MiB，网格与姿态预算上限为 64 MiB，闲置保留上限为 10 秒。独立局部姿态缓存最多 128 个对象、4 MiB，计入网格预算；模型变化、模式切换、资源重载和退出世界会清理。设置中保存的原预算值不变，关闭后恢复。GPU 计算能力不足时这些削减仍在 CPU 路径生效；画面会更简单，动作会有约 5 Hz 的阶梯感。
 

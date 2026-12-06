@@ -10,6 +10,8 @@ public final class CpuVertexScratch {
         public final Matrix4f matrix = new Matrix4f();
         public final Vector3f normal = new Vector3f();
         public final Vector4f vertex = new Vector4f();
+        /** First vertex of a flat quad, for GeckoLib 4.9.4+'s camera-facing test. */
+        public final Vector3f position = new Vector3f();
     }
     private final ArrayList<Slot> slots = new ArrayList<>();
     private int depth;

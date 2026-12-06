@@ -73,7 +73,7 @@ public final class NpcSmokeProbe {
                     spawning=CompletableFuture.supplyAsync(()->{
                         var level=mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID()).serverLevel();var ids=new ArrayList<Integer>();
                         for(int i=0;i<4;i++){
-                            var actor=BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("beloong:"+(i%2==0?"mo":"dihuang_loong"))).create(level);
+                            var actor=BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("beloong:"+new String[]{"mo","dihuang_loong","white_dragon"}[i%3])).create(level);
                             check(actor instanceof Mob,"NPC type absent");var mob=(Mob)actor;mob.setNoAi(true);mob.setNoGravity(true);
                             mob.getAttribute(Attributes.SCALE).setBaseValue(new double[]{.75,1.2,.9,1.1}[i]);mob.refreshDimensions();
                             mob.moveTo(i*6-9,-60,-4,0,0);mob.setOldPosAndRot();level.addFreshEntity(mob);ids.add(mob.getId());
