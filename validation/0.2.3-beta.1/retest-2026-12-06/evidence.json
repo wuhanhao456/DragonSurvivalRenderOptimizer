@@ -1,0 +1,3768 @@
+{
+  "releaseSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+  "fixtureManifestSha256": "69a806bc1704b7e9ccf086b7e5c65cd92c3e3b878ab5ba4148208cb11ef53dfe",
+  "launcherManifestSha256": "dfde207fd8808a65877ee5eef171b0591e00adf2e0b567f7e98a69266e75e46b",
+  "gameJarSha256": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "shaderPackSha256": "8b7a55b4303ca5ef47a42948ca27435857a70bb0d4f40d4f81096deb1afe1344",
+  "runs": [
+    {
+      "iris": true,
+      "shader": false,
+      "stage": 4,
+      "kind": "benchmark",
+      "productSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+      "driverSha256": "2cfd7977dd5be45d9f1467792102404c11b4420df1ad1d2facc3dbb1b68cbfa6",
+      "startedAt": "2026-12-06T23:36:53.493+01:00",
+      "name": "plain-off",
+      "logs": {
+        "clientRender": {
+          "count": 5,
+          "examples": [
+            {
+              "line": 3146,
+              "text": "[0612月2026 23:37:41.885] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3147,
+              "text": "[0612月2026 23:37:41.885] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 3208,
+              "text": "[0612月2026 23:37:42.377] [Render thread/INFO] [ModernUI/Core]: OpenGL renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3209,
+              "text": "[0612月2026 23:37:42.377] [Render thread/INFO] [ModernUI/Core]: OpenGL version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 4007,
+              "text": "[0612月2026 23:37:54.685] [modloading-worker-0/INFO] [Dragon Survival Render Optimizer/]: DSRO 客户端已初始化：GPU、纹理优化与龙魂合批"
+            }
+          ]
+        },
+        "irisReloadError": {
+          "count": 0,
+          "examples": []
+        },
+        "irisUniformError": {
+          "count": 0,
+          "examples": []
+        },
+        "gl1282Events": {
+          "count": 0,
+          "examples": []
+        },
+        "irisReloadCallStack": {
+          "count": 0,
+          "examples": []
+        },
+        "resourceReload": {
+          "count": 2,
+          "examples": []
+        },
+        "geckoAnimationError": {
+          "count": 42,
+          "examples": [
+            {
+              "line": 4588,
+              "text": "[0612月2026 23:38:17.146] [Worker-ResourceReload-21/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4592,
+              "text": "[0612月2026 23:38:17.148] [Worker-ResourceReload-5/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4599,
+              "text": "[0612月2026 23:38:17.177] [Worker-ResourceReload-26/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4605,
+              "text": "[0612月2026 23:38:17.202] [Worker-ResourceReload-7/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4709,
+              "text": "[0612月2026 23:38:17.628] [Worker-ResourceReload-22/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4724,
+              "text": "[0612月2026 23:38:17.673] [Worker-ResourceReload-1/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4730,
+              "text": "[0612月2026 23:38:17.686] [Worker-ResourceReload-14/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4764,
+              "text": "[0612月2026 23:38:17.831] [Worker-ResourceReload-16/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            },
+            {
+              "line": 4791,
+              "text": "[0612月2026 23:38:17.965] [Worker-ResourceReload-20/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4850,
+              "text": "[0612月2026 23:38:18.241] [Worker-ResourceReload-5/ERROR] [GeckoLib/]: Unable to parse animation: flapping_wings_standing"
+            }
+          ]
+        },
+        "mountingBone": {
+          "count": 2,
+          "examples": [
+            {
+              "line": 8105,
+              "text": "[0612月2026 23:40:16.335] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:tundra_body_human] is marked as rideable, but model [dragonsurvival:geo/liebel.geo.json] does not contain the required mounting bone [MountingBone]."
+            },
+            {
+              "line": 8110,
+              "text": "[0612月2026 23:40:17.176] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:aether_body_human] is marked as rideable, but model [dragonsurvival:geo/qinglong.geo.json] does not contain the required mounting bone [MountingBone]."
+            }
+          ]
+        },
+        "fatal": {
+          "count": 0,
+          "examples": []
+        },
+        "serverLag": {
+          "count": 1,
+          "examples": []
+        },
+        "recipeWarnings": {
+          "count": 16,
+          "examples": []
+        },
+        "assetWarnings": {
+          "count": 42,
+          "examples": []
+        }
+      },
+      "completed": true,
+      "passedProbe": true,
+      "compatibility": "versions=[beloong=0.10.1, dragonsurvival=2.0.71, dsbr=0.2.3-beta.1, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.1 NPC classes found",
+      "cleanupBytes": {
+        "meshBytesAfterClear": 0,
+        "textureBytesAfterClear": 0,
+        "animationBytesAfterClear": 0
+      },
+      "scenes": [
+        {
+          "scene": "players-1-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 89725100,
+              "FRAME_CPU_NANOS": 39351204600,
+              "GPU_BATCH_CPU_NANOS": 3624072100,
+              "GPU_DRAW_CALLS": 49254,
+              "GPU_DRAW_CPU_NANOS": 3286309900,
+              "GPU_PASS": 49254,
+              "GPU_POSE_CAPTURE_NANOS": 4621952400,
+              "GPU_VERTEX_COUNT": 446832288,
+              "HIT": 65672,
+              "PLAYER_GPU_DRAW_CALLS": 49254,
+              "PLAYER_GPU_PASS": 49254,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 4628315900,
+              "POSE_UPLOAD": 49254,
+              "RELEASE": 4,
+              "SKIN_CHECK_NANOS": 33251900
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 8123280,
+              "TEXTURE_RESOURCE_BYTES": 9437184
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 32836
+              },
+              "glow/entity": {
+                "GPU_PASS": 16418
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 16418,
+            "quantileSamples": 16418,
+            "frameTimeMs": {
+              "p50": 3.2708,
+              "p999": 16.1836,
+              "p99": 9.1365,
+              "p95": 6.4985
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            }
+          ],
+          "textureBytes": 5242880,
+          "meshBytes": 1179840,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "frameStats": {
+            "samples": 16417,
+            "capturedSeconds": 60.028535600000005,
+            "averageFps": 273.48659826377644,
+            "low1Fps": 72.78458928803174,
+            "low01Fps": 28.635466136539964,
+            "frameTimeMs": {
+              "p50": 3.1513,
+              "p95": 7.2981,
+              "p99": 9.7357,
+              "p999": 16.898
+            },
+            "longFramesAboveMs": {
+              "16.7": 17,
+              "33.3": 9,
+              "50": 3
+            },
+            "maximumFrameMs": 88.3678,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/plain-off-players-1-off.csv.gz",
+          "rawFrameSha256": "4b5bfa90e6cd9a9cfe9129c8a00c38297b1bf1e597b7e364151a920723270188",
+          "approxStart": "2026-12-06T23:40:34.836+01:00",
+          "csvWriteEnd": "2026-12-06T23:41:34.893+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 298.2,
+              "max": 482.8
+            },
+            "working_set_mib": {
+              "median": 9814.41,
+              "max": 9829.49
+            },
+            "private_mib": {
+              "median": 11177.27,
+              "max": 11181.7
+            },
+            "gpu_0_percent": {
+              "median": 22.0,
+              "max": 25.0
+            },
+            "gpu_0_mib": {
+              "median": 395.0,
+              "max": 403.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 2.396979021745751,
+            "GPU_POSE_CAPTURE": 0.2815345312785527,
+            "GPU_BATCH_CPU": 0.22075117865627092,
+            "GPU_DRAW_CPU": 0.20017724919290977,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "players-12-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 158592000,
+              "FRAME_CPU_NANOS": 51367135300,
+              "GPU_BATCH_CPU_NANOS": 4949125000,
+              "GPU_DRAW_CALLS": 58350,
+              "GPU_DRAW_CPU_NANOS": 4590190400,
+              "GPU_PASS": 140040,
+              "GPU_POSE_CAPTURE_NANOS": 21107102400,
+              "GPU_VERTEX_COUNT": 4451031360,
+              "HIT": 93360,
+              "PLAYER_GPU_DRAW_CALLS": 58350,
+              "PLAYER_GPU_PASS": 140040,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 21120203300,
+              "POSE_UPLOAD": 58350,
+              "SKIN_CHECK_NANOS": 73360000
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 52998000,
+              "TEXTURE_RESOURCE_BYTES": 13631488
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 93360
+              },
+              "glow/entity": {
+                "GPU_PASS": 46680
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 3890,
+            "quantileSamples": 3890,
+            "frameTimeMs": {
+              "p50": 14.9597,
+              "p999": 76.4987,
+              "p99": 26.9904,
+              "p95": 21.6804
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            }
+          ],
+          "textureBytes": 13631488,
+          "meshBytes": 9845232,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "frameStats": {
+            "samples": 3889,
+            "capturedSeconds": 60.0133704,
+            "averageFps": 64.80222613859394,
+            "low1Fps": 26.99692629610686,
+            "low01Fps": 14.266088224342797,
+            "frameTimeMs": {
+              "p50": 14.9973,
+              "p95": 21.4917,
+              "p99": 26.0035,
+              "p999": 63.4399
+            },
+            "longFramesAboveMs": {
+              "16.7": 1193,
+              "33.3": 14,
+              "50": 8
+            },
+            "maximumFrameMs": 77.1021,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/plain-off-players-12-off.csv.gz",
+          "rawFrameSha256": "bd85c65272fcd6776a8367f882d17874acd6f1a50ec97675b4d6a70f61c26908",
+          "approxStart": "2026-12-06T23:41:50.097+01:00",
+          "csvWriteEnd": "2026-12-06T23:42:50.138+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 252.3,
+              "max": 511.4
+            },
+            "working_set_mib": {
+              "median": 9808.95,
+              "max": 9813.47
+            },
+            "private_mib": {
+              "median": 11220.21,
+              "max": 11225.69
+            },
+            "gpu_0_percent": {
+              "median": 27.0,
+              "max": 34.0
+            },
+            "gpu_0_mib": {
+              "median": 438.0,
+              "max": 438.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 13.20831455386989,
+            "GPU_POSE_CAPTURE": 5.427385548984314,
+            "GPU_BATCH_CPU": 1.2725957829776293,
+            "GPU_DRAW_CPU": 1.1803009514013885,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "souls17-npc8-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 189969700,
+              "FRAME_CPU_NANOS": 52724287900,
+              "GPU_BATCH_CPU_NANOS": 3458362000,
+              "GPU_DRAW_CALLS": 25792,
+              "GPU_DRAW_CPU_NANOS": 3195355400,
+              "GPU_PASS": 199888,
+              "GPU_POSE_CAPTURE_NANOS": 23397533200,
+              "GPU_VERTEX_COUNT": 1941931264,
+              "HIT": 232128,
+              "NPC_GPU_DRAW_CALLS": 6448,
+              "NPC_GPU_PASS": 25792,
+              "NPC_GPU_POSE_CAPTURE_NANOS": 2838811000,
+              "PLAYER_GPU_DRAW_CALLS": 9672,
+              "PLAYER_GPU_PASS": 9672,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 889241600,
+              "POSE_UPLOAD": 25792,
+              "RELEASE": 8,
+              "SKIN_CHECK_NANOS": 78759600,
+              "SOUL_GPU_DRAW_CALLS": 9672,
+              "SOUL_GPU_PASS": 164424,
+              "SOUL_GPU_POSE_CAPTURE_NANOS": 19691991600,
+              "SOUL_RENDER": 54808,
+              "SOUL_RENDER_CPU_NANOS": 33004432900,
+              "SOUL_TEXTURE_HIT": 164424
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 40504496,
+              "TEXTURE_RESOURCE_BYTES": 15728640
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 141856
+              },
+              "glow/entity": {
+                "GPU_PASS": 58032
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 3224,
+            "quantileSamples": 3224,
+            "frameTimeMs": {
+              "p50": 18.1532,
+              "p999": 72.0901,
+              "p99": 30.2153,
+              "p95": 24.9606
+            }
+          },
+          "actors": [
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            }
+          ],
+          "textureBytes": 7340032,
+          "meshBytes": 12361664,
+          "npcGeometryCalls": 25792,
+          "npcGeometryNanos": 2810247000,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "frameStats": {
+            "samples": 3223,
+            "capturedSeconds": 60.0174741,
+            "averageFps": 53.70102704805432,
+            "low1Fps": 25.264979874529516,
+            "low01Fps": 14.7576208353994,
+            "frameTimeMs": {
+              "p50": 18.2262,
+              "p95": 24.7319,
+              "p99": 30.2103,
+              "p999": 61.4066
+            },
+            "longFramesAboveMs": {
+              "16.7": 2199,
+              "33.3": 17,
+              "50": 7
+            },
+            "maximumFrameMs": 73.0061,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/plain-off-souls17-npc8-off.csv.gz",
+          "rawFrameSha256": "697a4fd4f413c37c96c156bc0f10dccf8ffb4a722e10c23a242e1b948ae191c9",
+          "approxStart": "2026-12-06T23:43:05.298+01:00",
+          "csvWriteEnd": "2026-12-06T23:44:05.341+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 244.0,
+              "max": 493.8
+            },
+            "working_set_mib": {
+              "median": 9756.85,
+              "max": 9766.95
+            },
+            "private_mib": {
+              "median": 11164.32,
+              "max": 11186.05
+            },
+            "gpu_0_percent": {
+              "median": 19.0,
+              "max": 22.0
+            },
+            "gpu_0_mib": {
+              "median": 454.0,
+              "max": 470.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 16.35876137139311,
+            "GPU_POSE_CAPTURE": 7.2595511014582685,
+            "GPU_BATCH_CPU": 1.073025752404592,
+            "GPU_DRAW_CPU": 0.9914227117592306,
+            "SOUL_RENDER_CPU": 10.240283245423518
+          }
+        }
+      ]
+    },
+    {
+      "iris": true,
+      "shader": false,
+      "stage": 5,
+      "kind": "benchmark",
+      "productSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+      "driverSha256": "2cfd7977dd5be45d9f1467792102404c11b4420df1ad1d2facc3dbb1b68cbfa6",
+      "startedAt": "2026-12-06T23:44:48.376+01:00",
+      "name": "plain-on",
+      "logs": {
+        "clientRender": {
+          "count": 5,
+          "examples": [
+            {
+              "line": 3146,
+              "text": "[0612月2026 23:45:35.699] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3147,
+              "text": "[0612月2026 23:45:35.699] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 3208,
+              "text": "[0612月2026 23:45:36.231] [Render thread/INFO] [ModernUI/Core]: OpenGL renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3209,
+              "text": "[0612月2026 23:45:36.231] [Render thread/INFO] [ModernUI/Core]: OpenGL version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 4007,
+              "text": "[0612月2026 23:45:47.974] [modloading-worker-0/INFO] [Dragon Survival Render Optimizer/]: DSRO 客户端已初始化：GPU、纹理优化与龙魂合批"
+            }
+          ]
+        },
+        "irisReloadError": {
+          "count": 0,
+          "examples": []
+        },
+        "irisUniformError": {
+          "count": 0,
+          "examples": []
+        },
+        "gl1282Events": {
+          "count": 0,
+          "examples": []
+        },
+        "irisReloadCallStack": {
+          "count": 0,
+          "examples": []
+        },
+        "resourceReload": {
+          "count": 2,
+          "examples": []
+        },
+        "geckoAnimationError": {
+          "count": 42,
+          "examples": [
+            {
+              "line": 4584,
+              "text": "[0612月2026 23:46:08.581] [Worker-ResourceReload-24/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4587,
+              "text": "[0612月2026 23:46:08.582] [Worker-ResourceReload-9/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4609,
+              "text": "[0612月2026 23:46:08.662] [Worker-ResourceReload-15/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4628,
+              "text": "[0612月2026 23:46:08.709] [Worker-ResourceReload-11/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4662,
+              "text": "[0612月2026 23:46:08.833] [Worker-ResourceReload-18/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4700,
+              "text": "[0612月2026 23:46:08.974] [Worker-ResourceReload-5/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4735,
+              "text": "[0612月2026 23:46:09.233] [Worker-ResourceReload-19/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            },
+            {
+              "line": 4791,
+              "text": "[0612月2026 23:46:09.452] [Worker-ResourceReload-9/ERROR] [GeckoLib/]: Unable to parse animation: flapping_wings_standing"
+            },
+            {
+              "line": 4823,
+              "text": "[0612月2026 23:46:09.588] [Worker-ResourceReload-15/ERROR] [GeckoLib/]: Unable to parse animation: flapping_wings_standing"
+            },
+            {
+              "line": 4837,
+              "text": "[0612月2026 23:46:09.634] [Worker-ResourceReload-1/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            }
+          ]
+        },
+        "mountingBone": {
+          "count": 2,
+          "examples": [
+            {
+              "line": 8141,
+              "text": "[0612月2026 23:47:54.209] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:tundra_body_human] is marked as rideable, but model [dragonsurvival:geo/liebel.geo.json] does not contain the required mounting bone [MountingBone]."
+            },
+            {
+              "line": 8147,
+              "text": "[0612月2026 23:47:55.430] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:aether_body_human] is marked as rideable, but model [dragonsurvival:geo/qinglong.geo.json] does not contain the required mounting bone [MountingBone]."
+            }
+          ]
+        },
+        "fatal": {
+          "count": 0,
+          "examples": []
+        },
+        "serverLag": {
+          "count": 1,
+          "examples": []
+        },
+        "recipeWarnings": {
+          "count": 16,
+          "examples": []
+        },
+        "assetWarnings": {
+          "count": 42,
+          "examples": []
+        }
+      },
+      "completed": true,
+      "passedProbe": true,
+      "compatibility": "versions=[beloong=0.10.1, dragonsurvival=2.0.71, dsbr=0.2.3-beta.1, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.1 NPC classes found",
+      "cleanupBytes": {
+        "meshBytesAfterClear": 0,
+        "textureBytesAfterClear": 0,
+        "animationBytesAfterClear": 0
+      },
+      "scenes": [
+        {
+          "scene": "players-1-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 70628500,
+              "FRAME_CPU_NANOS": 39664036400,
+              "GPU_BATCH_CPU_NANOS": 3517016800,
+              "GPU_DRAW_CALLS": 47040,
+              "GPU_DRAW_CPU_NANOS": 3172458800,
+              "GPU_PASS": 47040,
+              "GPU_POSE_CAPTURE_NANOS": 2464306500,
+              "GPU_VERTEX_COUNT": 426746880,
+              "HIT": 62720,
+              "PLAYER_GPU_DRAW_CALLS": 47040,
+              "PLAYER_GPU_PASS": 47040,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 2471126200,
+              "POSE_UPLOAD": 47040,
+              "RELEASE": 4,
+              "RERENDER_POSE_REUSED": 31360,
+              "SKIN_CHECK_NANOS": 27406200
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 8176304,
+              "TEXTURE_RESOURCE_BYTES": 9437184
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 31360
+              },
+              "glow/entity": {
+                "GPU_PASS": 15680
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 15680,
+            "quantileSamples": 15680,
+            "frameTimeMs": {
+              "p95": 7.1257,
+              "p50": 3.4066,
+              "p999": 13.6686,
+              "p99": 9.8496
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            }
+          ],
+          "textureBytes": 5242880,
+          "meshBytes": 1232864,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "frameStats": {
+            "samples": 15679,
+            "capturedSeconds": 60.0154497,
+            "averageFps": 261.2493962533784,
+            "low1Fps": 71.25944857169286,
+            "low01Fps": 30.328413116962853,
+            "frameTimeMs": {
+              "p50": 3.3085,
+              "p95": 7.4288,
+              "p99": 10.4708,
+              "p999": 16.3297
+            },
+            "longFramesAboveMs": {
+              "16.7": 15,
+              "33.3": 8,
+              "50": 3
+            },
+            "maximumFrameMs": 70.4487,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/plain-on-players-1-off.csv.gz",
+          "rawFrameSha256": "5a75d12702691c0489a5890835d9df1d5861ab0022ce5b266c8c07dd40a99b77",
+          "approxStart": "2026-12-06T23:48:13.056+01:00",
+          "csvWriteEnd": "2026-12-06T23:49:13.106+01:00",
+          "telemetry": {
+            "samples": 10,
+            "java_cpu_percent_one_core": {
+              "median": 310.9,
+              "max": 602.1
+            },
+            "working_set_mib": {
+              "median": 10216.0,
+              "max": 10224.23
+            },
+            "private_mib": {
+              "median": 11587.28,
+              "max": 11590.34
+            },
+            "gpu_0_percent": {
+              "median": 22.0,
+              "max": 24.0
+            },
+            "gpu_0_mib": {
+              "median": 394.5,
+              "max": 401.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 2.529755494610626,
+            "GPU_POSE_CAPTURE": 0.15717242808852608,
+            "GPU_BATCH_CPU": 0.22431384654633588,
+            "GPU_DRAW_CPU": 0.20233808278589194,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "players-12-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 197100100,
+              "FRAME_CPU_NANOS": 49903950700,
+              "GPU_BATCH_CPU_NANOS": 6059391100,
+              "GPU_DRAW_CALLS": 73080,
+              "GPU_DRAW_CPU_NANOS": 5630982100,
+              "GPU_PASS": 175392,
+              "GPU_POSE_CAPTURE_NANOS": 11891693900,
+              "GPU_VERTEX_COUNT": 5574659328,
+              "HIT": 116928,
+              "PLAYER_GPU_DRAW_CALLS": 73080,
+              "PLAYER_GPU_PASS": 175392,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 11907132600,
+              "POSE_UPLOAD": 73080,
+              "RERENDER_POSE_REUSED": 116928,
+              "SKIN_CHECK_NANOS": 93034700
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 53187918,
+              "TEXTURE_RESOURCE_BYTES": 13631488
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 116928
+              },
+              "glow/entity": {
+                "GPU_PASS": 58464
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 4872,
+            "quantileSamples": 4872,
+            "frameTimeMs": {
+              "p95": 18.045,
+              "p50": 11.7524,
+              "p999": 76.5283,
+              "p99": 21.6567
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            }
+          ],
+          "textureBytes": 13631488,
+          "meshBytes": 10035150,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "frameStats": {
+            "samples": 4871,
+            "capturedSeconds": 59.9854906,
+            "averageFps": 81.202970106241,
+            "low1Fps": 33.31847374735458,
+            "low01Fps": 13.797926061329573,
+            "frameTimeMs": {
+              "p50": 11.8209,
+              "p95": 17.953,
+              "p99": 21.2923,
+              "p999": 53.1918
+            },
+            "longFramesAboveMs": {
+              "16.7": 403,
+              "33.3": 11,
+              "50": 6
+            },
+            "maximumFrameMs": 87.2538,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/plain-on-players-12-off.csv.gz",
+          "rawFrameSha256": "1e518d57c3c7550ee378d325273a51252f1123de45476622c3704a716a3f62c0",
+          "approxStart": "2026-12-06T23:49:28.334+01:00",
+          "csvWriteEnd": "2026-12-06T23:50:28.345+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 251.7,
+              "max": 575.4
+            },
+            "working_set_mib": {
+              "median": 10153.79,
+              "max": 10158.42
+            },
+            "private_mib": {
+              "median": 11569.92,
+              "max": 11575.99
+            },
+            "gpu_0_percent": {
+              "median": 31.0,
+              "max": 38.0
+            },
+            "gpu_0_mib": {
+              "median": 438.0,
+              "max": 438.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 10.24511408335044,
+            "GPU_POSE_CAPTURE": 2.4413249640730856,
+            "GPU_BATCH_CPU": 1.243972716074728,
+            "GPU_DRAW_CPU": 1.1560217819749539,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "souls17-npc8-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 233207200,
+              "FRAME_CPU_NANOS": 51671018000,
+              "GPU_BATCH_CPU_NANOS": 4197414100,
+              "GPU_DRAW_CALLS": 31616,
+              "GPU_DRAW_CPU_NANOS": 3886794200,
+              "GPU_PASS": 245024,
+              "GPU_POSE_CAPTURE_NANOS": 15334656100,
+              "GPU_VERTEX_COUNT": 2380431872,
+              "HIT": 284544,
+              "NPC_GPU_DRAW_CALLS": 7904,
+              "NPC_GPU_PASS": 31616,
+              "NPC_GPU_POSE_CAPTURE_NANOS": 3383704200,
+              "PLAYER_GPU_DRAW_CALLS": 11856,
+              "PLAYER_GPU_PASS": 11856,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 607761700,
+              "POSE_UPLOAD": 31616,
+              "RELEASE": 8,
+              "RERENDER_POSE_REUSED": 142272,
+              "SKIN_CHECK_NANOS": 98018900,
+              "SOUL_GPU_DRAW_CALLS": 11856,
+              "SOUL_GPU_PASS": 201552,
+              "SOUL_GPU_POSE_CAPTURE_NANOS": 11369488700,
+              "SOUL_RENDER": 67184,
+              "SOUL_RENDER_CPU_NANOS": 27694001500,
+              "SOUL_TEXTURE_HIT": 201552
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 40663568,
+              "TEXTURE_RESOURCE_BYTES": 15728640
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 173888
+              },
+              "glow/entity": {
+                "GPU_PASS": 71136
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 3952,
+            "quantileSamples": 3952,
+            "frameTimeMs": {
+              "p95": 21.0767,
+              "p50": 14.7605,
+              "p999": 70.5781,
+              "p99": 24.6606
+            }
+          },
+          "actors": [
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            }
+          ],
+          "textureBytes": 7340032,
+          "meshBytes": 12520736,
+          "npcGeometryCalls": 31616,
+          "npcGeometryNanos": 3349004400,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "frameStats": {
+            "samples": 3951,
+            "capturedSeconds": 60.017873699999996,
+            "averageFps": 65.83038945613296,
+            "low1Fps": 30.287443742019732,
+            "low01Fps": 13.898748313473758,
+            "frameTimeMs": {
+              "p50": 14.7503,
+              "p95": 20.6824,
+              "p99": 24.233,
+              "p999": 66.3363
+            },
+            "longFramesAboveMs": {
+              "16.7": 1099,
+              "33.3": 8,
+              "50": 5
+            },
+            "maximumFrameMs": 77.2727,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/plain-on-souls17-npc8-off.csv.gz",
+          "rawFrameSha256": "a2340b896eeec05da4d6473ccc706e5443ae0fe2191a9772d4d06502aa03241c",
+          "approxStart": "2026-12-06T23:50:43.510+01:00",
+          "csvWriteEnd": "2026-12-06T23:51:43.551+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 241.5,
+              "max": 553.6
+            },
+            "working_set_mib": {
+              "median": 10135.26,
+              "max": 10150.04
+            },
+            "private_mib": {
+              "median": 11537.77,
+              "max": 11572.78
+            },
+            "gpu_0_percent": {
+              "median": 17.0,
+              "max": 21.0
+            },
+            "gpu_0_mib": {
+              "median": 451.0,
+              "max": 461.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 13.077959503923056,
+            "GPU_POSE_CAPTURE": 3.881208833206783,
+            "GPU_BATCH_CPU": 1.0623675272083017,
+            "GPU_DRAW_CPU": 0.9837494811440142,
+            "SOUL_RENDER_CPU": 7.009365097443685
+          }
+        }
+      ]
+    },
+    {
+      "iris": true,
+      "shader": true,
+      "stage": 5,
+      "kind": "benchmark",
+      "productSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+      "driverSha256": "2cfd7977dd5be45d9f1467792102404c11b4420df1ad1d2facc3dbb1b68cbfa6",
+      "startedAt": "2026-12-06T23:52:09.029+01:00",
+      "name": "unbound-on",
+      "logs": {
+        "clientRender": {
+          "count": 5,
+          "examples": [
+            {
+              "line": 3146,
+              "text": "[0612月2026 23:52:54.303] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3147,
+              "text": "[0612月2026 23:52:54.303] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 3208,
+              "text": "[0612月2026 23:52:54.829] [Render thread/INFO] [ModernUI/Core]: OpenGL renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3209,
+              "text": "[0612月2026 23:52:54.829] [Render thread/INFO] [ModernUI/Core]: OpenGL version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 4008,
+              "text": "[0612月2026 23:53:08.145] [modloading-worker-0/INFO] [Dragon Survival Render Optimizer/]: DSRO 客户端已初始化：GPU、纹理优化与龙魂合批"
+            }
+          ]
+        },
+        "irisReloadError": {
+          "count": 0,
+          "examples": []
+        },
+        "irisUniformError": {
+          "count": 4,
+          "examples": [
+            {
+              "line": 6135,
+              "text": "[0612月2026 23:54:04.286] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+            },
+            {
+              "line": 6188,
+              "text": "endFlashIntensityM, endFlashFactor1"
+            },
+            {
+              "line": 8050,
+              "text": "[0612月2026 23:55:00.123] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+            },
+            {
+              "line": 8096,
+              "text": "endFlashIntensityM, endFlashFactor1"
+            }
+          ]
+        },
+        "gl1282Events": {
+          "count": 0,
+          "examples": []
+        },
+        "irisReloadCallStack": {
+          "count": 0,
+          "examples": []
+        },
+        "resourceReload": {
+          "count": 2,
+          "examples": []
+        },
+        "geckoAnimationError": {
+          "count": 42,
+          "examples": [
+            {
+              "line": 4589,
+              "text": "[0612月2026 23:53:29.225] [Worker-ResourceReload-29/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4592,
+              "text": "[0612月2026 23:53:29.225] [Worker-ResourceReload-8/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4609,
+              "text": "[0612月2026 23:53:29.338] [Worker-ResourceReload-9/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4665,
+              "text": "[0612月2026 23:53:29.581] [Worker-ResourceReload-23/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4698,
+              "text": "[0612月2026 23:53:29.653] [Worker-ResourceReload-1/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4717,
+              "text": "[0612月2026 23:53:29.706] [Worker-ResourceReload-30/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4725,
+              "text": "[0612月2026 23:53:29.733] [Worker-ResourceReload-5/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4764,
+              "text": "[0612月2026 23:53:29.854] [Worker-ResourceReload-0/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            },
+            {
+              "line": 4836,
+              "text": "[0612月2026 23:53:30.052] [Worker-ResourceReload-17/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4848,
+              "text": "[0612月2026 23:53:30.060] [Worker-ResourceReload-0/ERROR] [GeckoLib/]: Unable to parse animation: empty"
+            }
+          ]
+        },
+        "mountingBone": {
+          "count": 2,
+          "examples": [
+            {
+              "line": 8376,
+              "text": "[0612月2026 23:55:19.094] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:tundra_body_human] is marked as rideable, but model [dragonsurvival:geo/liebel.geo.json] does not contain the required mounting bone [MountingBone]."
+            },
+            {
+              "line": 8382,
+              "text": "[0612月2026 23:55:20.032] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:aether_body_human] is marked as rideable, but model [dragonsurvival:geo/qinglong.geo.json] does not contain the required mounting bone [MountingBone]."
+            }
+          ]
+        },
+        "fatal": {
+          "count": 0,
+          "examples": []
+        },
+        "serverLag": {
+          "count": 1,
+          "examples": []
+        },
+        "recipeWarnings": {
+          "count": 16,
+          "examples": []
+        },
+        "assetWarnings": {
+          "count": 42,
+          "examples": []
+        }
+      },
+      "completed": true,
+      "passedProbe": true,
+      "compatibility": "versions=[beloong=0.10.1, dragonsurvival=2.0.71, dsbr=0.2.3-beta.1, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.1 NPC classes found",
+      "cleanupBytes": {
+        "meshBytesAfterClear": 0,
+        "textureBytesAfterClear": 0,
+        "animationBytesAfterClear": 0
+      },
+      "scenes": [
+        {
+          "scene": "players-1-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 73620100,
+              "FRAME_CPU_NANOS": 44265271400,
+              "GPU_BATCH_CPU_NANOS": 4171176500,
+              "GPU_DRAW_CALLS": 33768,
+              "GPU_DRAW_CPU_NANOS": 3815386000,
+              "GPU_PASS": 33768,
+              "GPU_POSE_CAPTURE_NANOS": 1904862900,
+              "GPU_VERTEX_COUNT": 306343296,
+              "HIT": 45024,
+              "PLAYER_GPU_DRAW_CALLS": 33768,
+              "PLAYER_GPU_PASS": 33768,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 1910387200,
+              "POSE_UPLOAD": 33768,
+              "RELEASE": 4,
+              "RERENDER_POSE_REUSED": 22512,
+              "SKIN_CHECK_NANOS": 21939900
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 8882512,
+              "TEXTURE_RESOURCE_BYTES": 9437184
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 22512
+              },
+              "glow/entity": {
+                "GPU_PASS": 11256
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 11256,
+            "quantileSamples": 11256,
+            "frameTimeMs": {
+              "p99": 10.9413,
+              "p999": 16.8225,
+              "p50": 5.0046,
+              "p95": 8.5686
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            }
+          ],
+          "textureBytes": 5242880,
+          "meshBytes": 1449184,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "shaderPack": "ComplementaryUnbound_r5.9.zip",
+          "frameStats": {
+            "samples": 11255,
+            "capturedSeconds": 60.028778100000004,
+            "averageFps": 187.49340493405776,
+            "low1Fps": 64.32118241686558,
+            "low01Fps": 23.97579882866235,
+            "frameTimeMs": {
+              "p50": 4.9242,
+              "p95": 8.9392,
+              "p99": 11.0672,
+              "p999": 16.8455
+            },
+            "longFramesAboveMs": {
+              "16.7": 13,
+              "33.3": 5,
+              "50": 5
+            },
+            "maximumFrameMs": 106.5376,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/unbound-on-players-1-off.csv.gz",
+          "rawFrameSha256": "b628c00205ca2cb8b0fb5818e98e53762554654d61503020383315f0765c0613",
+          "approxStart": "2026-12-06T23:55:37.836+01:00",
+          "csvWriteEnd": "2026-12-06T23:56:37.893+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 286.4,
+              "max": 527.2
+            },
+            "working_set_mib": {
+              "median": 10771.96,
+              "max": 10777.2
+            },
+            "private_mib": {
+              "median": 12674.29,
+              "max": 12677.29
+            },
+            "gpu_0_percent": {
+              "median": 38.0,
+              "max": 48.0
+            },
+            "gpu_0_mib": {
+              "median": 578.0,
+              "max": 587.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 3.9329428165259883,
+            "GPU_POSE_CAPTURE": 0.1692459262549978,
+            "GPU_BATCH_CPU": 0.3706065304309196,
+            "GPU_DRAW_CPU": 0.33899475788538425,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "players-12-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 171572300,
+              "FRAME_CPU_NANOS": 51119313800,
+              "GPU_BATCH_CPU_NANOS": 7620371700,
+              "GPU_DRAW_CALLS": 65325,
+              "GPU_DRAW_CPU_NANOS": 7112637700,
+              "GPU_PASS": 156780,
+              "GPU_POSE_CAPTURE_NANOS": 10559833700,
+              "GPU_VERTEX_COUNT": 4983095520,
+              "HIT": 104520,
+              "PLAYER_GPU_DRAW_CALLS": 65325,
+              "PLAYER_GPU_PASS": 156780,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 10574257600,
+              "POSE_UPLOAD": 65325,
+              "RERENDER_POSE_REUSED": 104520,
+              "SKIN_CHECK_NANOS": 79279600
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 75417774,
+              "TEXTURE_RESOURCE_BYTES": 13631488
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 104520
+              },
+              "glow/entity": {
+                "GPU_PASS": 52260
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 4355,
+            "quantileSamples": 4355,
+            "frameTimeMs": {
+              "p99": 23.6022,
+              "p999": 93.0522,
+              "p50": 13.1861,
+              "p95": 19.0409
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            }
+          ],
+          "textureBytes": 13631488,
+          "meshBytes": 10688334,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "shaderPack": "ComplementaryUnbound_r5.9.zip",
+          "frameStats": {
+            "samples": 4354,
+            "capturedSeconds": 60.0030273,
+            "averageFps": 72.56300550022415,
+            "low1Fps": 28.09924448795002,
+            "low01Fps": 10.672811929471496,
+            "frameTimeMs": {
+              "p50": 13.2046,
+              "p95": 18.9926,
+              "p99": 23.3409,
+              "p999": 73.8408
+            },
+            "longFramesAboveMs": {
+              "16.7": 639,
+              "33.3": 9,
+              "50": 8
+            },
+            "maximumFrameMs": 120.8764,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/unbound-on-players-12-off.csv.gz",
+          "rawFrameSha256": "3fbe92ed74c3bf39f5e58c166d137c35206138592e9e80444565177b3cfd212d",
+          "approxStart": "2026-12-06T23:56:53.256+01:00",
+          "csvWriteEnd": "2026-12-06T23:57:53.294+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 251.1,
+              "max": 525.2
+            },
+            "working_set_mib": {
+              "median": 10785.14,
+              "max": 10788.07
+            },
+            "private_mib": {
+              "median": 12759.66,
+              "max": 12778.59
+            },
+            "gpu_0_percent": {
+              "median": 45.0,
+              "max": 50.0
+            },
+            "gpu_0_mib": {
+              "median": 642.0,
+              "max": 642.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 11.740770280202113,
+            "GPU_POSE_CAPTURE": 2.4253177997243913,
+            "GPU_BATCH_CPU": 1.7502002067064768,
+            "GPU_DRAW_CPU": 1.6335869774919614,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "souls17-npc8-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 194003000,
+              "FRAME_CPU_NANOS": 52621114700,
+              "GPU_BATCH_CPU_NANOS": 5190858100,
+              "GPU_DRAW_CALLS": 28048,
+              "GPU_DRAW_CPU_NANOS": 4824742800,
+              "GPU_PASS": 217372,
+              "GPU_POSE_CAPTURE_NANOS": 14416115500,
+              "GPU_VERTEX_COUNT": 2111790016,
+              "HIT": 252432,
+              "NPC_GPU_DRAW_CALLS": 7012,
+              "NPC_GPU_PASS": 28048,
+              "NPC_GPU_POSE_CAPTURE_NANOS": 2933905100,
+              "PLAYER_GPU_DRAW_CALLS": 10518,
+              "PLAYER_GPU_PASS": 10518,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 612700200,
+              "POSE_UPLOAD": 28048,
+              "RELEASE": 8,
+              "RERENDER_POSE_REUSED": 126216,
+              "SKIN_CHECK_NANOS": 88086500,
+              "SOUL_GPU_DRAW_CALLS": 10518,
+              "SOUL_GPU_PASS": 178806,
+              "SOUL_GPU_POSE_CAPTURE_NANOS": 10892523300,
+              "SOUL_RENDER": 59602,
+              "SOUL_RENDER_CPU_NANOS": 25601371900,
+              "SOUL_TEXTURE_HIT": 178806
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 54281648,
+              "TEXTURE_RESOURCE_BYTES": 15728640
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 154264
+              },
+              "glow/entity": {
+                "GPU_PASS": 63108
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 3506,
+            "quantileSamples": 3506,
+            "frameTimeMs": {
+              "p99": 27.45,
+              "p999": 71.8861,
+              "p50": 16.5709,
+              "p95": 22.8384
+            }
+          },
+          "actors": [
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            }
+          ],
+          "textureBytes": 7340032,
+          "meshBytes": 6831872,
+          "npcGeometryCalls": 28048,
+          "npcGeometryNanos": 2901301200,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "shaderPack": "ComplementaryUnbound_r5.9.zip",
+          "frameStats": {
+            "samples": 3505,
+            "capturedSeconds": 59.9860821,
+            "averageFps": 58.430220432749344,
+            "low1Fps": 25.9036152380607,
+            "low01Fps": 12.659037065027574,
+            "frameTimeMs": {
+              "p50": 16.6967,
+              "p95": 22.8774,
+              "p99": 26.7263,
+              "p999": 68.7718
+            },
+            "longFramesAboveMs": {
+              "16.7": 1751,
+              "33.3": 11,
+              "50": 8
+            },
+            "maximumFrameMs": 92.925,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/unbound-on-souls17-npc8-off.csv.gz",
+          "rawFrameSha256": "da41d225e0036b4a3a9d06bc0fbede53570824778a15128a7198d6e511fd9959",
+          "approxStart": "2026-12-06T23:58:08.584+01:00",
+          "csvWriteEnd": "2026-12-06T23:59:08.696+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 242.9,
+              "max": 512.6
+            },
+            "working_set_mib": {
+              "median": 10753.48,
+              "max": 10772.0
+            },
+            "private_mib": {
+              "median": 12696.95,
+              "max": 12762.5
+            },
+            "gpu_0_percent": {
+              "median": 26.0,
+              "max": 30.0
+            },
+            "gpu_0_mib": {
+              "median": 646.0,
+              "max": 658.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 15.013156833095579,
+            "GPU_POSE_CAPTURE": 4.1130144079885875,
+            "GPU_BATCH_CPU": 1.4809866191155492,
+            "GPU_DRAW_CPU": 1.3765314693295292,
+            "SOUL_RENDER_CPU": 7.30424305278174
+          }
+        }
+      ]
+    },
+    {
+      "iris": true,
+      "shader": true,
+      "stage": 4,
+      "kind": "benchmark",
+      "productSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+      "driverSha256": "2cfd7977dd5be45d9f1467792102404c11b4420df1ad1d2facc3dbb1b68cbfa6",
+      "startedAt": "2026-12-06T23:59:35.318+01:00",
+      "name": "unbound-off",
+      "logs": {
+        "clientRender": {
+          "count": 5,
+          "examples": [
+            {
+              "line": 1969,
+              "text": "[0712月2026 00:00:18.963] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 1970,
+              "text": "[0712月2026 00:00:18.964] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 2031,
+              "text": "[0712月2026 00:00:19.381] [Render thread/INFO] [ModernUI/Core]: OpenGL renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 2032,
+              "text": "[0712月2026 00:00:19.381] [Render thread/INFO] [ModernUI/Core]: OpenGL version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 2831,
+              "text": "[0712月2026 00:00:32.437] [modloading-worker-0/INFO] [Dragon Survival Render Optimizer/]: DSRO 客户端已初始化：GPU、纹理优化与龙魂合批"
+            }
+          ]
+        },
+        "irisReloadError": {
+          "count": 0,
+          "examples": []
+        },
+        "irisUniformError": {
+          "count": 3,
+          "examples": [
+            {
+              "line": 4958,
+              "text": "[0712月2026 00:01:28.722] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+            },
+            {
+              "line": 5011,
+              "text": "endFlashIntensityM, endFlashFactor1"
+            },
+            {
+              "line": 6873,
+              "text": "[0712月2026 00:02:24.544] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+            }
+          ]
+        },
+        "gl1282Events": {
+          "count": 0,
+          "examples": []
+        },
+        "irisReloadCallStack": {
+          "count": 0,
+          "examples": []
+        },
+        "resourceReload": {
+          "count": 2,
+          "examples": []
+        },
+        "geckoAnimationError": {
+          "count": 42,
+          "examples": [
+            {
+              "line": 3405,
+              "text": "[0712月2026 00:00:52.713] [Worker-ResourceReload-19/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 3410,
+              "text": "[0712月2026 00:00:52.794] [Worker-ResourceReload-20/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 3413,
+              "text": "[0712月2026 00:00:52.798] [Worker-ResourceReload-22/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 3418,
+              "text": "[0712月2026 00:00:52.822] [Worker-ResourceReload-11/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 3476,
+              "text": "[0712月2026 00:00:53.256] [Worker-ResourceReload-16/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            },
+            {
+              "line": 3479,
+              "text": "[0712月2026 00:00:53.261] [Worker-ResourceReload-15/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 3506,
+              "text": "[0712月2026 00:00:53.356] [Worker-ResourceReload-23/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 3550,
+              "text": "[0712月2026 00:00:53.529] [Worker-ResourceReload-8/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 3578,
+              "text": "[0712月2026 00:00:53.673] [Worker-ResourceReload-0/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 3622,
+              "text": "[0712月2026 00:00:53.923] [Worker-ResourceReload-17/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            }
+          ]
+        },
+        "mountingBone": {
+          "count": 2,
+          "examples": [
+            {
+              "line": 7204,
+              "text": "[0712月2026 00:02:44.739] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:tundra_body_human] is marked as rideable, but model [dragonsurvival:geo/liebel.geo.json] does not contain the required mounting bone [MountingBone]."
+            },
+            {
+              "line": 7210,
+              "text": "[0712月2026 00:02:45.895] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:aether_body_human] is marked as rideable, but model [dragonsurvival:geo/qinglong.geo.json] does not contain the required mounting bone [MountingBone]."
+            }
+          ]
+        },
+        "fatal": {
+          "count": 0,
+          "examples": []
+        },
+        "serverLag": {
+          "count": 1,
+          "examples": []
+        },
+        "recipeWarnings": {
+          "count": 16,
+          "examples": []
+        },
+        "assetWarnings": {
+          "count": 42,
+          "examples": []
+        }
+      },
+      "completed": true,
+      "passedProbe": true,
+      "compatibility": "versions=[beloong=0.10.1, dragonsurvival=2.0.71, dsbr=0.2.3-beta.1, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.1 NPC classes found",
+      "cleanupBytes": {
+        "meshBytesAfterClear": 0,
+        "textureBytesAfterClear": 0,
+        "animationBytesAfterClear": 0
+      },
+      "scenes": [
+        {
+          "scene": "players-1-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 51913800,
+              "FRAME_CPU_NANOS": 44940727200,
+              "GPU_BATCH_CPU_NANOS": 3695900000,
+              "GPU_DRAW_CALLS": 28005,
+              "GPU_DRAW_CPU_NANOS": 3384283000,
+              "GPU_PASS": 28005,
+              "GPU_POSE_CAPTURE_NANOS": 2977567100,
+              "GPU_VERTEX_COUNT": 254061360,
+              "HIT": 37340,
+              "PLAYER_GPU_DRAW_CALLS": 28005,
+              "PLAYER_GPU_PASS": 28005,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 2983286400,
+              "POSE_UPLOAD": 28005,
+              "RELEASE": 4,
+              "SKIN_CHECK_NANOS": 19877000
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 8776464,
+              "TEXTURE_RESOURCE_BYTES": 9437184
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 18670
+              },
+              "glow/entity": {
+                "GPU_PASS": 9335
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 9335,
+            "quantileSamples": 9335,
+            "frameTimeMs": {
+              "p99": 12.7258,
+              "p999": 19.2145,
+              "p50": 6.1128,
+              "p95": 10.0608
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            }
+          ],
+          "textureBytes": 5242880,
+          "meshBytes": 1343136,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "shaderPack": "ComplementaryUnbound_r5.9.zip",
+          "frameStats": {
+            "samples": 9334,
+            "capturedSeconds": 60.024388,
+            "averageFps": 155.50345969374982,
+            "low1Fps": 59.756459371297204,
+            "low01Fps": 26.5859799897963,
+            "frameTimeMs": {
+              "p50": 6.0422,
+              "p95": 10.3782,
+              "p99": 12.7839,
+              "p999": 20.4422
+            },
+            "longFramesAboveMs": {
+              "16.7": 16,
+              "33.3": 5,
+              "50": 2
+            },
+            "maximumFrameMs": 58.7009,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/unbound-off-players-1-off.csv.gz",
+          "rawFrameSha256": "73e542a18e56c323686e50974ed8605acdd59e22c869120f431c4584902611a7",
+          "approxStart": "2026-12-07T00:03:03.642+01:00",
+          "csvWriteEnd": "2026-12-07T00:04:03.695+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 298.1,
+              "max": 647.1
+            },
+            "working_set_mib": {
+              "median": 10994.91,
+              "max": 11007.45
+            },
+            "private_mib": {
+              "median": 12877.45,
+              "max": 12892.07
+            },
+            "gpu_0_percent": {
+              "median": 33.0,
+              "max": 43.0
+            },
+            "gpu_0_mib": {
+              "median": 585.0,
+              "max": 595.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 4.814734004713949,
+            "GPU_POSE_CAPTURE": 0.31900226055281766,
+            "GPU_BATCH_CPU": 0.3959610027855153,
+            "GPU_DRAW_CPU": 0.3625758517248768,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "players-12-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 137427100,
+              "FRAME_CPU_NANOS": 51794212600,
+              "GPU_BATCH_CPU_NANOS": 5976625400,
+              "GPU_DRAW_CALLS": 47805,
+              "GPU_DRAW_CPU_NANOS": 5555947000,
+              "GPU_PASS": 114732,
+              "GPU_POSE_CAPTURE_NANOS": 18184724000,
+              "GPU_VERTEX_COUNT": 3646641888,
+              "HIT": 76488,
+              "PLAYER_GPU_DRAW_CALLS": 47805,
+              "PLAYER_GPU_PASS": 114732,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 18197685200,
+              "POSE_UPLOAD": 47805,
+              "SKIN_CHECK_NANOS": 57416200
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 75227856,
+              "TEXTURE_RESOURCE_BYTES": 13631488
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 76488
+              },
+              "glow/entity": {
+                "GPU_PASS": 38244
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 3187,
+            "quantileSamples": 3187,
+            "frameTimeMs": {
+              "p99": 30.0756,
+              "p999": 72.246,
+              "p50": 18.3537,
+              "p95": 25.5092
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            }
+          ],
+          "textureBytes": 13631488,
+          "meshBytes": 10498416,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "shaderPack": "ComplementaryUnbound_r5.9.zip",
+          "frameStats": {
+            "samples": 3186,
+            "capturedSeconds": 60.0219599,
+            "averageFps": 53.080572598896424,
+            "low1Fps": 25.530078221766225,
+            "low01Fps": 13.611173684701246,
+            "frameTimeMs": {
+              "p50": 18.3826,
+              "p95": 25.5892,
+              "p99": 30.1967,
+              "p999": 62.9941
+            },
+            "longFramesAboveMs": {
+              "16.7": 2200,
+              "33.3": 14,
+              "50": 6
+            },
+            "maximumFrameMs": 91.189,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/unbound-off-players-12-off.csv.gz",
+          "rawFrameSha256": "c62c45e5aaa6fce198899c5b02974884394c9de62c0c7f55e261eb0efe7fd381",
+          "approxStart": "2026-12-07T00:04:19.100+01:00",
+          "csvWriteEnd": "2026-12-07T00:05:19.257+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 254.5,
+              "max": 559.3
+            },
+            "working_set_mib": {
+              "median": 11010.12,
+              "max": 11013.98
+            },
+            "private_mib": {
+              "median": 12949.11,
+              "max": 12950.95
+            },
+            "gpu_0_percent": {
+              "median": 29.0,
+              "max": 35.0
+            },
+            "gpu_0_mib": {
+              "median": 649.0,
+              "max": 649.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 16.256815003138733,
+            "GPU_POSE_CAPTURE": 5.707697426239799,
+            "GPU_BATCH_CPU": 1.8759025109855618,
+            "GPU_DRAW_CPU": 1.7438628374136849,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "souls17-npc8-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 60.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 168623100,
+              "FRAME_CPU_NANOS": 53032508100,
+              "GPU_BATCH_CPU_NANOS": 4263766800,
+              "GPU_DRAW_CALLS": 22192,
+              "GPU_DRAW_CPU_NANOS": 3944469900,
+              "GPU_PASS": 171988,
+              "GPU_POSE_CAPTURE_NANOS": 20466382200,
+              "GPU_VERTEX_COUNT": 1670880064,
+              "HIT": 199728,
+              "NPC_GPU_DRAW_CALLS": 5548,
+              "NPC_GPU_PASS": 22192,
+              "NPC_GPU_POSE_CAPTURE_NANOS": 2447715500,
+              "PLAYER_GPU_DRAW_CALLS": 8322,
+              "PLAYER_GPU_PASS": 8322,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 781320500,
+              "POSE_UPLOAD": 22192,
+              "RELEASE": 8,
+              "SKIN_CHECK_NANOS": 68739900,
+              "SOUL_GPU_DRAW_CALLS": 8322,
+              "SOUL_GPU_PASS": 141474,
+              "SOUL_GPU_POSE_CAPTURE_NANOS": 17258379500,
+              "SOUL_RENDER": 47158,
+              "SOUL_RENDER_CPU_NANOS": 29287026400,
+              "SOUL_TEXTURE_HIT": 141474
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 54122576,
+              "TEXTURE_RESOURCE_BYTES": 15728640
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 122056
+              },
+              "glow/entity": {
+                "GPU_PASS": 49932
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 2774,
+            "quantileSamples": 2774,
+            "frameTimeMs": {
+              "p99": 33.6013,
+              "p999": 76.7775,
+              "p50": 21.1745,
+              "p95": 28.6919
+            }
+          },
+          "actors": [
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            }
+          ],
+          "textureBytes": 7340032,
+          "meshBytes": 6672800,
+          "npcGeometryCalls": 22192,
+          "npcGeometryNanos": 2416145900,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "shaderPack": "ComplementaryUnbound_r5.9.zip",
+          "frameStats": {
+            "samples": 2773,
+            "capturedSeconds": 59.9768878,
+            "averageFps": 46.234476341068174,
+            "low1Fps": 24.467991585108148,
+            "low01Fps": 12.765924852957822,
+            "frameTimeMs": {
+              "p50": 21.2362,
+              "p95": 28.6021,
+              "p99": 32.798,
+              "p999": 72.8613
+            },
+            "longFramesAboveMs": {
+              "16.7": 2515,
+              "33.3": 22,
+              "50": 5
+            },
+            "maximumFrameMs": 81.2223,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/unbound-off-souls17-npc8-off.csv.gz",
+          "rawFrameSha256": "e1fe5e7828d37adbfafdaee6116287b921fa493a756529f7237c2ee043d51ac1",
+          "approxStart": "2026-12-07T00:05:34.580+01:00",
+          "csvWriteEnd": "2026-12-07T00:06:34.596+01:00",
+          "telemetry": {
+            "samples": 11,
+            "java_cpu_percent_one_core": {
+              "median": 249.7,
+              "max": 437.1
+            },
+            "working_set_mib": {
+              "median": 10979.09,
+              "max": 10997.02
+            },
+            "private_mib": {
+              "median": 12900.46,
+              "max": 12930.77
+            },
+            "gpu_0_percent": {
+              "median": 21.0,
+              "max": 26.0
+            },
+            "gpu_0_mib": {
+              "median": 653.0,
+              "max": 663.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 19.124597223223947,
+            "GPU_POSE_CAPTURE": 7.380592210602236,
+            "GPU_BATCH_CPU": 1.5376007212405338,
+            "GPU_DRAW_CPU": 1.4224557879552833,
+            "SOUL_RENDER_CPU": 10.561495275874504
+          }
+        }
+      ]
+    },
+    {
+      "iris": true,
+      "shader": false,
+      "stage": 5,
+      "kind": "verify",
+      "productSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+      "driverSha256": "2cfd7977dd5be45d9f1467792102404c11b4420df1ad1d2facc3dbb1b68cbfa6",
+      "startedAt": "2026-12-07T00:06:57.871+01:00",
+      "name": "verify-plain",
+      "logs": {
+        "clientRender": {
+          "count": 5,
+          "examples": [
+            {
+              "line": 3146,
+              "text": "[0712月2026 00:07:41.855] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3147,
+              "text": "[0712月2026 00:07:41.855] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 3208,
+              "text": "[0712月2026 00:07:42.321] [Render thread/INFO] [ModernUI/Core]: OpenGL renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3209,
+              "text": "[0712月2026 00:07:42.321] [Render thread/INFO] [ModernUI/Core]: OpenGL version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 4007,
+              "text": "[0712月2026 00:07:53.956] [modloading-worker-0/INFO] [Dragon Survival Render Optimizer/]: DSRO 客户端已初始化：GPU、纹理优化与龙魂合批"
+            }
+          ]
+        },
+        "irisReloadError": {
+          "count": 0,
+          "examples": []
+        },
+        "irisUniformError": {
+          "count": 0,
+          "examples": []
+        },
+        "gl1282Events": {
+          "count": 0,
+          "examples": []
+        },
+        "irisReloadCallStack": {
+          "count": 0,
+          "examples": []
+        },
+        "resourceReload": {
+          "count": 2,
+          "examples": []
+        },
+        "geckoAnimationError": {
+          "count": 42,
+          "examples": [
+            {
+              "line": 4591,
+              "text": "[0712月2026 00:08:15.136] [Worker-ResourceReload-5/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4598,
+              "text": "[0712月2026 00:08:15.155] [Worker-ResourceReload-13/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4612,
+              "text": "[0712月2026 00:08:15.199] [Worker-ResourceReload-28/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4626,
+              "text": "[0712月2026 00:08:15.240] [Worker-ResourceReload-23/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4660,
+              "text": "[0712月2026 00:08:15.394] [Worker-ResourceReload-11/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4720,
+              "text": "[0712月2026 00:08:15.541] [Worker-ResourceReload-24/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4743,
+              "text": "[0712月2026 00:08:15.632] [Worker-ResourceReload-27/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            },
+            {
+              "line": 4746,
+              "text": "[0712月2026 00:08:15.632] [Worker-ResourceReload-16/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4759,
+              "text": "[0712月2026 00:08:15.693] [Worker-ResourceReload-7/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4799,
+              "text": "[0712月2026 00:08:15.882] [Worker-ResourceReload-12/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            }
+          ]
+        },
+        "mountingBone": {
+          "count": 2,
+          "examples": [
+            {
+              "line": 8140,
+              "text": "[0712月2026 00:09:57.702] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:tundra_body_human] is marked as rideable, but model [dragonsurvival:geo/liebel.geo.json] does not contain the required mounting bone [MountingBone]."
+            },
+            {
+              "line": 8145,
+              "text": "[0712月2026 00:09:58.863] [Render thread/ERROR] [Dragon Survival/]: Dragon body [dragonsurvival:aether_body_human] is marked as rideable, but model [dragonsurvival:geo/qinglong.geo.json] does not contain the required mounting bone [MountingBone]."
+            }
+          ]
+        },
+        "fatal": {
+          "count": 0,
+          "examples": []
+        },
+        "serverLag": {
+          "count": 1,
+          "examples": []
+        },
+        "recipeWarnings": {
+          "count": 16,
+          "examples": []
+        },
+        "assetWarnings": {
+          "count": 42,
+          "examples": []
+        }
+      },
+      "completed": true,
+      "passedProbe": true,
+      "compatibility": "versions=[beloong=0.10.1, dragonsurvival=2.0.71, dsbr=0.2.3-beta.1, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.1 NPC classes found",
+      "cleanupBytes": {
+        "meshBytesAfterClear": 0,
+        "textureBytesAfterClear": 0,
+        "animationBytesAfterClear": 0
+      },
+      "scenes": [
+        {
+          "scene": "players-1-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 20.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 35929300,
+              "FRAME_CPU_NANOS": 13490352300,
+              "GPU_BATCH_CPU_NANOS": 1055225700,
+              "GPU_DRAW_CALLS": 13014,
+              "GPU_DRAW_CPU_NANOS": 944877900,
+              "GPU_PASS": 13014,
+              "GPU_POSE_CAPTURE_NANOS": 1623333300,
+              "GPU_VERTEX_COUNT": 118063008,
+              "HIT": 17352,
+              "PLAYER_GPU_DRAW_CALLS": 13014,
+              "PLAYER_GPU_PASS": 13014,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 1625772900,
+              "POSE_UPLOAD": 13014,
+              "RELEASE": 4,
+              "RERENDER_POSE_REUSED": 8676,
+              "RERENDER_POSE_VERIFIED": 8676,
+              "RERENDER_TRACKED_VERIFIED": 17352,
+              "SKIN_CHECK_NANOS": 12414700
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 8176304,
+              "TEXTURE_RESOURCE_BYTES": 9437184
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 8676
+              },
+              "glow/entity": {
+                "GPU_PASS": 4338
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 4338,
+            "quantileSamples": 4338,
+            "frameTimeMs": {
+              "p99": 10.3425,
+              "p95": 7.8937,
+              "p50": 4.2802,
+              "p999": 17.8072
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            }
+          ],
+          "textureBytes": 5242880,
+          "meshBytes": 1232864,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "frameStats": {
+            "samples": 4337,
+            "capturedSeconds": 20.0253798,
+            "averageFps": 216.57516827720792,
+            "low1Fps": 65.93934569286442,
+            "low01Fps": 25.550380751773965,
+            "frameTimeMs": {
+              "p50": 4.1927,
+              "p95": 8.3995,
+              "p99": 10.914,
+              "p999": 16.1359
+            },
+            "longFramesAboveMs": {
+              "16.7": 4,
+              "33.3": 3,
+              "50": 1
+            },
+            "maximumFrameMs": 86.9908,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/verify-plain-players-1-off.csv.gz",
+          "rawFrameSha256": "4c985194fb222d8e09dea5ee6b1a3dca5990504cb1b97713c2f32a71b04697c9",
+          "approxStart": "2026-12-07T00:10:16.532+01:00",
+          "csvWriteEnd": "2026-12-07T00:10:36.582+01:00",
+          "telemetry": {
+            "samples": 2,
+            "java_cpu_percent_one_core": {
+              "median": 317.15,
+              "max": 320.8
+            },
+            "working_set_mib": {
+              "median": 10364.75,
+              "max": 10395.78
+            },
+            "private_mib": {
+              "median": 11726.04,
+              "max": 11754.02
+            },
+            "gpu_0_percent": {
+              "median": 22.0,
+              "max": 23.0
+            },
+            "gpu_0_mib": {
+              "median": 404.0,
+              "max": 408.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 3.1105262393359467,
+            "GPU_POSE_CAPTURE": 0.3742986626700484,
+            "GPU_BATCH_CPU": 0.24330774729075397,
+            "GPU_DRAW_CPU": 0.21786439935439242,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "players-12-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 20.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 51418600,
+              "FRAME_CPU_NANOS": 16943047900,
+              "GPU_BATCH_CPU_NANOS": 1534197400,
+              "GPU_DRAW_CALLS": 16815,
+              "GPU_DRAW_CPU_NANOS": 1420921600,
+              "GPU_PASS": 40356,
+              "GPU_POSE_CAPTURE_NANOS": 7265008300,
+              "GPU_VERTEX_COUNT": 1282675104,
+              "HIT": 26904,
+              "PLAYER_GPU_DRAW_CALLS": 16815,
+              "PLAYER_GPU_PASS": 40356,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 7269867400,
+              "POSE_UPLOAD": 16815,
+              "RERENDER_POSE_REUSED": 26904,
+              "RERENDER_POSE_VERIFIED": 26904,
+              "RERENDER_TRACKED_VERIFIED": 35872,
+              "SKIN_CHECK_NANOS": 25691500
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 53187918,
+              "TEXTURE_RESOURCE_BYTES": 13631488
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 26904
+              },
+              "glow/entity": {
+                "GPU_PASS": 13452
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 1121,
+            "quantileSamples": 1121,
+            "frameTimeMs": {
+              "p99": 33.0256,
+              "p95": 25.7612,
+              "p50": 17.0158,
+              "p999": 109.3154
+            }
+          },
+          "actors": [
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:dragon_model",
+              "body": "dragonsurvival:east",
+              "species": "dragonsurvival:cave_dragon"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:liebel",
+              "body": "dragonsurvival:tundra_body_human",
+              "species": "dragonsurvival:tundra_dragon_human"
+            },
+            {
+              "type": "minecraft:player",
+              "scale": 1.2375,
+              "model": "dragonsurvival:qinglong",
+              "body": "dragonsurvival:aether_body_human",
+              "species": "dragonsurvival:aether_dragon_human"
+            }
+          ],
+          "textureBytes": 13631488,
+          "meshBytes": 10035150,
+          "npcGeometryCalls": 0,
+          "npcGeometryNanos": 0,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "frameStats": {
+            "samples": 1120,
+            "capturedSeconds": 20.0611966,
+            "averageFps": 55.82917222395398,
+            "low1Fps": 21.213436873761665,
+            "low01Fps": 10.831425648490994,
+            "frameTimeMs": {
+              "p50": 17.0799,
+              "p95": 25.6379,
+              "p99": 31.1342,
+              "p999": 76.5651
+            },
+            "longFramesAboveMs": {
+              "16.7": 590,
+              "33.3": 11,
+              "50": 3
+            },
+            "maximumFrameMs": 108.0828,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/verify-plain-players-12-off.csv.gz",
+          "rawFrameSha256": "12048d031b57e47b51edb10b870888c67c8aa050849b4b165a64328a91adbed7",
+          "approxStart": "2026-12-07T00:10:51.797+01:00",
+          "csvWriteEnd": "2026-12-07T00:11:11.886+01:00",
+          "telemetry": {
+            "samples": 3,
+            "java_cpu_percent_one_core": {
+              "median": 287.4,
+              "max": 308.6
+            },
+            "working_set_mib": {
+              "median": 10409.46,
+              "max": 10413.84
+            },
+            "private_mib": {
+              "median": 11827.58,
+              "max": 11828.36
+            },
+            "gpu_0_percent": {
+              "median": 24.0,
+              "max": 26.0
+            },
+            "gpu_0_mib": {
+              "median": 443.0,
+              "max": 443.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 15.127721339285715,
+            "GPU_POSE_CAPTURE": 6.486614553571428,
+            "GPU_BATCH_CPU": 1.3698191071428572,
+            "GPU_DRAW_CPU": 1.26868,
+            "SOUL_RENDER_CPU": 0.0
+          }
+        },
+        {
+          "scene": "souls17-npc8-off",
+          "lowEnd": false,
+          "animationPoseBytes": 0,
+          "warmupSeconds": 15.0,
+          "samplingSeconds": 20.0,
+          "width": 1280,
+          "height": 720,
+          "renderDistance": 6,
+          "vsync": false,
+          "effectiveFpsLimit": 260,
+          "swapInterval": 0,
+          "stats": {
+            "totals": {
+              "ARMOR_CHECK_NANOS": 58237900,
+              "FRAME_CPU_NANOS": 17671906600,
+              "GPU_BATCH_CPU_NANOS": 1050286900,
+              "GPU_DRAW_CALLS": 7760,
+              "GPU_DRAW_CPU_NANOS": 972377500,
+              "GPU_PASS": 60140,
+              "GPU_POSE_CAPTURE_NANOS": 8159938900,
+              "GPU_VERTEX_COUNT": 584265920,
+              "HIT": 69840,
+              "NPC_GPU_DRAW_CALLS": 1940,
+              "NPC_GPU_PASS": 7760,
+              "NPC_GPU_POSE_CAPTURE_NANOS": 811756400,
+              "PLAYER_GPU_DRAW_CALLS": 2910,
+              "PLAYER_GPU_PASS": 2910,
+              "PLAYER_GPU_POSE_CAPTURE_NANOS": 349200700,
+              "POSE_UPLOAD": 7760,
+              "RELEASE": 8,
+              "RERENDER_POSE_REUSED": 34920,
+              "RERENDER_POSE_VERIFIED": 34920,
+              "RERENDER_TRACKED_VERIFIED": 69840,
+              "SKIN_CHECK_NANOS": 28449700,
+              "SOUL_GPU_DRAW_CALLS": 2910,
+              "SOUL_GPU_PASS": 49470,
+              "SOUL_GPU_POSE_CAPTURE_NANOS": 7005299600,
+              "SOUL_RENDER": 16490,
+              "SOUL_RENDER_CPU_NANOS": 11336073300,
+              "SOUL_TEXTURE_HIT": 49470
+            },
+            "peaks": {
+              "GPU_RESOURCE_BYTES": 40663568,
+              "TEXTURE_RESOURCE_BYTES": 15728640
+            },
+            "fallbacks": {},
+            "attribution": {
+              "entity": {
+                "GPU_PASS": 42680
+              },
+              "glow/entity": {
+                "GPU_PASS": 17460
+              }
+            },
+            "dirtyTraces": [],
+            "frameSamples": 970,
+            "quantileSamples": 970,
+            "frameTimeMs": {
+              "p99": 33.1104,
+              "p95": 28.0161,
+              "p50": 20.0746,
+              "p999": 149.5041
+            }
+          },
+          "actors": [
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:mo",
+              "scale": 1.0
+            },
+            {
+              "type": "beloong:dihuang_loong",
+              "scale": 1.0
+            }
+          ],
+          "textureBytes": 7340032,
+          "meshBytes": 12520736,
+          "npcGeometryCalls": 7760,
+          "npcGeometryNanos": 803201900,
+          "camera": [
+            0.0,
+            -52.0,
+            36.0,
+            180.0,
+            13.0
+          ],
+          "frameStats": {
+            "samples": 969,
+            "capturedSeconds": 20.0084639,
+            "averageFps": 48.42950487568413,
+            "low1Fps": 20.347920961349732,
+            "low01Fps": 9.427416435380717,
+            "frameTimeMs": {
+              "p50": 20.0913,
+              "p95": 27.7216,
+              "p99": 33.7396,
+              "p999": 106.0736
+            },
+            "longFramesAboveMs": {
+              "16.7": 809,
+              "33.3": 11,
+              "50": 3
+            },
+            "maximumFrameMs": 106.0736,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "rawFramePath": "frames/verify-plain-souls17-npc8-off.csv.gz",
+          "rawFrameSha256": "1780622ab19f0a26120583ddfddadb55f8d6a1fc6180b0b4f77ed10387b8e4c4",
+          "approxStart": "2026-12-07T00:11:27.063+01:00",
+          "csvWriteEnd": "2026-12-07T00:11:47.096+01:00",
+          "telemetry": {
+            "samples": 3,
+            "java_cpu_percent_one_core": {
+              "median": 258.8,
+              "max": 524.9
+            },
+            "working_set_mib": {
+              "median": 10425.77,
+              "max": 10426.2
+            },
+            "private_mib": {
+              "median": 11828.95,
+              "max": 11829.34
+            },
+            "gpu_0_percent": {
+              "median": 18.0,
+              "max": 19.0
+            },
+            "gpu_0_mib": {
+              "median": 466.0,
+              "max": 466.0
+            }
+          },
+          "stageCpuMsPerFrame": {
+            "FRAME_CPU": 18.237261713106296,
+            "GPU_POSE_CAPTURE": 8.420989576883384,
+            "GPU_BATCH_CPU": 1.0838874097007225,
+            "GPU_DRAW_CPU": 1.003485552115583,
+            "SOUL_RENDER_CPU": 11.698734055727554
+          }
+        }
+      ]
+    },
+    {
+      "iris": true,
+      "shader": true,
+      "stage": 5,
+      "kind": "reload",
+      "productSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+      "driverSha256": "2cfd7977dd5be45d9f1467792102404c11b4420df1ad1d2facc3dbb1b68cbfa6",
+      "startedAt": "2026-12-07T00:12:11.637+01:00",
+      "name": "reload-beta",
+      "logs": {
+        "clientRender": {
+          "count": 5,
+          "examples": [
+            {
+              "line": 3146,
+              "text": "[0712月2026 00:12:53.849] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3147,
+              "text": "[0712月2026 00:12:53.849] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 3208,
+              "text": "[0712月2026 00:12:54.310] [Render thread/INFO] [ModernUI/Core]: OpenGL renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3209,
+              "text": "[0712月2026 00:12:54.310] [Render thread/INFO] [ModernUI/Core]: OpenGL version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 4008,
+              "text": "[0712月2026 00:13:07.920] [modloading-worker-0/INFO] [Dragon Survival Render Optimizer/]: DSRO 客户端已初始化：GPU、纹理优化与龙魂合批"
+            }
+          ]
+        },
+        "irisReloadError": {
+          "count": 4,
+          "examples": [
+            {
+              "line": 9865,
+              "text": "[0712月2026 00:15:52.814] [Render thread/WARN] [dsbr/]: Isolated validation GL error call site id=1282"
+            },
+            {
+              "line": 9870,
+              "text": "at MC-BOOTSTRAP/org.lwjgl.opengl@3.3.3+5/org.lwjgl.opengl.GL45C.glBindTextureUnit(Native Method) ~[lwjgl-opengl-3.3.3.jar%23134!/:build 5]"
+            },
+            {
+              "line": 9871,
+              "text": "at MC-BOOTSTRAP/org.lwjgl.opengl@3.3.3+5/org.lwjgl.opengl.ARBDirectStateAccess.glBindTextureUnit(ARBDirectStateAccess.java:2334) ~[lwjgl-opengl-3.3.3.jar%23134!/:build 5]"
+            },
+            {
+              "line": 9908,
+              "text": "[0712月2026 00:15:52.822] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1282, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION error generated. <texture> is not a valid texture name.'"
+            }
+          ]
+        },
+        "irisUniformError": {
+          "count": 3,
+          "examples": [
+            {
+              "line": 6135,
+              "text": "[0712月2026 00:14:04.344] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+            },
+            {
+              "line": 6188,
+              "text": "endFlashIntensityM, endFlashFactor1"
+            },
+            {
+              "line": 8237,
+              "text": "[0712月2026 00:14:53.846] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+            }
+          ]
+        },
+        "gl1282Events": {
+          "count": 1,
+          "examples": [
+            {
+              "line": 9908,
+              "text": "[0712月2026 00:15:52.822] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1282, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION error generated. <texture> is not a valid texture name.'"
+            }
+          ]
+        },
+        "irisReloadCallStack": {
+          "count": 3,
+          "examples": [
+            {
+              "line": 9874,
+              "text": "at TRANSFORMER/iris@1.8.14-beta.1+mc1.21.1/net.irisshaders.iris.pipeline.programs.ExtendedShader.setupTextures(ExtendedShader.java:150) ~[%5B钠：光影%5D%20iris-neoforge-1.8.14-beta.1+mc1.21.1.jar%23536!/:?]"
+            },
+            {
+              "line": 9878,
+              "text": "at TRANSFORMER/iris@1.8.14-beta.1+mc1.21.1/net.irisshaders.iris.pathways.HorizonRenderer.renderHorizon(HorizonRenderer.java:164) ~[%5B钠：光影%5D%20iris-neoforge-1.8.14-beta.1+mc1.21.1.jar%23536!/:?]"
+            },
+            {
+              "line": 9879,
+              "text": "at TRANSFORMER/iris@1.8.14-beta.1+mc1.21.1/net.irisshaders.iris.pipeline.IrisRenderingPipeline.beginLevelRendering(IrisRenderingPipeline.java:1011) ~[%5B钠：光影%5D%20iris-neoforge-1.8.14-beta.1+mc1.21.1.jar%23536!/:?]"
+            }
+          ]
+        },
+        "resourceReload": {
+          "count": 3,
+          "examples": []
+        },
+        "geckoAnimationError": {
+          "count": 70,
+          "examples": [
+            {
+              "line": 4591,
+              "text": "[0712月2026 00:13:28.910] [Worker-ResourceReload-24/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4596,
+              "text": "[0712月2026 00:13:28.976] [Worker-ResourceReload-7/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4603,
+              "text": "[0712月2026 00:13:29.125] [Worker-ResourceReload-17/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4609,
+              "text": "[0712月2026 00:13:29.209] [Worker-ResourceReload-22/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4612,
+              "text": "[0712月2026 00:13:29.217] [Worker-ResourceReload-25/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4630,
+              "text": "[0712月2026 00:13:29.612] [Worker-ResourceReload-2/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4652,
+              "text": "[0712月2026 00:13:29.786] [Worker-ResourceReload-26/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4655,
+              "text": "[0712月2026 00:13:29.791] [Worker-ResourceReload-18/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4674,
+              "text": "[0712月2026 00:13:29.866] [Worker-ResourceReload-5/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            },
+            {
+              "line": 4678,
+              "text": "[0712月2026 00:13:29.876] [Worker-ResourceReload-16/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            }
+          ]
+        },
+        "mountingBone": {
+          "count": 0,
+          "examples": []
+        },
+        "fatal": {
+          "count": 0,
+          "examples": []
+        },
+        "serverLag": {
+          "count": 2,
+          "examples": []
+        },
+        "recipeWarnings": {
+          "count": 16,
+          "examples": []
+        },
+        "assetWarnings": {
+          "count": 63,
+          "examples": []
+        }
+      },
+      "completed": true,
+      "passedProbe": true,
+      "compatibility": "versions=[beloong=0.10.1, dragonsurvival=2.0.71, dsbr=0.2.3-beta.1, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.1 NPC classes found"
+    },
+    {
+      "iris": true,
+      "shader": true,
+      "stage": 5,
+      "kind": "reload",
+      "productSha256": "ed6f9d16b346a78daa83149d57b5780a1e52abb9343e3b129932d1026a553bc1",
+      "driverSha256": "2cfd7977dd5be45d9f1467792102404c11b4420df1ad1d2facc3dbb1b68cbfa6",
+      "startedAt": "2026-12-07T00:16:16.850+01:00",
+      "name": "reload-stable",
+      "logs": {
+        "clientRender": {
+          "count": 5,
+          "examples": [
+            {
+              "line": 3146,
+              "text": "[0712月2026 00:17:00.820] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3147,
+              "text": "[0712月2026 00:17:00.820] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 3208,
+              "text": "[0712月2026 00:17:01.322] [Render thread/INFO] [ModernUI/Core]: OpenGL renderer: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+            },
+            {
+              "line": 3209,
+              "text": "[0712月2026 00:17:01.322] [Render thread/INFO] [ModernUI/Core]: OpenGL version: 4.6.0 NVIDIA 610.88"
+            },
+            {
+              "line": 4008,
+              "text": "[0712月2026 00:17:15.569] [modloading-worker-0/INFO] [Dragon Survival Render Optimizer/]: DSRO 客户端已初始化：GPU、纹理优化与龙魂合批"
+            }
+          ]
+        },
+        "irisReloadError": {
+          "count": 0,
+          "examples": []
+        },
+        "irisUniformError": {
+          "count": 2,
+          "examples": [
+            {
+              "line": 6135,
+              "text": "[0712月2026 00:18:09.606] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+            },
+            {
+              "line": 8106,
+              "text": "[0712月2026 00:18:58.576] [Render thread/WARN] [Iris/]: Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity ( = BinaryExpr{ {FunctionCall{min {[Id{endFlashIntensity}, Number{0.5}]} }} multiply{0} {Number{2.0}} })"
+            }
+          ]
+        },
+        "gl1282Events": {
+          "count": 0,
+          "examples": []
+        },
+        "irisReloadCallStack": {
+          "count": 0,
+          "examples": []
+        },
+        "resourceReload": {
+          "count": 3,
+          "examples": []
+        },
+        "geckoAnimationError": {
+          "count": 64,
+          "examples": [
+            {
+              "line": 4611,
+              "text": "[0712月2026 00:17:36.261] [Worker-ResourceReload-7/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4614,
+              "text": "[0712月2026 00:17:36.261] [Worker-ResourceReload-1/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4617,
+              "text": "[0712月2026 00:17:36.261] [Worker-ResourceReload-12/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4620,
+              "text": "[0712月2026 00:17:36.261] [Worker-ResourceReload-30/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4675,
+              "text": "[0712月2026 00:17:36.545] [Worker-ResourceReload-15/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4685,
+              "text": "[0712月2026 00:17:36.584] [Worker-ResourceReload-11/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4689,
+              "text": "[0712月2026 00:17:36.600] [Worker-ResourceReload-18/ERROR] [GeckoLib/]: Unable to parse animation: climb"
+            },
+            {
+              "line": 4758,
+              "text": "[0712月2026 00:17:36.912] [Worker-ResourceReload-14/ERROR] [GeckoLib/]: Unable to parse animation: mass_buff"
+            },
+            {
+              "line": 4786,
+              "text": "[0712月2026 00:17:37.027] [Worker-ResourceReload-25/ERROR] [GeckoLib/]: Unable to parse animation: attack_single"
+            },
+            {
+              "line": 4797,
+              "text": "[0712月2026 00:17:37.059] [Worker-ResourceReload-18/ERROR] [GeckoLib/]: Unable to parse animation: empty"
+            }
+          ]
+        },
+        "mountingBone": {
+          "count": 0,
+          "examples": []
+        },
+        "fatal": {
+          "count": 0,
+          "examples": []
+        },
+        "serverLag": {
+          "count": 2,
+          "examples": []
+        },
+        "recipeWarnings": {
+          "count": 16,
+          "examples": []
+        },
+        "assetWarnings": {
+          "count": 63,
+          "examples": []
+        }
+      },
+      "completed": true,
+      "passedProbe": true,
+      "compatibility": "versions=[beloong=0.10.1, dragonsurvival=2.0.71, dsbr=0.2.3, geckolib=4.9.3, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=Core 0.10.1 NPC classes found"
+    }
+  ],
+  "poseVerification": {
+    "RERENDER_POSE_REUSED": 70500,
+    "RERENDER_POSE_VERIFIED": 70500,
+    "RERENDER_POSE_MISMATCH": 0,
+    "RERENDER_TRACKED_VERIFIED": 123064,
+    "RERENDER_TRACKED_MISMATCH": 0,
+    "passed": true
+  },
+  "pairs": [
+    {
+      "shader": "plain",
+      "scene": "players-1-off",
+      "changes": {
+        "averageFps": [
+          273.48659826377644,
+          261.2493962533784,
+          -4.474516151096852
+        ],
+        "low1Fps": [
+          72.78458928803174,
+          71.25944857169286,
+          -2.0954170810848605
+        ],
+        "low01Fps": [
+          28.635466136539964,
+          30.328413116962853,
+          5.912063635879217
+        ],
+        "maximumFrameMs": [
+          88.3678,
+          70.4487,
+          -20.277861392950825
+        ],
+        "p95": [
+          7.2981,
+          7.4288,
+          1.7908770775955318
+        ],
+        "p99": [
+          9.7357,
+          10.4708,
+          7.550561336113493
+        ]
+      }
+    },
+    {
+      "shader": "plain",
+      "scene": "players-12-off",
+      "changes": {
+        "averageFps": [
+          64.80222613859394,
+          81.202970106241,
+          25.308920611107453
+        ],
+        "low1Fps": [
+          26.99692629610686,
+          33.31847374735458,
+          23.415804384217374
+        ],
+        "low01Fps": [
+          14.266088224342797,
+          13.797926061329573,
+          -3.281643542722379
+        ],
+        "maximumFrameMs": [
+          77.1021,
+          87.2538,
+          13.166567447579247
+        ],
+        "p95": [
+          21.4917,
+          17.953,
+          -16.465426187784125
+        ],
+        "p99": [
+          26.0035,
+          21.2923,
+          -18.117561097544556
+        ]
+      }
+    },
+    {
+      "shader": "plain",
+      "scene": "souls17-npc8-off",
+      "changes": {
+        "averageFps": [
+          53.70102704805432,
+          65.83038945613296,
+          22.586835065974988
+        ],
+        "low1Fps": [
+          25.264979874529516,
+          30.287443742019732,
+          19.87915245700842
+        ],
+        "low01Fps": [
+          14.7576208353994,
+          13.898748313473758,
+          -5.819857628171654
+        ],
+        "maximumFrameMs": [
+          73.0061,
+          77.2727,
+          5.844169185862547
+        ],
+        "p95": [
+          24.7319,
+          20.6824,
+          -16.373590383270187
+        ],
+        "p99": [
+          30.2103,
+          24.233,
+          -19.78563602479949
+        ]
+      }
+    },
+    {
+      "shader": "unbound",
+      "scene": "players-1-off",
+      "changes": {
+        "averageFps": [
+          155.50345969374982,
+          187.49340493405776,
+          20.571854351864125
+        ],
+        "low1Fps": [
+          59.756459371297204,
+          64.32118241686558,
+          7.6388780285750135
+        ],
+        "low01Fps": [
+          26.5859799897963,
+          23.97579882866235,
+          -9.81788582604718
+        ],
+        "maximumFrameMs": [
+          58.7009,
+          106.5376,
+          81.49227694975716
+        ],
+        "p95": [
+          10.3782,
+          8.9392,
+          -13.865602898383155
+        ],
+        "p99": [
+          12.7839,
+          11.0672,
+          -13.428609422789595
+        ]
+      }
+    },
+    {
+      "shader": "unbound",
+      "scene": "players-12-off",
+      "changes": {
+        "averageFps": [
+          53.080572598896424,
+          72.56300550022415,
+          36.703509301881155
+        ],
+        "low1Fps": [
+          25.530078221766225,
+          28.09924448795002,
+          10.063291792006336
+        ],
+        "low01Fps": [
+          13.611173684701246,
+          10.672811929471496,
+          -21.58786467130622
+        ],
+        "maximumFrameMs": [
+          91.189,
+          120.8764,
+          32.555900382721624
+        ],
+        "p95": [
+          25.5892,
+          18.9926,
+          -25.778844199896835
+        ],
+        "p99": [
+          30.1967,
+          23.3409,
+          -22.703805382707376
+        ]
+      }
+    },
+    {
+      "shader": "unbound",
+      "scene": "souls17-npc8-off",
+      "changes": {
+        "averageFps": [
+          46.234476341068174,
+          58.430220432749344,
+          26.37803011266766
+        ],
+        "low1Fps": [
+          24.467991585108148,
+          25.9036152380607,
+          5.867353877243886
+        ],
+        "low01Fps": [
+          12.765924852957822,
+          12.659037065027574,
+          -0.8372898098760295
+        ],
+        "maximumFrameMs": [
+          81.2223,
+          92.925,
+          14.408235176792573
+        ],
+        "p95": [
+          28.6021,
+          22.8774,
+          -20.01496393621447
+        ],
+        "p99": [
+          32.798,
+          26.7263,
+          -18.512409293249597
+        ]
+      }
+    }
+  ]
+}
