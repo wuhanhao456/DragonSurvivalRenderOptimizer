@@ -7,8 +7,6 @@
 - 每组 Mixin（纹理、龙魂、低端支持、GPU、Iris）启动前检查目标方法签名、Shadow/Accessor 字段，以及 `@Redirect`/`@WrapOperation` 所需的方法内调用点；任一不符时只停用该组，并在 `/dsbr` 状态的 `missing=` 中列出缺失项。
 - 龙魂另行检查 DS `DragonSoulRenderer` 方法及其中的假玩家与动画查询调用；普通玩家优化不依赖龙魂路径。
 - GPU 要求 OpenGL 4.3。Iris 路径检查其批次钩子、反射成员及运行时 54 字节实体布局。
-- 测试用 Iris `1.8.14-beta.1+mc1.21.1` 版本名带 beta，但它是 Minecraft 1.21.1 上最新的 Iris（Modrinth 2026-06-13 发布，类型为 release，比此前的 1.8.12 新），不是过时版本。
-- Complementary Unbound r5.9 在 1.21.1 的 Iris 下会记录 `Failed to resolve uniform endFlashFactor0, reason: Unknown variable: endFlashIntensity`，并列出 `endFlashIntensityM, endFlashFactor1`。这是光影包自身的告警，与 DSRO 无关，也不影响画面：`shaders/shaders.properties` 第 277–279 行无条件声明末地闪光的自定义 uniform，而 `endFlashIntensity` 只有 Minecraft 1.21.9 起有末地闪光时 Iris 才提供；光影代码只在 `MC_VERSION >= 12109` 时声明和读取这些 uniform（`lib/uniforms.glsl` 第 104 行，`lib/common.glsl` 第 684–686 行在更低版本取消 `END_FLASHES`）。1.21.1 上任何 Iris 版本都不会提供该变量，换 Iris 不能消除告警，测试光影组合无需更换。同一文件第 272–273 行的 `inPaleGarden`（`BIOME_PALE_GARDEN`）和 `inSulfurCaves`（`BIOME_SULFUR_CAVES`）告警原因相同：1.21.1 没有这两个生物群系，uniform 保持 0。核对的 ZIP 与测试整包为同一文件（SHA-256 `8b7a55b4…1344`），0.2.4 的 Iris 重载检查中只出现这三种 uniform 告警。
 - BeLoong Core 完全可选。只有龙生及其官方必需前置时可启动和使用优化；DSRO 不增加 Core、Iris、Sodium、Xaero、FancyMenu 或 KubeJS 的必需依赖。
 - NPC 适配支持任意 Core 版本的末、地黄龙与白龙。先检查 `NpcRenderer`、`NpcEntity` 存在，再逐个 NPC 检查渲染器、实体、模型三类存在且渲染器继承 `NpcRenderer`；某个 NPC 不符只关闭它（状态列出已启用与跳过的 NPC），运行时再按渲染器检查默认几何接口，网格异常时隔离该渲染器。只使用类名字符串，不在类型签名或生产 Mixin 目标中引用 Core，不打包其代码或资源。缺少 Core 或结构不符时仅关闭 NPC 适配。
 - 单个玩家的外观数据无法生成缓存键时，只让该玩家回到 DS 原路径；GL、合成失败或 DS 结构变化才全局停用纹理优化。未知 NPC、龙卷风及传送门使用原渲染。

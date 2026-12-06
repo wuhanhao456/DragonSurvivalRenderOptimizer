@@ -25,10 +25,6 @@
 
 用同样的 Iris 重载场景跑了修复前的 0.2.3-beta.1 发布 jar（[iris-reloads-0.2.3-beta.1.json](iris-reloads-0.2.3-beta.1.json)）。它在这里同样没有 GL 错误，两次运行也都没有触发重载后的失效采样器清理（`RELOAD_DELETED_SHADER_SAMPLERS` 为 0）。GL 调试回调在这个环境是生效的：0.2.4 那次运行收到了 65 条着色器编译警告。所以软件渲染环境复现不了 Issue #7 的 GL 1282，上面的 Iris 重载只算回归冒烟检查。修复本身的证据是上面两项 OpenGL 检查，以及 0.2.3 在真实显卡上的整合包复测（[0.2.3 记录](../0.2.3/runtime-smoke.json)、[PR #1 对照](../pr1-20261205/result.json)）。
 
-### Issue #4 告警
-
-Iris 重载运行的日志里，Unbound 只有三种 uniform 告警（创建了 2 次管线，每次各出现一遍）：`endFlashFactor0`（`endFlashIntensity`）、`inPaleGarden`（`BIOME_PALE_GARDEN`）和 `inSulfurCaves`（`BIOME_SULFUR_CAVES`）。另有 `endFlashIntensityM, endFlashFactor1` 被列为无法工作。原因见 [兼容边界](../../COMPATIBILITY.md)：这是光影包为更新的 Minecraft 声明的变量，和 DSRO 无关。
-
 ### 环境调整
 
 第一次完整运行时探针失败于物品栏一步（`Inventory preview did not submit CPU geometry`；记录为 `runtime-failed-skin-fetch`），在它之前的各步都已通过。原因是这个容器访问 GitHub API 被限流，龙生 2.0.78 用 `CompletableFuture.supplyAsync` 在公共线程池里不断重试玩家自定义皮肤下载。第二次资源重载因此卡在准备阶段，超过了探针固定的等待时间，只能看到加载遮罩。
