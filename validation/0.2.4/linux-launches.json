@@ -1,0 +1,110 @@
+[
+  {
+    "probe": "default-gpu",
+    "instance": "dsbr-validation-default-gpu-20261206-233817",
+    "exitCode": 0,
+    "seconds": 38.1,
+    "optimizerSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+    "validationSha256": "8d6437f803d1d62be4b0f8f5a2b743508573b8a1e68d00436c1ebd2e0a2c5333",
+    "mods": {
+      "dragons-survival-420799-10073669.jar": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+      "geckolib-388172-9939003.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee"
+    },
+    "shaderpack": null,
+    "case": "default-gpu",
+    "pass": true,
+    "configs": {}
+  },
+  {
+    "probe": "runtime",
+    "instance": "dsbr-validation-runtime-20261206-234659",
+    "exitCode": 0,
+    "seconds": 71.0,
+    "optimizerSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+    "validationSha256": "8d6437f803d1d62be4b0f8f5a2b743508573b8a1e68d00436c1ebd2e0a2c5333",
+    "mods": {
+      "dragons-survival-420799-10073669.jar": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+      "geckolib-388172-9939003.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee"
+    },
+    "shaderpack": null,
+    "configs": {
+      "dragonsurvival-client.toml": "9c89ef077c904d36d3acbb0fb85c5d1e56d46d0dc8ef1b3e3933ecb8cf385183"
+    },
+    "case": "runtime",
+    "pass": true
+  },
+  {
+    "probe": "reload",
+    "instance": "dsbr-validation-reload-20261206-234823",
+    "exitCode": 0,
+    "seconds": 76.3,
+    "optimizerSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+    "validationSha256": "8d6437f803d1d62be4b0f8f5a2b743508573b8a1e68d00436c1ebd2e0a2c5333",
+    "mods": {
+      "dragons-survival-420799-10073669.jar": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+      "geckolib-388172-9939003.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee",
+      "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar": "60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314",
+      "sodium-neoforge-0.8.13+mc1.21.1.jar": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d"
+    },
+    "shaderpack": {
+      "ComplementaryUnbound_r5.9.zip": "8b7a55b4303ca5ef47a42948ca27435857a70bb0d4f40d4f81096deb1afe1344"
+    },
+    "configs": {
+      "dragonsurvival-client.toml": "9c89ef077c904d36d3acbb0fb85c5d1e56d46d0dc8ef1b3e3933ecb8cf385183"
+    },
+    "case": "reload",
+    "pass": true
+  },
+  {
+    "probe": "reload",
+    "instance": "dsbr-validation-reload-20261206-234952",
+    "exitCode": 0,
+    "seconds": 58.8,
+    "optimizerSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+    "validationSha256": "8d6437f803d1d62be4b0f8f5a2b743508573b8a1e68d00436c1ebd2e0a2c5333",
+    "mods": {
+      "dragons-survival-420799-10073669.jar": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+      "geckolib-388172-9939003.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee",
+      "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar": "60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314",
+      "sodium-neoforge-0.8.13+mc1.21.1.jar": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d"
+    },
+    "shaderpack": {
+      "ComplementaryUnbound_r5.9.zip": "8b7a55b4303ca5ef47a42948ca27435857a70bb0d4f40d4f81096deb1afe1344"
+    },
+    "configs": {
+      "dragonsurvival-client.toml": "9c89ef077c904d36d3acbb0fb85c5d1e56d46d0dc8ef1b3e3933ecb8cf385183"
+    },
+    "case": "reload-0.2.3-beta.1",
+    "pass": true
+  },
+  {
+    "probe": "missing-deps",
+    "instance": "dsbr-validation-missing-deps-20261206-235146",
+    "exitCode": 0,
+    "seconds": 12.3,
+    "optimizerSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+    "validationSha256": "f33a9bdb561a119c80d4166ae92f32f8e67b55b4984a7db5e6006d4bf6281d55",
+    "mods": {},
+    "shaderpack": null,
+    "configs": {},
+    "case": "missing-deps",
+    "pass": true
+  },
+  {
+    "probe": "runtime",
+    "instance": "dsbr-validation-runtime-20261206-234247",
+    "exitCode": 0,
+    "seconds": 69.8,
+    "optimizerSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+    "validationSha256": "8d6437f803d1d62be4b0f8f5a2b743508573b8a1e68d00436c1ebd2e0a2c5333",
+    "mods": {
+      "dragons-survival-420799-10073669.jar": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+      "geckolib-388172-9939003.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee"
+    },
+    "shaderpack": null,
+    "case": "runtime-failed-skin-fetch",
+    "pass": false,
+    "error": "java.lang.IllegalStateException: Inventory preview did not submit CPU geometry",
+    "configs": {}
+  }
+]

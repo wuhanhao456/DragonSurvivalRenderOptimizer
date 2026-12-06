@@ -1,0 +1,53 @@
+{
+  "stats": {
+    "totals": {
+      "ARMOR_CHECK_NANOS": 3097988,
+      "ARMOR_GENERATE_NANOS": 3320246,
+      "COPY": 9,
+      "FRAME_CPU_NANOS": 19732210442,
+      "GENERATED": 6,
+      "GPU_BATCH_CPU_NANOS": 1636550191,
+      "GPU_DRAW_CALLS": 237,
+      "GPU_DRAW_CPU_NANOS": 1607683466,
+      "GPU_PASS": 237,
+      "GPU_POSE_CAPTURE_NANOS": 74620579,
+      "GPU_VERTEX_COUNT": 2150064,
+      "HIT": 313,
+      "PLAYER_GPU_DRAW_CALLS": 237,
+      "PLAYER_GPU_PASS": 237,
+      "PLAYER_GPU_POSE_CAPTURE_NANOS": 74873786,
+      "POSE_UPLOAD": 237,
+      "RELEASE": 9,
+      "RERENDER_POSE_REUSED": 158,
+      "SKIN_CHECK_NANOS": 10253866,
+      "SKIN_GENERATE_NANOS": 71195316
+    },
+    "peaks": {
+      "GPU_RESOURCE_BYTES": 3515584,
+      "TEXTURE_RESOURCE_BYTES": 5242880
+    },
+    "fallbacks": {},
+    "attribution": {
+      "entity": {
+        "GPU_PASS": 158
+      },
+      "glow/entity": {
+        "GPU_PASS": 79
+      }
+    },
+    "dirtyTraces": [],
+    "frameSamples": 88,
+    "quantileSamples": 88,
+    "frameTimeMs": {
+      "p50": 200.004178,
+      "p95": 531.29828,
+      "p99": 671.9429,
+      "p999": 671.9429
+    }
+  },
+  "afterClearTextureBytes": 0,
+  "afterClearGpuBytes": 0,
+  "pass": true,
+  "reloads": 3,
+  "compatibility": "versions=[dragonsurvival=2.0.78, dsbr=0.2.3-beta.1, geckolib=4.9.6, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; NPC=absent (DS remains enabled); untested=[dragonsurvival=2.0.78, geckolib=4.9.6]"
+}

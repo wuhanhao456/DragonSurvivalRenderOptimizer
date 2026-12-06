@@ -1,0 +1,218 @@
+{
+  "afterClearTextureBytes": 0,
+  "stats": {
+    "totals": {
+      "ARMOR_CHECK_NANOS": 3335858,
+      "ARMOR_GENERATE_NANOS": 13014134,
+      "COPY": 9,
+      "FRAME_CPU_NANOS": 20274145290,
+      "GENERATED": 6,
+      "GPU_BATCH_CPU_NANOS": 1923529926,
+      "GPU_DRAW_CALLS": 234,
+      "GPU_DRAW_CPU_NANOS": 1872722902,
+      "GPU_PASS": 234,
+      "GPU_POSE_CAPTURE_NANOS": 64186813,
+      "GPU_VERTEX_COUNT": 2122848,
+      "HIT": 309,
+      "PLAYER_GPU_DRAW_CALLS": 234,
+      "PLAYER_GPU_PASS": 234,
+      "PLAYER_GPU_POSE_CAPTURE_NANOS": 64409422,
+      "POSE_GPU_REUSED": 156,
+      "POSE_PASS_BYTES": 3744,
+      "POSE_UPLOAD": 78,
+      "POSE_UPLOAD_BYTES": 3055104,
+      "RELEASE": 9,
+      "RERENDER_POSE_REUSED": 156,
+      "SKIN_CHECK_NANOS": 12895383,
+      "SKIN_GENERATE_NANOS": 76186180
+    },
+    "peaks": {
+      "GPU_RESOURCE_BYTES": 5411520,
+      "TEXTURE_RESOURCE_BYTES": 5242880
+    },
+    "fallbacks": {},
+    "attribution": {
+      "entity": {
+        "GPU_PASS": 156
+      },
+      "glow/entity": {
+        "GPU_PASS": 78
+      }
+    },
+    "dirtyTraces": [],
+    "longFrames": [
+      {
+        "intervalMs": 143.288075,
+        "frame": 56,
+        "observedAtEpochMs": 1796600970864
+      },
+      {
+        "intervalMs": 157.79954,
+        "frame": 57,
+        "observedAtEpochMs": 1796600971022
+      },
+      {
+        "intervalMs": 168.944138,
+        "frame": 58,
+        "observedAtEpochMs": 1796600971191
+      },
+      {
+        "intervalMs": 167.216218,
+        "frame": 59,
+        "observedAtEpochMs": 1796600971358
+      },
+      {
+        "intervalMs": 203.54143,
+        "frame": 60,
+        "observedAtEpochMs": 1796600971562
+      },
+      {
+        "intervalMs": 209.83992,
+        "frame": 61,
+        "observedAtEpochMs": 1796600971772
+      },
+      {
+        "intervalMs": 207.650514,
+        "frame": 62,
+        "observedAtEpochMs": 1796600971979
+      },
+      {
+        "intervalMs": 188.315842,
+        "frame": 63,
+        "observedAtEpochMs": 1796600972168
+      },
+      {
+        "intervalMs": 210.508828,
+        "frame": 64,
+        "observedAtEpochMs": 1796600972378
+      },
+      {
+        "intervalMs": 209.817168,
+        "frame": 65,
+        "observedAtEpochMs": 1796600972588
+      },
+      {
+        "intervalMs": 163.533781,
+        "frame": 66,
+        "observedAtEpochMs": 1796600972751
+      },
+      {
+        "intervalMs": 172.054146,
+        "frame": 67,
+        "observedAtEpochMs": 1796600972923
+      },
+      {
+        "intervalMs": 191.175868,
+        "frame": 68,
+        "observedAtEpochMs": 1796600973115
+      },
+      {
+        "intervalMs": 692.280376,
+        "frame": 69,
+        "observedAtEpochMs": 1796600973807
+      },
+      {
+        "intervalMs": 313.777399,
+        "frame": 70,
+        "observedAtEpochMs": 1796600974121
+      },
+      {
+        "intervalMs": 572.501066,
+        "frame": 71,
+        "observedAtEpochMs": 1796600974693
+      },
+      {
+        "intervalMs": 487.038567,
+        "frame": 72,
+        "observedAtEpochMs": 1796600975180
+      },
+      {
+        "intervalMs": 234.094864,
+        "frame": 73,
+        "observedAtEpochMs": 1796600975414
+      },
+      {
+        "intervalMs": 199.393278,
+        "frame": 74,
+        "observedAtEpochMs": 1796600975614
+      },
+      {
+        "intervalMs": 199.051292,
+        "frame": 75,
+        "observedAtEpochMs": 1796600975813
+      },
+      {
+        "intervalMs": 438.567443,
+        "frame": 76,
+        "observedAtEpochMs": 1796600976251
+      },
+      {
+        "intervalMs": 227.000226,
+        "frame": 77,
+        "observedAtEpochMs": 1796600976478
+      },
+      {
+        "intervalMs": 122.542113,
+        "frame": 78,
+        "observedAtEpochMs": 1796600976601
+      },
+      {
+        "intervalMs": 142.412432,
+        "frame": 79,
+        "observedAtEpochMs": 1796600976743
+      },
+      {
+        "intervalMs": 141.549963,
+        "frame": 80,
+        "observedAtEpochMs": 1796600976885
+      },
+      {
+        "intervalMs": 145.885899,
+        "frame": 81,
+        "observedAtEpochMs": 1796600977031
+      },
+      {
+        "intervalMs": 142.406114,
+        "frame": 82,
+        "observedAtEpochMs": 1796600977173
+      },
+      {
+        "intervalMs": 188.949371,
+        "frame": 83,
+        "observedAtEpochMs": 1796600977362
+      },
+      {
+        "intervalMs": 147.450538,
+        "frame": 84,
+        "observedAtEpochMs": 1796600977510
+      },
+      {
+        "intervalMs": 144.90477,
+        "frame": 85,
+        "observedAtEpochMs": 1796600977654
+      },
+      {
+        "intervalMs": 158.245544,
+        "frame": 86,
+        "observedAtEpochMs": 1796600977813
+      },
+      {
+        "intervalMs": 158.501375,
+        "frame": 87,
+        "observedAtEpochMs": 1796600977971
+      }
+    ],
+    "frameSamples": 87,
+    "quantileSamples": 87,
+    "frameTimeMs": {
+      "p95": 672.243348,
+      "p50": 199.393278,
+      "p999": 771.994431,
+      "p99": 771.994431
+    }
+  },
+  "compatibility": "versions=[dragonsurvival=2.0.78, dsbr=0.2.4, geckolib=4.9.6, iris=1.8.14-beta.1+mc1.21.1, sodium=0.8.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; flatNormals=FACING; NPC=absent (DS remains enabled)",
+  "reloads": 3,
+  "pass": true,
+  "afterClearGpuBytes": 0
+}

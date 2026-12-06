@@ -1,0 +1,6 @@
+{
+  "scenario": "DS and Gecko absent; startup and cleanup remain usable",
+  "configuredMode": "GPU",
+  "pass": true,
+  "compatibility": "versions=[dsbr=0.2.4]; texture=false; GPU=false; Iris=false; souls=false; lowEnd=false; rerenderReuse=false; flatNormals=null; NPC=absent (DS remains enabled); missing=[class DragonModel, class DragonArmorRenderLayer, class DragonGlowLayerRenderer, class DragonEditorHandler, class RenderingUtils, class SkinData, GeoRenderer#renderCube -> flat-normal rule]"
+}
