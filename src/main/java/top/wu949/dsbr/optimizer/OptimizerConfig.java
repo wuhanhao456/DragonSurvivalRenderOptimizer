@@ -25,6 +25,12 @@ public final class OptimizerConfig {
         LOW_END = b.translation("dsbr.configuration.lowEndGpuSupport").comment("Keep current models, hide soul models, use base skins, remove cosmetic layers and update nearby animations at 5 Hz. Works with CPU fallback. Changes are client-only and reversible.").define("lowEndGpuSupport", false);
         SPEC = b.build();
     }
+    /**
+     * False until NeoForge loads the client config, and for the whole session when mod loading stops first: the
+     * loading error screen still renders text through DSRO's buffer hooks. Runtime gates check this before reading
+     * any value, so DSRO stays on the original paths and the original error remains readable.
+     */
+    public static boolean loaded() { return SPEC.isLoaded(); }
     public static int textureMiB() { return LOW_END.get() ? Math.min(16, TEXTURE_MIB.get()) : TEXTURE_MIB.get(); }
     public static int meshMiB() { return LOW_END.get() ? Math.min(64, MESH_MIB.get()) : MESH_MIB.get(); }
     public static int retentionSeconds() { return LOW_END.get() ? Math.min(10, RETENTION_SECONDS.get()) : RETENTION_SECONDS.get(); }

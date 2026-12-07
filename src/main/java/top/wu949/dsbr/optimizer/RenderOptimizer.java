@@ -76,6 +76,7 @@ public final class RenderOptimizer {
     }
 
     private void pre(RenderFrameEvent.Pre e) {
+        if (!OptimizerConfig.loaded()) return;
         Diagnostics.INSTANCE.detailed(OptimizerConfig.DETAILED_DIAGNOSTICS.get());
         if (OptimizerMixinPlugin.texturesCompatible) AppearanceCache.nextFrame();
         var mode = OptimizerConfig.MODE.get();

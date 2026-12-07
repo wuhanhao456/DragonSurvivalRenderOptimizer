@@ -25,14 +25,14 @@ public abstract class SkinDirtyMixin implements top.wu949.dsbr.optimizer.texture
     private void beloong$traceSync() {
         dsbr$skinRevision++;
         Diagnostics.INSTANCE.count(Diagnostics.Counter.STATE_SYNC, Diagnostics.INSTANCE.detailed() ? "SkinData@" + System.identityHashCode(this) + "/deserializeNBT" : "skinSync");
-        if (OptimizerConfig.DIRTY_TRACES.get()) Diagnostics.INSTANCE.trace("SkinData@" + System.identityHashCode(this) + "/deserializeNBT: "
+        if (OptimizerConfig.loaded() && OptimizerConfig.DIRTY_TRACES.get()) Diagnostics.INSTANCE.trace("SkinData@" + System.identityHashCode(this) + "/deserializeNBT: "
                 + StackWalker.getInstance().walk(s -> s.skip(1).limit(8).map(Object::toString).toList()));
     }
     @Inject(method = "compileSkin", at = @At("HEAD"))
     private void beloong$dirty(ResourceKey<?> stage, CallbackInfo ci) {
         dsbr$skinRevision++;
         Diagnostics.INSTANCE.count(Diagnostics.Counter.REQUEST, Diagnostics.INSTANCE.detailed() ? "dirty/" + stage.location() : "skinDirty");
-        if (OptimizerConfig.DIRTY_TRACES.get()) Diagnostics.INSTANCE.trace("SkinData@" + System.identityHashCode(this) + "/" + stage.location() + ": "
+        if (OptimizerConfig.loaded() && OptimizerConfig.DIRTY_TRACES.get()) Diagnostics.INSTANCE.trace("SkinData@" + System.identityHashCode(this) + "/" + stage.location() + ": "
                 + StackWalker.getInstance().walk(s -> s.skip(1).limit(8).map(Object::toString).toList()));
     }
 }
