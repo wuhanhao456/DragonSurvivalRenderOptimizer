@@ -1,0 +1,53 @@
+{
+  "0.2.4": {
+    "jarSha256": "684638a636151865e638d573893dc5c60734ca16601bce5deb22f166079e84ee",
+    "wingJarSha256": "75561f23dd654269c54f4957bd307c68d8ddd98594ff8ff7ca992b2258644127",
+    "signatures": {
+      "wingInjection": true,
+      "errorScreen": true,
+      "configException": true,
+      "dsroBufferHook": true,
+      "dsroConfigPath": true
+    },
+    "fmlLoadingDiagnostics": 1,
+    "clientCrashReports": 1,
+    "exitCode": -1073740791,
+    "secondsAfterWingFailure": null,
+    "screenLog": "[07:16:49] [Render thread/INFO] [de.ke.fa.cu.la.ScreenCustomizationLayerHandler/]: [FANCYMENU] ScreenCustomizationLayer registered: net.neoforged.neoforge.client.gui.LoadingErrorScreen",
+    "windowTitle": null
+  },
+  "0.2.5": {
+    "jarSha256": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+    "wingJarSha256": "75561f23dd654269c54f4957bd307c68d8ddd98594ff8ff7ca992b2258644127",
+    "signatures": {
+      "wingInjection": true,
+      "errorScreen": true,
+      "configException": false,
+      "dsroBufferHook": false,
+      "dsroConfigPath": false
+    },
+    "fmlLoadingDiagnostics": 1,
+    "clientCrashReports": 0,
+    "exitCode": -1073740791,
+    "secondsAfterWingFailure": null,
+    "screenLog": "[07:18:08] [Render thread/INFO] [de.ke.fa.cu.la.ScreenCustomizationLayerHandler/]: [FANCYMENU] ScreenCustomizationLayer registered: net.neoforged.neoforge.client.gui.LoadingErrorScreen",
+    "windowTitle": null,
+    "screenObservation": {
+      "secondsAfterErrorScreen": 40.3,
+      "windowTitle": "BeLoong 1.4",
+      "responding": true,
+      "fmlLoadingDiagnostics": 1,
+      "clientCrashReports": 0,
+      "closeWindowRequested": true
+    }
+  },
+  "controlWithoutDsro": {
+    "secondsAfterErrorScreenObserved": 40.0,
+    "windowTitle": "BeLoong 1.4",
+    "responding": true,
+    "wingKirinInjectionError": true,
+    "closeRequested": true,
+    "exitCode": -1073740791,
+    "clientCrashReports": 0
+  }
+}

@@ -40,8 +40,6 @@ NeoForge 21.1.248 的 `ClientModLoader` 在加载出错时直接显示 `LoadingE
 
 `ConfigLoadGateTest` 把各补丁组标记为已应用、不加载配置，检查三个开关都返回 false，`remember` 和 `maintenance` 不抛异常；再通过 FML 的 `LoadedConfig` 装入内存配置，确认 `GPU`／`VANILLA` 模式和 `lowEndGpuSupport` 都能正常切换开关。
 
-## 未纳入本版验证的范围
+## Windows 正式附件复测
 
-- **加载错误界面的游戏内复现**：没有启动游戏，也没有用旧翼麒麟或其他会加载失败的模组复现加载错误界面。本次运行环境不允许执行下载的 NeoForge 安装器，因此没有搭建 Linux 无头客户端。
-- **实机渲染、Iris 和 Core NPC**：没有重做。其余 91 个 class 与 0.2.4 逐字节相同，配置加载后的行为不变，所以 [0.2.4 的实机结果](../0.2.4/windows-visual/README.md) 仍可参考；但这不是对 0.2.5 jar 的实测。
-- **性能**：没有采样。新增的检查只读取一个字段，开销可以忽略，但没有测量。
+另用 Windows 构建并上传的 0.2.5 正式附件复测 Issue #9，以及与 0.2.4 正式附件之间的渲染性能变化。Windows 附件的哈希、复现日志、OpenGL 结果、测试范围和帧时间记录见 [Windows 实机复测](windows-retest/README.md)。上面的 Linux 产物和离线检查保留供核对。

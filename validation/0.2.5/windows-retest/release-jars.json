@@ -1,0 +1,16 @@
+{
+  "baseline": "684638a636151865e638d573893dc5c60734ca16601bce5deb22f166079e84ee",
+  "candidate": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+  "added": [],
+  "removed": [],
+  "modified": [
+    "META-INF/neoforge.mods.toml",
+    "top/wu949/dsbr/optimizer/OptimizerConfig.class",
+    "top/wu949/dsbr/optimizer/RenderOptimizer.class",
+    "top/wu949/dsbr/optimizer/gpu/GpuDispatcher.class",
+    "top/wu949/dsbr/optimizer/lowend/LowEndSupport.class",
+    "top/wu949/dsbr/optimizer/mixin/GeoRendererMixin.class",
+    "top/wu949/dsbr/optimizer/mixin/SkinDirtyMixin.class",
+    "top/wu949/dsbr/optimizer/texture/TextureCache.class"
+  ]
+}
