@@ -1,0 +1,20 @@
+{
+  "thresholdMs": 100.0,
+  "capturedMs": 29982.276,
+  "longFrames": 0,
+  "longFramesWithGc": 0,
+  "gcEvents": 5,
+  "gcByCollector": {
+    "G1 Concurrent GC / end of concurrent GC pause": {
+      "events": 2,
+      "totalMs": 25.0,
+      "maxMs": 25.0
+    },
+    "G1 Young Generation / end of minor GC": {
+      "events": 3,
+      "totalMs": 47.0,
+      "maxMs": 33.0
+    }
+  },
+  "frames": []
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "multi",
+  "instance": "dsbr-validation-multi-20261207-001608",
+  "exitCode": 0,
+  "seconds": 59.7,
+  "stage": 5,
+  "properties": {
+    "beloongrender.multiBenchmark": "true",
+    "beloongrender.defaultModeOnly": "false",
+    "beloongrender.counts": "12",
+    "beloongrender.warm": "5",
+    "beloongrender.sample": "30",
+    "beloongrender.repeats": "1",
+    "beloongrender.gpuOnly": "true"
+  },
+  "optimizerSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+  "validationSha256": "63512858f25e82401cccc3c2bef4f9421c4b514e3c0728ac65732238b8841d85",
+  "mods": {
+    "dragons-survival-420799-10073669.jar": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+    "geckolib-388172-9939003.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee"
+  },
+  "shaderpack": null,
+  "configs": {
+    "dragonsurvival-client.toml": "9c89ef077c904d36d3acbb0fb85c5d1e56d46d0dc8ef1b3e3933ecb8cf385183"
+  },
+  "pass": false,
+  "error": "java.lang.UnsatisfiedLinkError: 'long org.lwjgl.opengl.WGL.nwglGetCurrentDC(long)'",
+  "note": "Software rendering (llvmpipe). Frames and GC events were saved before the probe reached a Windows-only WGL swap-interval query, which failed on Linux."
+}

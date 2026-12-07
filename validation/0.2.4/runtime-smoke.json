@@ -1,0 +1,91 @@
+{
+  "version": "0.2.4",
+  "jarSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+  "pass": true,
+  "date": "2026-12-06",
+  "timezone": "UTC",
+  "environment": "Linux container, Xvfb + Mesa llvmpipe (OpenGL 4.5 core, software rendering), Java 21, NeoForge 21.1.248; launched with tools/launch_linux_probe.py",
+  "javaTestsPassed": 49,
+  "pythonTestsPassed": 17,
+  "glResults": "gl-results.json",
+  "cases": [
+    {
+      "name": "default-gpu-preview",
+      "pass": true,
+      "jarSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+      "path": "default-gpu-preview.json",
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0,
+      "gpuPasses": 108,
+      "guiCpuPasses": 108,
+      "glErrors": 0,
+      "reloads": 0,
+      "deletedSamplerReferencesCleared": 0,
+      "fallbacks": {},
+      "glErrorSource": "type=ERROR lines from the GlDebug callback in latest.log (the probe has no error counter)"
+    },
+    {
+      "name": "runtime-probe",
+      "pass": true,
+      "jarSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+      "path": "runtime-probe.json",
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0,
+      "gpuPasses": 213,
+      "guiCpuPasses": 213,
+      "glErrors": 0,
+      "reloads": 1,
+      "deletedSamplerReferencesCleared": 0,
+      "fallbacks": {},
+      "glErrorSource": "type=ERROR lines from the GlDebug callback in latest.log (the probe has no error counter)"
+    },
+    {
+      "name": "iris-unbound-reloads",
+      "pass": true,
+      "jarSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+      "path": "iris-reloads.json",
+      "afterClearGpuBytes": 0,
+      "afterClearTextureBytes": 0,
+      "gpuPasses": 234,
+      "guiCpuPasses": 0,
+      "glErrors": 0,
+      "reloads": 3,
+      "deletedSamplerReferencesCleared": 0,
+      "fallbacks": {},
+      "glErrorSource": "VALIDATION_GL_ERRORS counter (GlErrorTraceMixin) and type=ERROR lines in latest.log"
+    }
+  ],
+  "missingDependencyStartup": {
+    "pass": true,
+    "jarSha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+    "path": "missing-dependencies.json"
+  },
+  "issue7Baseline": {
+    "jar": "dsro-0.2.3-beta.1.jar",
+    "jarSha256": "c865cb328db1a61b4664231b8eb284877d8dcd86ebd306edda74f2ddef0acc1b",
+    "path": "iris-reloads-0.2.3-beta.1.json",
+    "pass": true,
+    "glErrors": 0,
+    "deletedSamplerReferencesCleared": 0,
+    "conclusion": "The pre-fix jar also reports no GL error under llvmpipe, and the reload sampler cleanup was not triggered in either run, so this environment does not reproduce Issue #7; the llvmpipe reload case is a regression smoke check only."
+  },
+  "environmentAdjustments": {
+    "dragonsurvival-client.toml": "Copy of the generated Dragon Survival client config with render_custom_skin=false and render_other_players_custom_skins=false, used for the runtime-probe and iris-unbound-reloads cases.",
+    "reason": "GitHub API requests from this container are rate limited; Dragon Survival then retries custom-skin downloads on the common ForkJoin pool without end, and the probe's second resource reload did not finish within its fixed wait (case runtime-failed-skin-fetch in linux-launches.json). Earlier probe steps of that run passed. The dragon skins under test are editor skins, not downloaded custom skins."
+  },
+  "binaryPromotion": {
+    "comparedToJarSha256": "60ce1e5e2284d4aeac137a0269ca6f1c6e35401cd6ee245f981a624b58ab348d",
+    "comparedToVersion": "0.2.4-beta.1",
+    "classFilesByteIdentical": true,
+    "classFiles": 98,
+    "onlyChangedEntry": "META-INF/neoforge.mods.toml"
+  },
+  "fullAcceptanceComplete": false,
+  "limitations": [
+    "All in-game checks ran under Mesa llvmpipe software rendering; no real GPU driver was tested for 0.2.4.",
+    "No performance samples were taken; no performance claim is made.",
+    "BeLoong Core NPCs and the full modpack were not loaded; NPC GPU batching is covered only by unit tests.",
+    "Issue #7 (GL 1282 after Iris resource reload) does not reproduce under llvmpipe with the pre-fix jar either; its fix is evidenced by the GL checks deletedTextureRemovedFromShaderSamplers and reloadDeletedSamplersClearedWithoutChangingLiveTextures and by the 0.2.3 real-GPU modpack retest.",
+    "Dragon Survival custom-skin downloads were disabled for two cases because of the container network; see environmentAdjustments."
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "pass": true,
+  "stats": {
+    "totals": {
+      "ARMOR_CHECK_NANOS": 3299927,
+      "ARMOR_GENERATE_NANOS": 1913309,
+      "COPY": 3,
+      "CPU_VERTEX_SUBMIT_NANOS": 67715046,
+      "FRAME_CPU_NANOS": 1268583883,
+      "GENERATED": 2,
+      "GPU_BATCH_CPU_NANOS": 308498401,
+      "GPU_BONE_SUBMIT_NANOS": 3669099,
+      "GPU_DRAW_CALLS": 108,
+      "GPU_DRAW_CPU_NANOS": 300633738,
+      "GPU_PASS": 108,
+      "GPU_POSE_CAPTURE_NANOS": 20977476,
+      "GPU_VERTEX_COUNT": 979776,
+      "GUI_CPU_PASS": 108,
+      "HIT": 323,
+      "PLAYER_CPU_BONE": 29376,
+      "PLAYER_CPU_VERTEX_SUBMIT_NANOS": 67715046,
+      "PLAYER_GPU_DRAW_CALLS": 108,
+      "PLAYER_GPU_PASS": 108,
+      "PLAYER_GPU_POSE_CAPTURE_NANOS": 21123447,
+      "POSE_GPU_REUSED": 54,
+      "POSE_PASS_BYTES": 1728,
+      "POSE_UPLOAD": 54,
+      "POSE_UPLOAD_BYTES": 2115072,
+      "REQUEST": 4,
+      "RERENDER_POSE_REUSED": 54,
+      "SKIN_CHECK_NANOS": 5841691,
+      "SKIN_GENERATE_NANOS": 26906268
+    },
+    "peaks": {
+      "GPU_RESOURCE_BYTES": 3428272,
+      "TEXTURE_RESOURCE_BYTES": 5242880
+    },
+    "fallbacks": {},
+    "attribution": {
+      "d58937b6-e8cc-32a1-beeb-eac48149c137/dragonsurvival:newborn/dragonsurvival:dynamic_normal_d58937b6-e8cc-32a1-beeb-eac48149c137_cave_dragon_newborn_bro_c31fa273017200ff0dce79b3b6df9dd622359a0677a1927976f1ff4dbcc462d0": {
+        "COPY": 1,
+        "GENERATED": 1,
+        "HIT": 215,
+        "REQUEST": 2,
+        "SKIN_GENERATE_NANOS": 26906268
+      },
+      "d58937b6-e8cc-32a1-beeb-eac48149c137/dragonsurvival:newborn/dragonsurvival:dynamic_glow_d58937b6-e8cc-32a1-beeb-eac48149c137_cave_dragon_newborn_bro_c31fa273017200ff0dce79b3b6df9dd622359a0677a1927976f1ff4dbcc462d0": {
+        "COPY": 1
+      },
+      "d58937b6-e8cc-32a1-beeb-eac48149c137/armor/dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+        "ARMOR_GENERATE_NANOS": 1913309,
+        "COPY": 1,
+        "GENERATED": 1,
+        "HIT": 108
+      },
+      "upload": {
+        "POSE_UPLOAD": 54
+      },
+      "draw": {
+        "GPU_DRAW_CALLS": 108
+      },
+      "family": {
+        "PLAYER_GPU_DRAW_CALLS": 108,
+        "PLAYER_GPU_PASS": 108
+      },
+      "entity": {
+        "GPU_PASS": 108
+      },
+      "reuse": {
+        "RERENDER_POSE_REUSED": 54
+      },
+      "gui": {
+        "GUI_CPU_PASS": 108
+      },
+      "cpu": {
+        "PLAYER_CPU_BONE": 29376
+      },
+      "dirty/dragonsurvival:newborn": {
+        "REQUEST": 2
+      }
+    },
+    "dirtyTraces": [],
+    "longFrames": [
+      {
+        "observedAtEpochMs": 1796600331821,
+        "frame": 2,
+        "intervalMs": 106.69711
+      }
+    ],
+    "frameSamples": 54,
+    "quantileSamples": 54,
+    "frameTimeMs": {
+      "p99": 106.69711,
+      "p999": 106.69711,
+      "p50": 33.934106,
+      "p95": 53.041982
+    }
+  },
+  "textureBytes": 5242880,
+  "meshBytes": 3101680,
+  "beforeReloadTextureBytes": 0,
+  "beforeReloadMeshBytes": 0,
+  "afterClearTextureBytes": 0,
+  "afterClearMeshBytes": 0,
+  "compatibility": "versions=[dragonsurvival=2.0.78, dsbr=0.2.4, geckolib=4.9.6]; texture=true; GPU=true; Iris=false; souls=true; lowEnd=true; rerenderReuse=true; flatNormals=FACING; NPC=absent (DS remains enabled)",
+  "modId": "dsbr",
+  "startupMode": "GPU"
+}

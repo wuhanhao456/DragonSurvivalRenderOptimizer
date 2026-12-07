@@ -1,6 +1,6 @@
 # Dragon Survival Render Optimizer — DSRO
 
-当前测试版 **0.2.4-beta.1**（对齐 BeLoong Core 1.1.1 的龙生 2.0.78 / GeckoLib 4.9.6，适配 GeckoLib 4.9.4 起的平面法线规则，新增白龙 NPC 适配；见 [测试版验证](validation/0.2.4-beta.1/SUMMARY.md)，尚未实机验收）。最新正式版仍为 **0.2.3**（共享骨骼姿态上传、移除 TEXTURES 模式、修复 Iris 资源重载失效纹理引用；见 [正式版验证](validation/0.2.3/runtime-smoke.json) 和 [修补对照](validation/pr1-20261205/result.json)）。原名 Dragon Survival Bedrock Renderer（DSBR），现为 Dragon Survival Render Optimizer（DSRO）。兼容 mod ID `dsbr`，默认开启 GPU 和纹理缓存。面向 Minecraft 1.21.1、Java 21、NeoForge 21.1.248；验证于 Dragon Survival 2.0.78 和 GeckoLib 4.9.6（此前为 2.0.71 / 4.9.3），但不锁定版本：启动时按字节码契约逐组决定是否启用补丁，其他版本标为 untested。
+当前正式版 **0.2.4**（由 0.2.4-beta.1 转正，渲染代码与其逐字节相同：对齐 BeLoong Core 1.1.1 的龙生 2.0.78 / GeckoLib 4.9.6，适配 GeckoLib 4.9.4 起的平面法线规则，新增白龙 NPC 适配；保留 0.2.3 的 Iris 资源重载失效纹理修复。见 [正式版验证](validation/0.2.4/SUMMARY.md)，实机检查在 Mesa 软件渲染下进行，未在真实显卡上验收）。上一正式版为 **0.2.3**（共享骨骼姿态上传、移除 TEXTURES 模式；见 [0.2.3 验证](validation/0.2.3/runtime-smoke.json)）。原名 Dragon Survival Bedrock Renderer（DSBR），现为 Dragon Survival Render Optimizer（DSRO）。兼容 mod ID `dsbr`，默认开启 GPU 和纹理缓存。面向 Minecraft 1.21.1、Java 21、NeoForge 21.1.248；验证于 Dragon Survival 2.0.78 和 GeckoLib 4.9.6（此前为 2.0.71 / 4.9.3），但不锁定版本：启动时按字节码契约逐组决定是否启用补丁，其他版本标为 untested。
 
 可选 Core（验证于 1.1.1）的末、地黄龙、白龙 GPU 适配，玩家/NPC 同类合批、批次姿态一次上传，以及 CPU 回退临时存储复用。**Core 不是必需依赖**，只有龙生及其前置也能使用。Core 不锁版本；每个 NPC 单独检查所需类和继承关系，缺失或改变时只关闭该 NPC（例如没有白龙的旧 Core 仍适配末和地黄龙），不影响龙生路径。低端支持关闭时保留原动画与渲染层；物品栏使用 CPU 预览，技能骨骼定位保留。
 
@@ -35,7 +35,7 @@ NeoForge 模组配置界面只有一份有效配置：`config/dsbr-optimizer-cli
 
 ## 更新与龙魂优化
 
-发布时用对应版本的 jar（如 `dsro-0.2.3.jar`）替换旧 DSBR／DSRO，同一实例保留一份。旧 jar 放在 `mods` 外可回退。GitHub Release 只附最终客户端 jar，源码和测试数据留在仓库。`dsbr-optimizer-client.toml` 与 `/dsbr` 沿用兼容名称。
+发布时用对应版本的 jar（如 `dsro-0.2.4.jar`）替换旧 DSBR／DSRO，同一实例保留一份。旧 jar 放在 `mods` 外可回退。GitHub Release 只附最终客户端 jar，源码和测试数据留在仓库。`dsbr-optimizer-client.toml` 与 `/dsbr` 沿用兼容名称。
 
 已移除旧 Bedrock/YSM 引擎、旧菜单、旧接管配置和 `/dsbr legacy`。`dsbr-client.toml` 不再加载。不支持 DS 2.0.67 的旧接管路径。
 

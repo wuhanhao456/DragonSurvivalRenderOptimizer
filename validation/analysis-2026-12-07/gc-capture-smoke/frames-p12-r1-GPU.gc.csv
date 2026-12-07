@@ -1,0 +1,6 @@
+collector,action,cause,start_ms,duration_ms
+"G1 Young Generation","end of minor GC","G1 Evacuation Pause",2518,33
+"G1 Young Generation","end of minor GC","CodeCache GC Threshold",12326,6
+"G1 Concurrent GC","end of concurrent GC pause","No GC",12775,25
+"G1 Concurrent GC","end of concurrent GC pause","No GC",13070,0
+"G1 Young Generation","end of minor GC","G1 Evacuation Pause",26054,8
