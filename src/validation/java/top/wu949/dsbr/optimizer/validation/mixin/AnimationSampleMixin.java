@@ -12,6 +12,7 @@ import software.bernie.geckolib.renderer.GeoRenderer;
 import top.wu949.dsbr.optimizer.validation.AnimationSamples;
 import top.wu949.dsbr.optimizer.validation.NpcGeometryMeasurements;
 import top.wu949.dsbr.optimizer.validation.NpcSmokeProbe;
+import top.wu949.dsbr.optimizer.validation.FullVisualProbe;
 
 @Mixin(value = GeoRenderer.class, remap = false)
 public interface AnimationSampleMixin {
@@ -24,5 +25,6 @@ public interface AnimationSampleMixin {
         if (animatable instanceof DragonEntity dragon && !rerender) AnimationSamples.capture((GeoRenderer<?>)(Object)this, dragon, model);
         if (!rerender) top.wu949.dsbr.optimizer.validation.LowEndRuntimeProbe.capture(animatable, model);
         if (!rerender) NpcSmokeProbe.capture(animatable, model);
+        if (!rerender) FullVisualProbe.sample(animatable, model);
     }
 }

@@ -1,0 +1,400 @@
+{
+  "sourceCommit": "905ae2a0731ecb31d2f2233deb979aa869c2639a",
+  "releaseJarSha256": "684638a636151865e638d573893dc5c60734ca16601bce5deb22f166079e84ee",
+  "fixtureManifestSha256": "fcf2b8316b933fa6eefe583356f6ed3f50085c31cb9612668b7d5bffc4ad6f02",
+  "selectedInputSha256": {
+    "mods/iris-neoforge-1.8.12+mc1.21.1.jar": "3e3f94d2d5cdcb8145c4385d521974aa2d8669b2cc212351f70cf06488182e83",
+    "mods/sodium-neoforge-0.6.13+mc1.21.1.jar": "7acd7af2ef75ec883a6872c17494ead65e38025151eb08a1d60e36d34377f403",
+    "mods/DragonSurvival-1.21.1-v2.0.78.jar": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+    "mods/geckolib-neoforge-1.21.1-4.9.6.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee",
+    "mods/beloong-1.1.1.jar": "2a9ef373cf1ed9b5d7a413289b30bd22f3ceed2c4862175d7cbf5ae3cdf988a6",
+    "shaderpacks/ComplementaryUnbound_r5.7.1.zip": "5cbf4d99bc7ce4f0df5c15974d276e0949bf6974d48d88a77d5e307b0b9be8af",
+    "mods/wing_kirin-3.3.5.jar": "154c19fe2bc9e5acfe471ad07082ffc782343ae78af25bc6b00359a3178b7a11"
+  },
+  "totalUniqueCases": {
+    "withoutShaders": 393,
+    "withUnboundIncludingReload": 394
+  },
+  "worldGpuPathCases": 637,
+  "firstPersonCases": 48,
+  "inventoryCpuCases": 48,
+  "npcGpuPassesAfterReload": 4288,
+  "sessions": [
+    {
+      "case": "plain",
+      "releaseJarSha256": "684638a636151865e638d573893dc5c60734ca16601bce5deb22f166079e84ee",
+      "driverJarSha256": "0c20a4b406eb1db49625a5120f50f69a63b703547ae45e769227667fad492c7a",
+      "observations": {
+        "gl": 0,
+        "dsro": 0,
+        "animation": 24,
+        "mountingBone": 6,
+        "missingShaderUniform": 0,
+        "resourceReload": 2
+      },
+      "subjects": [
+        {
+          "id": "dragonsurvival:aether_dragon",
+          "body": "dragonsurvival:aether_body",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:aether_dragon_human",
+          "body": "dragonsurvival:aether_body_human",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:annihilator_type_a",
+          "body": "dragonsurvival:annihilator_type_a_body",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:astral_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:beginner_aether_dragon",
+          "body": "dragonsurvival:aether_body",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:east",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:north",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:south",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:west",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:crystcursed_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:dihuang_loong",
+          "body": "dragonsurvival:dihuang_body",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:forest_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:frostfire_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:neo_crystcursed_dragon",
+          "body": "dragonsurvival:neo_crystcursed_center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:neo_crystcursed_dragon",
+          "body": "dragonsurvival:neo_crystcursed_east",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:neo_crystcursed_dragon",
+          "body": "dragonsurvival:neo_crystcursed_west",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:night_striker",
+          "body": "dragonsurvival:night_striker",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:night_striker",
+          "body": "dragonsurvival:night_striker_female",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:sea_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:tundra_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:tundra_dragon_human",
+          "body": "dragonsurvival:tundra_body_human",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:wing_kirin",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "star_dragon:star_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "beloong:mo",
+          "body": "",
+          "npc": true
+        },
+        {
+          "id": "beloong:dihuang_loong",
+          "body": "",
+          "npc": true
+        },
+        {
+          "id": "beloong:white_dragon",
+          "body": "",
+          "npc": true
+        }
+      ],
+      "result": {},
+      "renderHookWithoutSample": [
+        [
+          "dragonsurvival:aether_dragon",
+          "dragonsurvival:aether_body",
+          "front-vanilla"
+        ],
+        [
+          "dragonsurvival:aether_dragon",
+          "dragonsurvival:aether_body",
+          "front"
+        ]
+      ]
+    },
+    {
+      "case": "plain-recheck",
+      "releaseJarSha256": "684638a636151865e638d573893dc5c60734ca16601bce5deb22f166079e84ee",
+      "driverJarSha256": "e9a6c6e0aecc44642c2704271799fa8698c1946a3aa1943558974296e17bee80",
+      "observations": {
+        "gl": 0,
+        "dsro": 0,
+        "animation": 24,
+        "mountingBone": 1,
+        "missingShaderUniform": 0,
+        "resourceReload": 2
+      },
+      "subjects": [
+        {
+          "id": "dragonsurvival:aether_dragon",
+          "body": "dragonsurvival:aether_body",
+          "npc": false
+        },
+        {
+          "id": "beloong:mo",
+          "body": "",
+          "npc": true
+        },
+        {
+          "id": "beloong:dihuang_loong",
+          "body": "",
+          "npc": true
+        },
+        {
+          "id": "beloong:white_dragon",
+          "body": "",
+          "npc": true
+        }
+      ],
+      "result": {
+        "completed": true,
+        "cases": 48,
+        "species": 1,
+        "npcTypes": [
+          "beloong:mo",
+          "beloong:dihuang_loong",
+          "beloong:white_dragon"
+        ],
+        "compatibility": "versions=[beloong=1.1.1, dragonsurvival=2.0.78, dsbr=0.2.4, geckolib=4.9.6, iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; flatNormals=FACING; NPC=Core 1.1.1 NPC: Mo, DihuangLoong, WhiteDragon; untested=[iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]",
+        "meshBytesAfterClear": 0,
+        "textureBytesAfterClear": 0
+      },
+      "renderHookWithoutSample": []
+    },
+    {
+      "case": "unbound",
+      "releaseJarSha256": "684638a636151865e638d573893dc5c60734ca16601bce5deb22f166079e84ee",
+      "driverJarSha256": "e9a6c6e0aecc44642c2704271799fa8698c1946a3aa1943558974296e17bee80",
+      "observations": {
+        "gl": 0,
+        "dsro": 0,
+        "animation": 37,
+        "mountingBone": 6,
+        "missingShaderUniform": 2,
+        "resourceReload": 3
+      },
+      "subjects": [
+        {
+          "id": "dragonsurvival:aether_dragon",
+          "body": "dragonsurvival:aether_body",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:aether_dragon_human",
+          "body": "dragonsurvival:aether_body_human",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:annihilator_type_a",
+          "body": "dragonsurvival:annihilator_type_a_body",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:astral_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:beginner_aether_dragon",
+          "body": "dragonsurvival:aether_body",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:east",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:north",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:south",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:cave_dragon",
+          "body": "dragonsurvival:west",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:crystcursed_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:dihuang_loong",
+          "body": "dragonsurvival:dihuang_body",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:forest_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:frostfire_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:neo_crystcursed_dragon",
+          "body": "dragonsurvival:neo_crystcursed_center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:neo_crystcursed_dragon",
+          "body": "dragonsurvival:neo_crystcursed_east",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:neo_crystcursed_dragon",
+          "body": "dragonsurvival:neo_crystcursed_west",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:night_striker",
+          "body": "dragonsurvival:night_striker",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:night_striker",
+          "body": "dragonsurvival:night_striker_female",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:sea_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:tundra_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:tundra_dragon_human",
+          "body": "dragonsurvival:tundra_body_human",
+          "npc": false
+        },
+        {
+          "id": "dragonsurvival:wing_kirin",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "star_dragon:star_dragon",
+          "body": "dragonsurvival:center",
+          "npc": false
+        },
+        {
+          "id": "beloong:mo",
+          "body": "",
+          "npc": true
+        },
+        {
+          "id": "beloong:dihuang_loong",
+          "body": "",
+          "npc": true
+        },
+        {
+          "id": "beloong:white_dragon",
+          "body": "",
+          "npc": true
+        }
+      ],
+      "result": {
+        "completed": true,
+        "cases": 394,
+        "species": 17,
+        "npcTypes": [
+          "beloong:mo",
+          "beloong:dihuang_loong",
+          "beloong:white_dragon"
+        ],
+        "compatibility": "versions=[beloong=1.1.1, dragonsurvival=2.0.78, dsbr=0.2.4, geckolib=4.9.6, iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; flatNormals=FACING; NPC=Core 1.1.1 NPC: Mo, DihuangLoong, WhiteDragon; untested=[iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]",
+        "meshBytesAfterClear": 0,
+        "textureBytesAfterClear": 0
+      },
+      "renderHookWithoutSample": []
+    }
+  ]
+}

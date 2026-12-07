@@ -1,6 +1,8 @@
 # DSRO 0.2.4 验证记录
 
-0.2.4 由 0.2.4-beta.1 转正。正式 jar `dsro-0.2.4.jar` 的 SHA-256 为 `3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62`。它和同一源码重新构建的 0.2.4-beta.1 jar（`60ce1e5e…348d`，与 [beta 记录](../0.2.4-beta.1/dependencies.json) 一致）都有 125 个条目，其中 98 个 class 逐字节相同，只有 `META-INF/neoforge.mods.toml` 的版本号不同。依赖仍是龙生 2.0.78（`curse 10073669`）和 GeckoLib 4.9.6（`curse 9939003`）。汇总见 [runtime-smoke.json](runtime-smoke.json)。
+GitHub 正式发布附件的 SHA‑256 为 `684638a636151865e638d573893dc5c60734ca16601bce5deb22f166079e84ee`。该附件在 RTX 5060 Ti 上做了 17 个龙种、24 个龙体组合、三个 Core NPC 的视角与动作复测。下文记录此前独立构建的 Linux 冒烟验证。 [Windows 实机验证](windows-visual/README.md)
+
+0.2.4 由 0.2.4-beta.1 转正。Linux 验证使用的 `dsro-0.2.4.jar` 的 SHA-256 为 `3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62`。它和同一源码重新构建的 0.2.4-beta.1 jar（`60ce1e5e…348d`，与 [beta 记录](../0.2.4-beta.1/dependencies.json) 一致）都有 125 个条目，其中 98 个 class 逐字节相同，只有 `META-INF/neoforge.mods.toml` 的版本号不同。依赖仍是龙生 2.0.78（`curse 10073669`）和 GeckoLib 4.9.6（`curse 9939003`）。汇总见 [runtime-smoke.json](runtime-smoke.json)。
 
 ## 构建与离线检查
 
@@ -31,7 +33,7 @@
 
 之后的完整运行时探针和 Iris 重载两项使用 [dragonsurvival-client.toml](dragonsurvival-client.toml)：它就是龙生自动生成的客户端配置，只把 `render_custom_skin` 与 `render_other_players_custom_skins` 改为 `false`。探针测试的是龙生编辑器皮肤，不受这两项影响。默认配置启动与缺少依赖两项没有改配置。
 
-## 未验证
+## 以下范围未纳入 Linux 冒烟验证
 
 - 真实显卡驱动：本版所有游戏内检查都在 Mesa 软件渲染下运行。
 - 性能：没有采样，不宣称收益。

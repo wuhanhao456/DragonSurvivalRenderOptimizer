@@ -1,0 +1,49 @@
+subject,body,case,mode,view,camera,sampledTicks,poseVariants,animations,playerGpu,npcGpu,guiCpu,readback,fallbacks,nonFiniteBones,skipped,captureSha256
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,front-vanilla,VANILLA,FIRST_PERSON,"(0.0, -57.2, 9.0)",3,3,idle,0,0,0,3,{},,,7b63cb7f894ecf1afd935ee2f06577b7588bddad5afb1f48b641c9c8df6f48ea
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,front,GPU,FIRST_PERSON,"(0.0, -57.2, 9.0)",5,5,idle,36,0,0,0,{},,,12152aebad1497fca8a51ed39d0633ba832c22d295bc826739bc1e2086598165
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,rear,GPU,FIRST_PERSON,"(0.0, -57.2, -9.0)",6,6,idle,33,0,0,0,{},,,5b9363857367a34eff2f593f583c56a4d64b4db1427d9609ff812b07b9a3bbba
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,left,GPU,FIRST_PERSON,"(-9.0, -57.4, 0.0)",7,7,idle,54,0,0,0,{},,,719aff982c695da260c3c18b1c86ea61cd3ab9308c3ef9a5fbb570721664518d
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,right,GPU,FIRST_PERSON,"(9.0, -57.4, 0.0)",7,7,idle,54,0,0,0,{},,,0cecf6ab37f50fd964e8cc080dd1c959a559a4c1bac6410f3725e034285b1979
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,high,GPU,FIRST_PERSON,"(2.0, -52.0, 6.0)",3,3,idle,12,0,0,0,{},,,dd3dab5aca386eccb910f61dfb08e6deb8ff502031f290790e9f5037a4be1b05
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,low,GPU,FIRST_PERSON,"(1.0, -59.65, 9.0)",6,6,idle,39,0,0,0,{},,,13b335db807368614b059b045cb8ce54081a6923f39f5aa08c5aa43d529b107b
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,first-person,GPU,FIRST_PERSON,"(0.0, -58.22249984741211, 0.0)",0,0,,3,0,0,0,{},,,cdd9a954ddfd89d135d5a76b01c37eed518c149d8395eea39b57ea2f16eba58a
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,third-rear,GPU,THIRD_PERSON_BACK,"(0.0, -57.648751974105835, -3.09375)",4,4,idle,18,0,0,0,{},,,50aeed8153a894ac3e9e53083998069a6205f092fe47d8aaf2d49f4c01267292
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,third-front,GPU,THIRD_PERSON_FRONT,"(0.0, -57.64875030517578, 3.09375)",7,7,idle,57,0,0,0,{},,,80fcdce8a2ed340df0b02c59c37103a047fd54093efaa0a25e4997e89e64f931
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,inventory,GPU,THIRD_PERSON_FRONT,"(0.0, -57.64875030517578, 3.09375)",5,5,idle,21,0,21,0,{},,,c0fbf0da411df216e1c5faddd67a4f133ec852d468b2ec21729a77facdb8f5c7
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,walk,GPU,FIRST_PERSON,"(0.0, -57.2, 9.0)",25,25,walk,285,0,0,0,{},,,7f70c211be2baf68468c239044c99b9290b84e14255e0823ee3fd3bea1369447
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,sneak,GPU,FIRST_PERSON,"(0.0, -57.2, 9.0)",26,26,sneak_walk,324,0,0,0,{},,,e7f4be98b094fa2d70d085fd27cd4cb39b3e94a4263956946c54c355dbc7a21f
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,fly,GPU,FIRST_PERSON,"(0.0, -57.2, 9.0)",26,26,fly_idle,330,0,0,0,{},,,9128031c8250677d0ae868d9e0bb6b291a4ec9c463591307df4ae2bed219f4b8
+dragonsurvival:aether_dragon,dragonsurvival:aether_body,swing,GPU,FIRST_PERSON,"(0.0, -57.2, 9.0)",26,26,idle,336,0,0,0,{},,,0f616ac34b407113974d83e773f7b0182533f353b35dc3bce5079adcabb7c15b
+beloong:mo,,front-vanilla,VANILLA,FIRST_PERSON,"(0.0, -57.2, 8.0)",9,9,idle,0,0,0,22,{},,,f707eed731b7b61d587e8856619c7885e5b41464c525f49859d9e1ac932663e4
+beloong:mo,,front,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",6,6,idle,0,20,0,0,{},,,6d12d2cfb27e55049c5e0d0208a16034394cacee23f92dd98edf4ac17f4e0959
+beloong:mo,,rear,GPU,FIRST_PERSON,"(0.0, -57.2, -8.0)",8,8,idle,0,31,0,0,{},,,28b618506406d19c87beff4ae99c9c2795e15709066fce4639dd129e9191ce46
+beloong:mo,,left,GPU,FIRST_PERSON,"(-8.0, -57.4, 0.0)",8,8,idle,90,30,0,0,{},,,62022266afb180d20dabc580854b5728250cc2ce30ef565687372f2354593e22
+beloong:mo,,right,GPU,FIRST_PERSON,"(8.0, -57.4, 0.0)",8,8,idle,0,35,0,0,{},,,cae770f751110ef252ee08af86f7809b562dcd4b612d3169a5788157f1956766
+beloong:mo,,high,GPU,FIRST_PERSON,"(2.0, -52.0, 6.0)",8,8,idle,0,35,0,0,{},,,7377bbd9f4696d49feb41b5f93f78faa121596a10dfbdd10ec52315cf5c6005d
+beloong:mo,,low,GPU,FIRST_PERSON,"(1.0, -59.65, 8.0)",7,7,idle,0,31,0,0,{},,,56afdb91eb9707bef3fcb04907cce014f89c10f23930354385b97466bc5e35e2
+beloong:mo,,fly,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",27,27,fly; idle,0,116,0,0,{},,,eb1c67be094a638a74ff40c32067a206b06131ec4b4c005b6cb5c3417b8d2d15
+beloong:mo,,walk,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,fly; walk,0,114,0,0,{},,,cbfc4fbd1f328880dd3cba2288ce32b14b02ae7082f566e93a890d81b4c71a4e
+beloong:mo,,attack,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,attack; idle; walk,0,115,0,0,{},,,4039a9e65af34336fc51e38f2141cfaaec5b8c74b2b24d4ed3ce4c95815e6d54
+beloong:mo,,dance,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,dance; idle,0,112,0,0,{},,,68c7684a85bcdb6d3048bc472de0e00cea547b2e4c914649c02dcf88a70785fe
+beloong:dihuang_loong,,front-vanilla,VANILLA,FIRST_PERSON,"(0.0, -57.2, 8.0)",9,9,idle,0,0,0,38,{},,,8b72dae1d12eec61628f4b1d24308b0f91ca7463249b699dc622b2dfd1b13d1a
+beloong:dihuang_loong,,front,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",8,8,idle,0,35,0,0,{},,,7e359ef57ef151964c7d21d967d10f957e51609cb78a16b04d74ba38d144c0ad
+beloong:dihuang_loong,,rear,GPU,FIRST_PERSON,"(0.0, -57.2, -8.0)",9,9,idle,0,38,0,0,{},,,5e8ab2e01b292a9841ab7a30f27d1be1472ed05ab98b33b29841afb69da61d4f
+beloong:dihuang_loong,,left,GPU,FIRST_PERSON,"(-8.0, -57.4, 0.0)",8,8,idle,108,36,0,0,{},,,bcc9e9e17729fea81c24a0cd245d1c0ca9d21044d9764ca3ee0749ed1e048ff7
+beloong:dihuang_loong,,right,GPU,FIRST_PERSON,"(8.0, -57.4, 0.0)",8,8,idle,0,35,0,0,{},,,381e7e72bbb776e8276088b948bed7835ff7a55db5b2f907fc7e08966d22b381
+beloong:dihuang_loong,,high,GPU,FIRST_PERSON,"(2.0, -52.0, 6.0)",8,8,idle,0,35,0,0,{},,,903d3f86f5b9ff0d8493b582a2a3975130c0236280dda4a2fd4f5d69fe358ef4
+beloong:dihuang_loong,,low,GPU,FIRST_PERSON,"(1.0, -59.65, 8.0)",7,7,idle,0,28,0,0,{},,,163652617ecbba3e5c2a9234ba912fbdcf681e33037006938fb065f026ccf1a0
+beloong:dihuang_loong,,fly,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,fly; idle,0,115,0,0,{},,,88481f37fb214d56d3d176b1b6e3510096f3731e1b3fd3b877f7c0df1abdc50b
+beloong:dihuang_loong,,walk,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",27,27,fly; walk,0,112,0,0,{},,,605e48fa854bd3fb450f6a3e31688338e8407c73ed98d89ebe2488673a275399
+beloong:dihuang_loong,,attack,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,attack; idle; walk,0,116,0,0,{},,,42cec24f2337726470b9ddd1869c8497acb378c32bf3dfe740852d4a57f612e4
+beloong:dihuang_loong,,dance,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,dance; idle,0,115,0,0,{},,,f7692762d7643207a0621682b077fdaa11ed6dd3055dfb006d50d24d4a7494e3
+beloong:white_dragon,,front-vanilla,VANILLA,FIRST_PERSON,"(0.0, -57.2, 8.0)",9,9,idle,0,0,0,41,{},,,dd9133cf030f25a8b10544f609d8bef9f9b9e4ded9775986398edcf36777f7a7
+beloong:white_dragon,,front,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",8,8,idle,0,35,0,0,{},,,a281bc787943cd4dcde4f8e1464aeb7c641f6e2725f06c2fda29c275bba4d87f
+beloong:white_dragon,,rear,GPU,FIRST_PERSON,"(0.0, -57.2, -8.0)",8,8,idle,0,36,0,0,{},,,beb9fbd10cdceddfcf06e922cb72091baf1208477b2a0a6158f1496493f47bd9
+beloong:white_dragon,,left,GPU,FIRST_PERSON,"(-8.0, -57.4, 0.0)",8,8,idle,108,36,0,0,{},,,0e2e12625b7425bccba32283a16588dfa8dad7dd4b9502aba415cad71879d5ce
+beloong:white_dragon,,right,GPU,FIRST_PERSON,"(8.0, -57.4, 0.0)",8,8,idle,0,36,0,0,{},,,2302cd47a9f4103e22c8b3d38975eb10e533495d5d640b389c3a048b6cda2106
+beloong:white_dragon,,high,GPU,FIRST_PERSON,"(2.0, -52.0, 6.0)",8,8,idle,0,36,0,0,{},,,2fc980bd90cc16553d7378f303383afe30a6581daa890aa51f2a7398614f17e6
+beloong:white_dragon,,low,GPU,FIRST_PERSON,"(1.0, -59.65, 8.0)",7,7,idle,0,32,0,0,{},,,9438b4986e65118fc1032192f297f0af2722e4852f0e3191952999ca5e3d3f6a
+beloong:white_dragon,,fly,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,fly; idle,0,115,0,0,{},,,3c65ff40674fc3932a63f1432ccd6ca1d49224fe2bae93dd238d061ad206d18c
+beloong:white_dragon,,walk,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,fly; walk,0,114,0,0,{},,,3f6ba0b08165ee73c4dce9b6484ee33bb31863175401b7ccb36bb3d074f01911
+beloong:white_dragon,,attack,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,attack; idle; walk,0,115,0,0,{},,,deaca60675754cc873e7a7f91dcd9c96fcc3e43446d0980e8fd7857b2288319d
+beloong:white_dragon,,stretch,GPU,FIRST_PERSON,"(0.0, -57.2, 8.0)",26,26,idle; stretch,0,112,0,0,{},,,78357ea6657b557c9690ccdef8f0dee23ca1041c0be02289c501caeee3375da7
