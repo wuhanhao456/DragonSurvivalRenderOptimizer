@@ -1,0 +1,113 @@
+{
+ "jars": {
+  "dragons-survival 2.0.71 (curse 8973485)": "22406fdf0dd16063826f79a737cc6371c7faf6e07cb8369b379c61032d4cc190",
+  "geckolib-neoforge-1.21.1-4.9.3 (Modrinth Grwn5rUB)": "20a1995e4074f387ff549e2c57ea79dd7d41ee83c6afb9dd6a6e840e592d1c47"
+ },
+ "launcher": "tools/launch_linux_probe.py --probe load (stops 15 s after the last resource-load stage)",
+ "runs": [
+  {
+   "instance": "dsbr-validation-load-20261207-001751",
+   "dsro": null,
+   "mods": {
+    "dragons-survival-420799-8973485.jar": "22406fdf0dd16063826f79a737cc6371c7faf6e07cb8369b379c61032d4cc190",
+    "geckolib-neoforge-1.21.1-4.9.3.jar": "20a1995e4074f387ff549e2c57ea79dd7d41ee83c6afb9dd6a6e840e592d1c47"
+   },
+   "resourcesLoaded": true,
+   "dragonSurvival": [
+    "2.0.71"
+   ],
+   "unableToParseAnimation": {
+    "mass_buff": 4,
+    "flapping_wings_standing": 2
+   },
+   "failedToParseEaseoutsine": 6,
+   "mountingBoneErrors": 0
+  },
+  {
+   "instance": "dsbr-validation-load-20261207-001833",
+   "dsro": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+   "mods": {
+    "dragons-survival-420799-8973485.jar": "22406fdf0dd16063826f79a737cc6371c7faf6e07cb8369b379c61032d4cc190",
+    "geckolib-neoforge-1.21.1-4.9.3.jar": "20a1995e4074f387ff549e2c57ea79dd7d41ee83c6afb9dd6a6e840e592d1c47"
+   },
+   "resourcesLoaded": true,
+   "dragonSurvival": [
+    "2.0.71"
+   ],
+   "unableToParseAnimation": {
+    "mass_buff": 4,
+    "flapping_wings_standing": 2
+   },
+   "failedToParseEaseoutsine": 6,
+   "mountingBoneErrors": 0
+  },
+  {
+   "instance": "dsbr-validation-load-20261207-001905",
+   "dsro": null,
+   "mods": {
+    "dragons-survival-420799-8973485.jar": "22406fdf0dd16063826f79a737cc6371c7faf6e07cb8369b379c61032d4cc190",
+    "geckolib-388172-9939003.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee"
+   },
+   "resourcesLoaded": true,
+   "dragonSurvival": [
+    "2.0.71"
+   ],
+   "unableToParseAnimation": {
+    "mass_buff": 4,
+    "flapping_wings_standing": 2
+   },
+   "failedToParseEaseoutsine": 6,
+   "mountingBoneErrors": 0
+  },
+  {
+   "instance": "dsbr-validation-load-20261207-001937",
+   "dsro": null,
+   "mods": {
+    "dragons-survival-420799-10073669.jar": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+    "geckolib-388172-9939003.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee"
+   },
+   "resourcesLoaded": true,
+   "dragonSurvival": [
+    "2.0.78"
+   ],
+   "unableToParseAnimation": {},
+   "failedToParseEaseoutsine": 0,
+   "mountingBoneErrors": 0
+  },
+  {
+   "instance": "dsbr-validation-load-20261207-002010",
+   "dsro": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+   "mods": {
+    "dragons-survival-420799-10073669.jar": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+    "geckolib-388172-9939003.jar": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee"
+   },
+   "resourcesLoaded": true,
+   "dragonSurvival": [
+    "2.0.78"
+   ],
+   "unableToParseAnimation": {},
+   "failedToParseEaseoutsine": 0,
+   "mountingBoneErrors": 0
+  }
+ ],
+ "malformedKeyframesInDs2071": [
+  {
+   "file": "assets/dragonsurvival/animations/dragon_north.json",
+   "animation": "mass_buff",
+   "easingNamesInVector": 30,
+   "example": "bones/MagicCirclePart1M/rotation/vector/0"
+  },
+  {
+   "file": "assets/dragonsurvival/animations/dragon_north.json",
+   "animation": "flapping_wings_standing",
+   "easingNamesInVector": 30,
+   "example": "bones/MagicCirclePart1M/rotation/9.2/vector/0"
+  },
+  {
+   "file": "assets/dragonsurvival/animations/dragon_south.json",
+   "animation": "mass_buff",
+   "easingNamesInVector": 33,
+   "example": "bones/MagicCirclePart1M/position/vector/0"
+  }
+ ]
+}

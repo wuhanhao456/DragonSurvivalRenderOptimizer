@@ -1,0 +1,15 @@
+equivalence: 200000 random edits, disagreements=0
+all 272 bones equal: current 1328 ns fused 5666 ns fusedRaw 2752 ns
+difference at bone 0: current 900 ns fused 10 ns fusedRaw 16 ns
+difference at bone 271: current 1278 ns fused 5382 ns fusedRaw 2859 ns
+base-pass capture state(): 765 ns
+equivalence: 200000 random edits, disagreements=0
+all 272 bones equal: current 1350 ns fused 5546 ns fusedRaw 2716 ns
+difference at bone 0: current 850 ns fused 10 ns fusedRaw 17 ns
+difference at bone 271: current 1217 ns fused 5477 ns fusedRaw 2622 ns
+base-pass capture state(): 844 ns
+equivalence: 200000 random edits, disagreements=0
+all 272 bones equal: current 1329 ns fused 5398 ns fusedRaw 2684 ns
+difference at bone 0: current 830 ns fused 10 ns fusedRaw 17 ns
+difference at bone 271: current 1323 ns fused 5650 ns fusedRaw 2778 ns
+base-pass capture state(): 866 ns

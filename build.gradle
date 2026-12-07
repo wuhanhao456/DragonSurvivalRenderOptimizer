@@ -53,6 +53,11 @@ tasks.named('processResources') {
 tasks.named('jar') { from('LICENSE'); from('THIRD_PARTY_NOTICES.md') }
 tasks.named('sourcesJar') { from('LICENSE'); from('THIRD_PARTY_NOTICES.md') }
 test { useJUnitPlatform() }
+tasks.register('poseCheckBench', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'top.wu949.dsbr.optimizer.gpu.RerenderPoseCheckBenchmark'
+}
 tasks.register('glCheck', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath

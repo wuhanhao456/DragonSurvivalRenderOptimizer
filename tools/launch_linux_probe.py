@@ -4,20 +4,26 @@ Installs nothing itself: point --runtime at a directory prepared with
 `java -jar neoforge-<version>-installer.jar --install-client <runtime>`. Missing vanilla libraries and
 assets (sound files skipped) are fetched from Mojang's servers into that runtime. Each launch uses a fresh
 `dsbr-validation-*` game directory and a fixed offline identity, then waits for the probe to stop the client.
+`--probe load` runs no probe (DSRO optional) and stops the client once resource loading has finished, for
+comparing load-time log errors with and without DSRO.
 
 This is a software-rendering functional check only; it never produces performance evidence.
 """
 from pathlib import Path
-import argparse, hashlib, json, os, re, shutil, subprocess, time, urllib.request, uuid
+import argparse, hashlib, json, os, re, shutil, signal, subprocess, time, urllib.request, uuid
 
 FLAGS = {
     'runtime': 'beloongrender.probe',            # RuntimeProbe: cache, glow, reload, modes, inventory previews
     'default-gpu': 'beloongrender.probe',        # RuntimeProbe with defaultModeOnly: fresh config renders with GPU
     'reload': 'beloongrender.reloadDiagnostic',  # ReloadTextureProbe: three resource reloads under Iris + Unbound
     'missing-deps': 'beloongrender.compatProbe', # FallbackProbe: DS and GeckoLib absent
+    'multi': 'beloongrender.multiBenchmark',     # MultiDragonProbe: N dragons, frame timeline (+ GC events) per count
+    'load': None,                                # no probe: stop once resource loading finished (DSRO optional)
 }
+# Every reload listener's prepare stage (GeckoLib parses animations there) completes before the apply stage logs atlases.
+LOADED_MARKER, LOAD_SETTLE_SECONDS = 'gui.png-atlas', 15
 RESULTS = {'runtime': 'probe-result.json', 'default-gpu': 'probe-result.json',
-           'reload': 'reload-diagnostic-result.json', 'missing-deps': 'probe-result.json'}
+           'reload': 'reload-diagnostic-result.json', 'missing-deps': 'probe-result.json', 'multi': 'multi-result.json', 'load': None}
 
 
 def allowed(item):
@@ -70,15 +76,18 @@ def main():
     p.add_argument('--neoforge', default='neoforge-21.1.248')
     p.add_argument('--work', type=Path, required=True, help='Parent directory for fresh dsbr-validation-* instances')
     p.add_argument('--probe', choices=sorted(FLAGS), required=True)
-    p.add_argument('--optimizer-jar', type=Path, required=True)
-    p.add_argument('--validation-jar', type=Path, required=True)
+    p.add_argument('--optimizer-jar', type=Path, help='Required except for --probe load, where omitting it gives a run without DSRO')
+    p.add_argument('--validation-jar', type=Path, help='Required except for --probe load')
     p.add_argument('--mod', type=Path, action='append', default=[], help='Dependency jar copied into mods (repeatable)')
     p.add_argument('--shaderpack', type=Path, help='Enabled at startup through config/iris.properties')
     p.add_argument('--config', type=Path, action='append', default=[], help='Config file copied into config/ before launch (repeatable)')
+    p.add_argument('--property', action='append', default=[], help='Extra probe system property key=value, e.g. beloongrender.counts=12 (repeatable)')
+    p.add_argument('--stage', type=int, default=5, help='dsbr.validationStage; 4 disables re-render pose reuse')
     p.add_argument('--java', default='java')
     p.add_argument('--heap', default='3G')
     p.add_argument('--timeout', type=int, default=3600)
     a = p.parse_args()
+    if a.probe != 'load' and not (a.optimizer_jar and a.validation_jar): p.error('--optimizer-jar and --validation-jar are required for this probe')
 
     runtime = a.runtime.resolve()
     neo = json.loads((runtime / 'versions' / a.neoforge / (a.neoforge + '.json')).read_text())
@@ -94,8 +103,8 @@ def main():
     root = a.work.resolve() / ('dsbr-validation-' + a.probe + '-' + time.strftime('%Y%m%d-%H%M%S'))
     for folder in ('mods', 'config', 'logs', 'natives'): (root / folder).mkdir(parents=True)
     (root / 'options.txt').write_text('onboardAccessibility:false\npauseOnLostFocus:false\nmaxFps:60\nenableVsync:false\nrenderDistance:6\nsimulationDistance:6\n')
-    shutil.copyfile(a.optimizer_jar, root / 'mods/optimizer.jar')
-    shutil.copyfile(a.validation_jar, root / 'mods/validation.jar')
+    if a.optimizer_jar: shutil.copyfile(a.optimizer_jar, root / 'mods/optimizer.jar')
+    if a.validation_jar: shutil.copyfile(a.validation_jar, root / 'mods/validation.jar')
     for mod in a.mod: shutil.copyfile(mod, root / 'mods' / mod.name)
     for config in a.config: shutil.copyfile(config, root / 'config' / config.name)
     if a.shaderpack:
@@ -120,24 +129,39 @@ def main():
                 output.append(re.sub(r'\$\{([^}]+)\}', lambda m: values[m[1]], value))
         return output
 
-    properties = {FLAGS[a.probe]: 'true', 'beloongrender.defaultModeOnly': str(a.probe == 'default-gpu').lower()}
-    argv = [a.java, '-Xms1G', '-Xmx' + a.heap, '-Ddsbr.validationStage=5', *['-D' + k + '=' + v for k, v in properties.items()],
+    properties = {} if FLAGS[a.probe] is None else {FLAGS[a.probe]: 'true', 'beloongrender.defaultModeOnly': str(a.probe == 'default-gpu').lower()}
+    properties.update(item.split('=', 1) for item in a.property)
+    argv = [a.java, '-Xms1G', '-Xmx' + a.heap, '-Ddsbr.validationStage=' + str(a.stage), *['-D' + k + '=' + v for k, v in properties.items()],
             *expand(vanilla['arguments']['jvm']), *expand(neo['arguments']['jvm']), neo['mainClass'],
             *expand(vanilla['arguments']['game']), *expand(neo['arguments']['game']), '--width', '854', '--height', '480']
     environment = dict(os.environ)
     environment.update({'LIBGL_ALWAYS_SOFTWARE': '1', 'GALLIUM_DRIVER': 'llvmpipe'})
     started = time.time()
+    loaded = None
     with (root / 'logs/console.log').open('wb') as stream:
-        process = subprocess.run(['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', *argv], cwd=root, stdout=stream,
-                                 stderr=subprocess.STDOUT, env=environment, timeout=a.timeout)
-    result_path = root / RESULTS[a.probe]
+        process = subprocess.Popen(['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', *argv], cwd=root, stdout=stream,
+                                   stderr=subprocess.STDOUT, env=environment, start_new_session=True)
+        try:
+            while process.poll() is None:
+                if time.time() - started > a.timeout: raise subprocess.TimeoutExpired(argv, a.timeout)
+                time.sleep(2)
+                log = root / 'logs/latest.log'
+                if a.probe == 'load' and loaded is None and log.is_file() and LOADED_MARKER in log.read_text(errors='replace'): loaded = time.time()
+                if loaded and time.time() - loaded > LOAD_SETTLE_SECONDS: break
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGTERM)
+                try: process.wait(30)
+                except subprocess.TimeoutExpired: os.killpg(process.pid, signal.SIGKILL); process.wait()
+    result_path = None if RESULTS[a.probe] is None else root / RESULTS[a.probe]
+    digest = lambda path: None if path is None else hashlib.sha256(path.read_bytes()).hexdigest()
     record = {'probe': a.probe, 'instance': str(root), 'exitCode': process.returncode, 'seconds': round(time.time() - started, 1),
-              'optimizerSha256': hashlib.sha256(a.optimizer_jar.read_bytes()).hexdigest(),
-              'validationSha256': hashlib.sha256(a.validation_jar.read_bytes()).hexdigest(),
+              'stage': a.stage, 'properties': properties, 'resourcesLoaded': None if a.probe != 'load' else loaded is not None,
+              'optimizerSha256': digest(a.optimizer_jar), 'validationSha256': digest(a.validation_jar),
               'mods': {mod.name: hashlib.sha256(mod.read_bytes()).hexdigest() for mod in a.mod},
               'shaderpack': None if not a.shaderpack else {a.shaderpack.name: hashlib.sha256(a.shaderpack.read_bytes()).hexdigest()},
               'configs': {config.name: hashlib.sha256(config.read_bytes()).hexdigest() for config in a.config},
-              'result': json.loads(result_path.read_text()) if result_path.is_file() else None}
+              'result': json.loads(result_path.read_text()) if result_path and result_path.is_file() else None}
     (root / 'linux-launch.json').write_text(json.dumps(record, indent=2))
     print(json.dumps({k: v for k, v in record.items() if k != 'result'} | {'pass': (record['result'] or {}).get('pass')}))
 

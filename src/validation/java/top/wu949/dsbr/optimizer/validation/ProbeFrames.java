@@ -17,7 +17,7 @@ public final class ProbeFrames {
     private static java.time.Instant origin;
     private static final boolean FULL_PACK = Boolean.getBoolean("beloongrender.fullpack");
     private static boolean pumping;
-    public static void begin() { intervals = new long[2_000_000]; size = 0; previous = 0; overflow = false; }
+    public static void begin() { intervals = new long[2_000_000]; size = 0; previous = 0; overflow = false; ProbeGc.begin(); }
     @SubscribeEvent public static void frame(RenderFrameEvent.Pre event) {
         // KubeJS may queue a client resource reload during synchronous world load.
         // Minecraft's nested runTick(false) does not drain its task queue. Pump
@@ -44,5 +44,8 @@ public final class ProbeFrames {
             writer.write("frame,elapsed_ns,duration_ns\n"); long elapsed = 0;
             for (int i = 0; i < count; i++) { elapsed += captured[i]; writer.write(i + "," + elapsed + "," + captured[i] + "\n"); }
         }
+        // Companion GC log on the same timeline: players-12.csv -> players-12.gc.csv
+        var name = path.getFileName().toString();
+        ProbeGc.save(path.resolveSibling((name.endsWith(".csv") ? name.substring(0, name.length() - 4) : name) + ".gc.csv"), origin);
     }
 }
