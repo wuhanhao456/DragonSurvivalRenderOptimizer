@@ -13,6 +13,7 @@ import top.wu949.dsbr.optimizer.validation.AnimationSamples;
 import top.wu949.dsbr.optimizer.validation.NpcGeometryMeasurements;
 import top.wu949.dsbr.optimizer.validation.NpcSmokeProbe;
 import top.wu949.dsbr.optimizer.validation.FullVisualProbe;
+import top.wu949.dsbr.optimizer.validation.MixedWingProbe;
 
 @Mixin(value = GeoRenderer.class, remap = false)
 public interface AnimationSampleMixin {
@@ -26,5 +27,6 @@ public interface AnimationSampleMixin {
         if (!rerender) top.wu949.dsbr.optimizer.validation.LowEndRuntimeProbe.capture(animatable, model);
         if (!rerender) NpcSmokeProbe.capture(animatable, model);
         if (!rerender) FullVisualProbe.sample(animatable, model);
+        if (!rerender) MixedWingProbe.sample(animatable, model);
     }
 }

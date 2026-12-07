@@ -1,0 +1,9 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="dsbr_validation"
+version="1.0"
+displayName="Dragon Appearance Comparison (test only)"
+[[mixins]]
+config="dsro-appearance.mixins.json"

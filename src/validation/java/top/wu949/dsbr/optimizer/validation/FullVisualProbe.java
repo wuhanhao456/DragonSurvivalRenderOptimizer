@@ -3,7 +3,6 @@ package top.wu949.dsbr.optimizer.validation;
 import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateProvider;
 import by.dragonsurvivalteam.dragonsurvival.registry.attachments.MovementData;
 import by.dragonsurvivalteam.dragonsurvival.common.entity.DragonEntity;
-import by.dragonsurvivalteam.dragonsurvival.network.syncing.SyncComplete;
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.DragonSpecies;
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.body.DragonBody;
 import com.google.gson.GsonBuilder;
@@ -24,16 +23,12 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
@@ -45,7 +40,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -259,7 +253,7 @@ public final class FullVisualProbe {
                 if (!level.addFreshEntity(mob)) throw new IllegalStateException("NPC spawn rejected " + subject.id());
                 return mob.getId();
             }
-            configurePlayer(player, subject);
+            ProbeDragonPlayer.configurePlayer(player, ResourceLocation.parse(subject.id()), ResourceLocation.parse(subject.body()), true);
             return -1;
         }, server);
     }
@@ -273,29 +267,6 @@ public final class FullVisualProbe {
         } catch (ReflectiveOperationException error) {
             throw new IllegalStateException("Failed to enable local NPC test visibility", error);
         }
-    }
-
-    private static void configurePlayer(ServerPlayer player, Subject subject) {
-        var registries = player.registryAccess();
-        var species = registries.registryOrThrow(DragonSpecies.REGISTRY).getHolderOrThrow(
-                ResourceKey.create(DragonSpecies.REGISTRY, ResourceLocation.parse(subject.id())));
-        var body = registries.registryOrThrow(DragonBody.REGISTRY).getHolderOrThrow(
-                ResourceKey.create(DragonBody.REGISTRY, ResourceLocation.parse(subject.body())));
-        var handler = DragonStateProvider.getData(player);
-        handler.setSpecies(player, species);
-        handler.setBody(player, body);
-        double growth = Math.max(40, species.value().getStartingGrowth(registries));
-        handler.setDesiredGrowth(player, growth);
-        handler.setGrowth(player, growth);
-        handler.isGrowthStopped = true;
-        handler.refreshSkinPresetForSpecies(species, body);
-        handler.getCurrentSkinPreset().setAllStagesToUseDefaultSkin(true);
-        handler.getSkinData().blankSkin = false;
-        handler.recompileCurrentSkin();
-        player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
-        player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
-        SyncComplete.handleDragonSync(player, false);
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new SyncComplete(player.getId(), handler.serializeNBT(registries)));
     }
 
     private static void startCase(Minecraft mc) throws Exception {

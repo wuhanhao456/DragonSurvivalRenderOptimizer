@@ -37,6 +37,16 @@ tasks.register('validationJar', Jar) {
     destinationDirectory = layout.buildDirectory.dir('validation')
     from(sourceSets.validation.output) { exclude '**/FallbackProbe.class' }
 }
+tasks.register('appearanceValidationJar', Jar) {
+    dependsOn validationClasses
+    archiveFileName = 'dsro-appearance-validation.jar'
+    destinationDirectory = layout.buildDirectory.dir('validation')
+    from(sourceSets.validation.output) {
+        include '**/MixedWingProbe*.class', '**/MixedWingOptimizer.class', '**/ProbeDragonPlayer.class',
+                '**/Appearance*.class', '**/ProbeFrames.class', '**/ProbeGc*.class', '**/FrameBoundaryMixin.class'
+    }
+    from 'src/appearanceValidation/resources'
+}
 tasks.register('fallbackValidationJar', Jar) {
     dependsOn validationClasses
     archiveFileName = 'dsbr-render-fallback-validation.jar'

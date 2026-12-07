@@ -1,0 +1,5093 @@
+{
+  "stock-plain": {
+    "dsroSha256": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+    "driverSha256": "3313b2e6b82ec5ba58839ee43bc8d8785f1940c152fdcca8a8d20c2585ddbe7e",
+    "wingSha256": "154c19fe2bc9e5acfe471ad07082ffc782343ae78af25bc6b00359a3178b7a11",
+    "dragonSurvivalSha256": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+    "renderer": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+    "result": {
+      "completed": true,
+      "cases": 10,
+      "compatibility": "versions=[dragonsurvival=2.0.78, dsbr=0.2.5, geckolib=4.9.6, iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; flatNormals=FACING; NPC=absent (DS remains enabled); untested=[iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]",
+      "meshBytesAfterClear": 0,
+      "textureBytesAfterClear": 0
+    },
+    "severe": [],
+    "allErrorLogLines": 6,
+    "targetedErrorLogLines": 0,
+    "targetedLogsExcerpt": {
+      "wingKirin": [],
+      "dragonSurvival": [],
+      "geckoLib": [],
+      "dsro": []
+    },
+    "cases": [
+      {
+        "scene": "front",
+        "mode": "VANILLA",
+        "screenshot": "front-vanilla.png",
+        "completeFrames": 45,
+        "capturedFrames": 45,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 46,
+        "readback": 17,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "cfaf54d602a07dca2d7ee78729c1ed2aec73759294ee27345d092b12fd33250e"
+      },
+      {
+        "scene": "front",
+        "mode": "GPU",
+        "screenshot": "front-gpu.png",
+        "completeFrames": 117,
+        "capturedFrames": 117,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 118,
+        "playerGpuPass": 2832,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "cc3172f0c884cbe8d966e405911a81de1533e925fe2f1c9d366bc51c277d1f54"
+      },
+      {
+        "scene": "rear",
+        "mode": "VANILLA",
+        "screenshot": "rear-vanilla.png",
+        "completeFrames": 80,
+        "capturedFrames": 80,
+        "camera": "(0.0, -53.0, -21.0)",
+        "frameSamples": 82,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "25f5a95ee2445e05b7bf737bf408cd0e5ea5ff5dce76889ba9416e3949a78ecc"
+      },
+      {
+        "scene": "rear",
+        "mode": "GPU",
+        "screenshot": "rear-gpu.png",
+        "completeFrames": 123,
+        "capturedFrames": 123,
+        "camera": "(0.0, -53.0, -21.0)",
+        "frameSamples": 124,
+        "playerGpuPass": 2976,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "8312fa570e8c0a53bfcfa450a9f3721ff5d1d0e85f9d900a23d1dc468650e41d"
+      },
+      {
+        "scene": "oblique",
+        "mode": "VANILLA",
+        "screenshot": "oblique-vanilla.png",
+        "completeFrames": 81,
+        "capturedFrames": 81,
+        "camera": "(-13.0, -49.0, 18.0)",
+        "frameSamples": 83,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "416059c31ea752f39eff9820b79a6a965b39941811d2b803c79a4620273d7d57"
+      },
+      {
+        "scene": "oblique",
+        "mode": "GPU",
+        "screenshot": "oblique-gpu.png",
+        "completeFrames": 127,
+        "capturedFrames": 127,
+        "camera": "(-13.0, -49.0, 18.0)",
+        "frameSamples": 128,
+        "playerGpuPass": 3072,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "382df6908db26d21d67163a5048bc1307abcddf5140ee15a4ca85b8b24efff96"
+      },
+      {
+        "scene": "ground-actions",
+        "mode": "VANILLA",
+        "screenshot": "ground-actions-vanilla.png",
+        "completeFrames": 73,
+        "capturedFrames": 73,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 74,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "sneak",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "sneak_walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "walk",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "f3cb5f296890f1900ef05048dbf1e22c5cbac709ce11607449f23a0dc0f8d99c"
+      },
+      {
+        "scene": "ground-actions",
+        "mode": "GPU",
+        "screenshot": "ground-actions-gpu.png",
+        "completeFrames": 129,
+        "capturedFrames": 129,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 130,
+        "playerGpuPass": 3120,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "sneak",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "sneak_walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "walk",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "530b5596a1bf912330fccd112b393fe1cf6685be56e7fcc11b01e96fcae33393"
+      },
+      {
+        "scene": "flight-actions",
+        "mode": "VANILLA",
+        "screenshot": "flight-actions-vanilla.png",
+        "completeFrames": 83,
+        "capturedFrames": 83,
+        "camera": "(0.0, -52.0, 24.0)",
+        "frameSamples": 84,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 22,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "19294cd0ec751f1d9342c004edecc66d34b6c51e9a7d1c61c9ccba800b39b90a"
+      },
+      {
+        "scene": "flight-actions",
+        "mode": "GPU",
+        "screenshot": "flight-actions-gpu.png",
+        "completeFrames": 126,
+        "capturedFrames": 126,
+        "camera": "(0.0, -52.0, 24.0)",
+        "frameSamples": 127,
+        "playerGpuPass": 3048,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "13abfa0df1e2d1949ad5e1f5ddcf2928628a3a4d53ed40c2deafb7132037e8bd"
+      }
+    ]
+  },
+  "stock-unbound": {
+    "dsroSha256": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+    "driverSha256": "3313b2e6b82ec5ba58839ee43bc8d8785f1940c152fdcca8a8d20c2585ddbe7e",
+    "wingSha256": "154c19fe2bc9e5acfe471ad07082ffc782343ae78af25bc6b00359a3178b7a11",
+    "dragonSurvivalSha256": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+    "renderer": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+    "result": {
+      "completed": true,
+      "cases": 11,
+      "compatibility": "versions=[dragonsurvival=2.0.78, dsbr=0.2.5, geckolib=4.9.6, iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; flatNormals=FACING; NPC=absent (DS remains enabled); untested=[iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]",
+      "meshBytesAfterClear": 0,
+      "textureBytesAfterClear": 0
+    },
+    "severe": [],
+    "allErrorLogLines": 6,
+    "targetedErrorLogLines": 0,
+    "targetedLogsExcerpt": {
+      "wingKirin": [],
+      "dragonSurvival": [],
+      "geckoLib": [],
+      "dsro": []
+    },
+    "cases": [
+      {
+        "scene": "front",
+        "mode": "VANILLA",
+        "screenshot": "front-vanilla.png",
+        "completeFrames": 18,
+        "capturedFrames": 18,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 19,
+        "readback": 17,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 18,
+            "poses": 18,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 18,
+            "poses": 18,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 18,
+            "poses": 18,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 18,
+            "poses": 18,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 18,
+            "poses": 18,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 18,
+            "poses": 18,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 18,
+            "poses": 18,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 18,
+            "poses": 18,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "b9f0d395565f12187d7fab5dba7a414c913996a486feac1b31c8382b0cd0ebfe"
+      },
+      {
+        "scene": "front",
+        "mode": "GPU",
+        "screenshot": "front-gpu.png",
+        "completeFrames": 60,
+        "capturedFrames": 60,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 61,
+        "playerGpuPass": 2562,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "3b8b06cf358fc0f90ab8d3b123036a83521c096989aae2648879f5d663895033"
+      },
+      {
+        "scene": "rear",
+        "mode": "VANILLA",
+        "screenshot": "rear-vanilla.png",
+        "completeFrames": 30,
+        "capturedFrames": 30,
+        "camera": "(0.0, -53.0, -21.0)",
+        "frameSamples": 31,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "7eb87480516e4039e5ceed0cc802f2fc3023f4ce9a9a9441a34629aac848c55a"
+      },
+      {
+        "scene": "rear",
+        "mode": "GPU",
+        "screenshot": "rear-gpu.png",
+        "completeFrames": 73,
+        "capturedFrames": 73,
+        "camera": "(0.0, -53.0, -21.0)",
+        "frameSamples": 74,
+        "playerGpuPass": 3108,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "c6ed88202bce980f5f6a736b45c3537d61c697760cd87b71edda055f2a2d4c83"
+      },
+      {
+        "scene": "oblique",
+        "mode": "VANILLA",
+        "screenshot": "oblique-vanilla.png",
+        "completeFrames": 25,
+        "capturedFrames": 25,
+        "camera": "(-13.0, -49.0, 18.0)",
+        "frameSamples": 26,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "e657144e83b26bce8f4c734a365c6f3782779d27d6a3ccdf472eb93e7e92bcb3"
+      },
+      {
+        "scene": "oblique",
+        "mode": "GPU",
+        "screenshot": "oblique-gpu.png",
+        "completeFrames": 57,
+        "capturedFrames": 57,
+        "camera": "(-13.0, -49.0, 18.0)",
+        "frameSamples": 58,
+        "playerGpuPass": 2784,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 24,
+            "poses": 24,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "3aa8f562b4a7e964aab464bab4a09cbb2d849e6a28a6cfab6ddd7fb5d92e1d1d"
+      },
+      {
+        "scene": "ground-actions",
+        "mode": "VANILLA",
+        "screenshot": "ground-actions-vanilla.png",
+        "completeFrames": 26,
+        "capturedFrames": 26,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 27,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "sneak",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "sneak_walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "walk",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "5a5075a2b488e5886447a25ce760c0c269a49f09734afe263bc5521e438c3c39"
+      },
+      {
+        "scene": "ground-actions",
+        "mode": "GPU",
+        "screenshot": "ground-actions-gpu.png",
+        "completeFrames": 75,
+        "capturedFrames": 75,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 76,
+        "playerGpuPass": 3192,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 29,
+            "poses": 29,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "sneak",
+            "ticks": 29,
+            "poses": 29,
+            "animations": [
+              "continuous_0",
+              "sneak_walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 29,
+            "poses": 29,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 29,
+            "poses": 29,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 29,
+            "poses": 29,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 29,
+            "poses": 29,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 29,
+            "poses": 29,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "walk",
+            "ticks": 29,
+            "poses": 29,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "d99d78bb04a9caaa888958b386b8ad3e5ba0e890b78e4b3c54acc350d666664c"
+      },
+      {
+        "scene": "flight-actions",
+        "mode": "VANILLA",
+        "screenshot": "flight-actions-vanilla.png",
+        "completeFrames": 29,
+        "capturedFrames": 29,
+        "camera": "(0.0, -52.0, 24.0)",
+        "frameSamples": 30,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "44c9ea110c44e1c851359e62a344d4e2824a9acd6bb0c28388615962ac4f3207"
+      },
+      {
+        "scene": "flight-actions",
+        "mode": "GPU",
+        "screenshot": "flight-actions-gpu.png",
+        "completeFrames": 89,
+        "capturedFrames": 89,
+        "camera": "(0.0, -52.0, 24.0)",
+        "frameSamples": 90,
+        "playerGpuPass": 3240,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "fly",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "59a2e8de45cc5fb9b61d21d061b5ae661896c0cbd20e3725728e39240736b937"
+      },
+      {
+        "scene": "after-reload",
+        "mode": "GPU",
+        "screenshot": "after-reload-gpu.png",
+        "completeFrames": 118,
+        "capturedFrames": 122,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 122,
+        "playerGpuPass": 5064,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 41,
+            "poses": 2,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 41,
+            "poses": 2,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 41,
+            "poses": 2,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 39,
+            "poses": 2,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 40,
+            "poses": 2,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 41,
+            "poses": 2,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 41,
+            "poses": 2,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 41,
+            "poses": 2,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "98ef1a10342cb2c1d7f289b8d55f2b6b26eb12ca392448e8a3efce1838f401ad"
+      }
+    ]
+  },
+  "pack-plain": {
+    "dsroSha256": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+    "driverSha256": "3313b2e6b82ec5ba58839ee43bc8d8785f1940c152fdcca8a8d20c2585ddbe7e",
+    "wingSha256": "154c19fe2bc9e5acfe471ad07082ffc782343ae78af25bc6b00359a3178b7a11",
+    "dragonSurvivalSha256": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+    "renderer": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+    "result": {
+      "completed": true,
+      "cases": 10,
+      "compatibility": "versions=[beloong=1.1.1, dragonsurvival=2.0.78, dsbr=0.2.5, geckolib=4.9.6, iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; flatNormals=FACING; NPC=Core 1.1.1 NPC: Mo, DihuangLoong, WhiteDragon; untested=[iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]",
+      "meshBytesAfterClear": 0,
+      "textureBytesAfterClear": 0
+    },
+    "severe": [],
+    "allErrorLogLines": 189,
+    "targetedErrorLogLines": 26,
+    "targetedLogsExcerpt": {
+      "wingKirin": [],
+      "dragonSurvival": [
+        "[0712月2026 16:05:30.812] [Worker-ResourceReload-2/ERROR] [net.minecraft.Util/]: Invalid path in pack: dragonsurvival:textures/armor/dragon_model/cnb/flower_crown 2.png, ignoring",
+        "[0712月2026 16:06:21.722] [Worker-ResourceReload-7/ERROR] [net.minecraft.Util/]: Invalid path in pack: dragonsurvival:textures/armor/dragon_model/cnb/flower_crown 2.png, ignoring"
+      ],
+      "geckoLib": [
+        "[0712月2026 16:05:29.726] [Worker-ResourceReload-20/ERROR] [GeckoLib/]: Unable to parse animation: attack_single",
+        "[0712月2026 16:05:30.285] [Worker-ResourceReload-27/ERROR] [GeckoLib/]: Unable to parse animation: attack_single",
+        "[0712月2026 16:05:30.338] [Worker-ResourceReload-25/ERROR] [GeckoLib/]: Unable to parse animation: climb",
+        "[0712月2026 16:05:30.409] [Worker-ResourceReload-25/ERROR] [GeckoLib/]: Unable to parse animation: empty",
+        "[0712月2026 16:05:30.437] [Worker-ResourceReload-6/ERROR] [GeckoLib/]: Unable to parse animation: climb",
+        "[0712月2026 16:05:30.466] [Worker-ResourceReload-6/ERROR] [GeckoLib/]: Unable to parse animation: empty",
+        "[0712月2026 16:05:30.564] [Worker-ResourceReload-24/ERROR] [GeckoLib/]: Unable to parse animation: climb",
+        "[0712月2026 16:05:30.799] [Worker-ResourceReload-21/ERROR] [GeckoLib/]: Unable to parse animation: attack_single",
+        "[0712月2026 16:05:30.889] [Worker-ResourceReload-11/ERROR] [GeckoLib/]: Unable to parse animation: supernova",
+        "[0712月2026 16:05:31.186] [Worker-ResourceReload-24/ERROR] [GeckoLib/]: Unable to parse animation: empty"
+      ],
+      "dsro": []
+    },
+    "cases": [
+      {
+        "scene": "front",
+        "mode": "VANILLA",
+        "screenshot": "front-vanilla.png",
+        "completeFrames": 27,
+        "capturedFrames": 27,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 28,
+        "readback": 17,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 25,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "4f1e2d9a7f5fe60b6b30c679fcb63489c7016668c7e763b5a58106684e9ae1e2"
+      },
+      {
+        "scene": "front",
+        "mode": "GPU",
+        "screenshot": "front-gpu.png",
+        "completeFrames": 70,
+        "capturedFrames": 70,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 71,
+        "playerGpuPass": 1704,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "ca57502207ce683cc95e694f667650f703587bd7c3d15b745f8097952d00fc3e"
+      },
+      {
+        "scene": "rear",
+        "mode": "VANILLA",
+        "screenshot": "rear-vanilla.png",
+        "completeFrames": 50,
+        "capturedFrames": 50,
+        "camera": "(0.0, -53.0, -21.0)",
+        "frameSamples": 51,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "d13046f8ad276b13dfbf0efc28fc5fcaeb744b267c1e8198bc1ae48a8c487c4f"
+      },
+      {
+        "scene": "rear",
+        "mode": "GPU",
+        "screenshot": "rear-gpu.png",
+        "completeFrames": 97,
+        "capturedFrames": 97,
+        "camera": "(0.0, -53.0, -21.0)",
+        "frameSamples": 98,
+        "playerGpuPass": 2352,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "e7c9fd689cd024126db4a66d0458a762ea2acb50b8f3586078d46122a3ba515b"
+      },
+      {
+        "scene": "oblique",
+        "mode": "VANILLA",
+        "screenshot": "oblique-vanilla.png",
+        "completeFrames": 47,
+        "capturedFrames": 47,
+        "camera": "(-13.0, -49.0, 18.0)",
+        "frameSamples": 48,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "2c6cffe0a67140a0683997c77777d0acddf90c8bbe4279a261bdbc3363505ef3"
+      },
+      {
+        "scene": "oblique",
+        "mode": "GPU",
+        "screenshot": "oblique-gpu.png",
+        "completeFrames": 96,
+        "capturedFrames": 96,
+        "camera": "(-13.0, -49.0, 18.0)",
+        "frameSamples": 97,
+        "playerGpuPass": 2328,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 30,
+            "poses": 30,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "54b236785233709d1c402156e79885cde8219bca6ae2a69df81577f79858e8e0"
+      },
+      {
+        "scene": "ground-actions",
+        "mode": "VANILLA",
+        "screenshot": "ground-actions-vanilla.png",
+        "completeFrames": 47,
+        "capturedFrames": 47,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 48,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "sneak",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "sneak_walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "walk",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "12e6d0ef96da229782229e213adafaa72dc1fce5f6e84a1c2b5a77088da8cb95"
+      },
+      {
+        "scene": "ground-actions",
+        "mode": "GPU",
+        "screenshot": "ground-actions-gpu.png",
+        "completeFrames": 99,
+        "capturedFrames": 99,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 100,
+        "playerGpuPass": 2400,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "sneak",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "sneak_walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "walk",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "51e176c301a88a69e6562af437caa8a0bcbc7702806741a7fcf987c139181ee0"
+      },
+      {
+        "scene": "flight-actions",
+        "mode": "VANILLA",
+        "screenshot": "flight-actions-vanilla.png",
+        "completeFrames": 55,
+        "capturedFrames": 55,
+        "camera": "(0.0, -52.0, 24.0)",
+        "frameSamples": 56,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 25,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "048feedf492d4f882c417b3fac3579ce32cd435d8672cd57f26ea2e24643aa37"
+      },
+      {
+        "scene": "flight-actions",
+        "mode": "GPU",
+        "screenshot": "flight-actions-gpu.png",
+        "completeFrames": 97,
+        "capturedFrames": 97,
+        "camera": "(0.0, -52.0, 24.0)",
+        "frameSamples": 98,
+        "playerGpuPass": 2352,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "fly",
+            "ticks": 31,
+            "poses": 31,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "screenshotSha256": "489738ad12b4c31f59791bf0c40c9a6ed2d098556bf98da1e13759542a0ae210"
+      }
+    ]
+  },
+  "pack-unbound": {
+    "dsroSha256": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+    "driverSha256": "3313b2e6b82ec5ba58839ee43bc8d8785f1940c152fdcca8a8d20c2585ddbe7e",
+    "wingSha256": "154c19fe2bc9e5acfe471ad07082ffc782343ae78af25bc6b00359a3178b7a11",
+    "dragonSurvivalSha256": "d9bdb47497ad20d8e2eda80ed502d6dfbfa61f29f8f297310e51b2ccff351c3d",
+    "renderer": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+    "result": {
+      "completed": true,
+      "cases": 11,
+      "compatibility": "versions=[beloong=1.1.1, dragonsurvival=2.0.78, dsbr=0.2.5, geckolib=4.9.6, iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]; texture=true; GPU=true; Iris=true; souls=true; lowEnd=true; rerenderReuse=true; flatNormals=FACING; NPC=Core 1.1.1 NPC: Mo, DihuangLoong, WhiteDragon; untested=[iris=1.8.12-snapshot+mc1.21.1-local, sodium=0.6.13+mc1.21.1]",
+      "meshBytesAfterClear": 0,
+      "textureBytesAfterClear": 0
+    },
+    "severe": [],
+    "allErrorLogLines": 309,
+    "targetedErrorLogLines": 41,
+    "targetedLogsExcerpt": {
+      "wingKirin": [],
+      "dragonSurvival": [
+        "[0712月2026 16:09:08.711] [Worker-ResourceReload-2/ERROR] [net.minecraft.Util/]: Invalid path in pack: dragonsurvival:textures/armor/dragon_model/cnb/flower_crown 2.png, ignoring",
+        "[0712月2026 16:09:50.298] [Worker-ResourceReload-15/ERROR] [net.minecraft.Util/]: Invalid path in pack: dragonsurvival:textures/armor/dragon_model/cnb/flower_crown 2.png, ignoring",
+        "[0712月2026 16:11:06.568] [Worker-ResourceReload-12/ERROR] [net.minecraft.Util/]: Invalid path in pack: dragonsurvival:textures/armor/dragon_model/cnb/flower_crown 2.png, ignoring"
+      ],
+      "geckoLib": [
+        "[0712月2026 16:09:06.010] [Worker-ResourceReload-1/ERROR] [GeckoLib/]: Unable to parse animation: attack_single",
+        "[0712月2026 16:09:06.219] [Worker-ResourceReload-6/ERROR] [GeckoLib/]: Unable to parse animation: climb",
+        "[0712月2026 16:09:06.280] [Worker-ResourceReload-6/ERROR] [GeckoLib/]: Unable to parse animation: empty",
+        "[0712月2026 16:09:06.641] [Worker-ResourceReload-25/ERROR] [GeckoLib/]: Unable to parse animation: attack_single",
+        "[0712月2026 16:09:07.143] [Worker-ResourceReload-25/ERROR] [GeckoLib/]: Unable to parse animation: climb",
+        "[0712月2026 16:09:07.305] [Worker-ResourceReload-25/ERROR] [GeckoLib/]: Unable to parse animation: empty",
+        "[0712月2026 16:09:07.319] [Worker-ResourceReload-10/ERROR] [GeckoLib/]: Unable to parse animation: supernova",
+        "[0712月2026 16:09:07.656] [Worker-ResourceReload-18/ERROR] [GeckoLib/]: Unable to parse animation: attack_single",
+        "[0712月2026 16:09:07.805] [Worker-ResourceReload-20/ERROR] [GeckoLib/]: Unable to parse animation: climb",
+        "[0712月2026 16:09:07.970] [Worker-ResourceReload-20/ERROR] [GeckoLib/]: Unable to parse animation: empty"
+      ],
+      "dsro": []
+    },
+    "cases": [
+      {
+        "scene": "front",
+        "mode": "VANILLA",
+        "screenshot": "front-vanilla.png",
+        "completeFrames": 10,
+        "capturedFrames": 10,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 11,
+        "readback": 17,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 10,
+            "poses": 10,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 10,
+            "poses": 10,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 10,
+            "poses": 10,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 10,
+            "poses": 10,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 10,
+            "poses": 10,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 10,
+            "poses": 10,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 10,
+            "poses": 10,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 10,
+            "poses": 10,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "0fad9fee3c9b2c4cfe6b0c411783e9b68cb45382ffdb10f1f57bd700260b4108"
+      },
+      {
+        "scene": "front",
+        "mode": "GPU",
+        "screenshot": "front-gpu.png",
+        "completeFrames": 25,
+        "capturedFrames": 25,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 26,
+        "playerGpuPass": 1092,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "530ee8de5cdd882878729ad299f1ddd1ce8dce7bc56d9305afd6b24cc22aa1a2"
+      },
+      {
+        "scene": "rear",
+        "mode": "VANILLA",
+        "screenshot": "rear-vanilla.png",
+        "completeFrames": 16,
+        "capturedFrames": 16,
+        "camera": "(0.0, -53.0, -21.0)",
+        "frameSamples": 17,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 16,
+            "poses": 16,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 16,
+            "poses": 16,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 16,
+            "poses": 16,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 16,
+            "poses": 16,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 16,
+            "poses": 16,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 16,
+            "poses": 16,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 16,
+            "poses": 16,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 16,
+            "poses": 16,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "4864bc38c63055c13ba90dcb13bd8c9bb75cee49f9b01ccdfd497fa17e0ccc3f"
+      },
+      {
+        "scene": "rear",
+        "mode": "GPU",
+        "screenshot": "rear-gpu.png",
+        "completeFrames": 28,
+        "capturedFrames": 28,
+        "camera": "(0.0, -53.0, -21.0)",
+        "frameSamples": 29,
+        "playerGpuPass": 1218,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 22,
+            "poses": 22,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 22,
+            "poses": 22,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 22,
+            "poses": 22,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 22,
+            "poses": 22,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 22,
+            "poses": 22,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 22,
+            "poses": 22,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 22,
+            "poses": 22,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 22,
+            "poses": 22,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "046637b30b04688a9f351ed11c03d1dbeda324280f5810d8cf9bc761fe6cbc61"
+      },
+      {
+        "scene": "oblique",
+        "mode": "VANILLA",
+        "screenshot": "oblique-vanilla.png",
+        "completeFrames": 19,
+        "capturedFrames": 19,
+        "camera": "(-13.0, -49.0, 18.0)",
+        "frameSamples": 20,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 19,
+            "poses": 19,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 19,
+            "poses": 19,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 19,
+            "poses": 19,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 19,
+            "poses": 19,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 19,
+            "poses": 19,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 19,
+            "poses": 19,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 19,
+            "poses": 19,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 19,
+            "poses": 19,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "cb620aa501c316f6cb3bfc0f1ce01cb04f31eb54dd53f2b67a9aec4115f16ccc"
+      },
+      {
+        "scene": "oblique",
+        "mode": "GPU",
+        "screenshot": "oblique-gpu.png",
+        "completeFrames": 36,
+        "capturedFrames": 36,
+        "camera": "(-13.0, -49.0, 18.0)",
+        "frameSamples": 37,
+        "playerGpuPass": 1776,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "b9c92e86dd0e5adbdf4531e093148496a36d55c6e055344f5cba571c02b3fbc1"
+      },
+      {
+        "scene": "ground-actions",
+        "mode": "VANILLA",
+        "screenshot": "ground-actions-vanilla.png",
+        "completeFrames": 21,
+        "capturedFrames": 21,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 22,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 21,
+            "poses": 21,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "sneak",
+            "ticks": 21,
+            "poses": 21,
+            "animations": [
+              "continuous_0",
+              "sneak_walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 21,
+            "poses": 21,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 21,
+            "poses": 21,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 21,
+            "poses": 21,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 21,
+            "poses": 21,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 21,
+            "poses": 21,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "walk",
+            "ticks": 21,
+            "poses": 21,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "479e3665a6113227e6e2871f22f836691dfa9de22b8bb38d841cf5ab0f765580"
+      },
+      {
+        "scene": "ground-actions",
+        "mode": "GPU",
+        "screenshot": "ground-actions-gpu.png",
+        "completeFrames": 43,
+        "capturedFrames": 43,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 44,
+        "playerGpuPass": 1848,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "sneak",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "sneak_walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "walk",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "walk"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "swing",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "walk",
+            "ticks": 27,
+            "poses": 27,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "dfdd924ce71645fc875260cfc46d487312d863c3beb28cc1cac5bf91dda528a1"
+      },
+      {
+        "scene": "flight-actions",
+        "mode": "VANILLA",
+        "screenshot": "flight-actions-vanilla.png",
+        "completeFrames": 23,
+        "capturedFrames": 23,
+        "camera": "(0.0, -52.0, 24.0)",
+        "frameSamples": 24,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "fly",
+            "ticks": 23,
+            "poses": 23,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "ff49a8fff546f2710281302df2e52b99cba034a5754f8305d63aa2b61bbe5c3f"
+      },
+      {
+        "scene": "flight-actions",
+        "mode": "GPU",
+        "screenshot": "flight-actions-gpu.png",
+        "completeFrames": 51,
+        "capturedFrames": 51,
+        "camera": "(0.0, -52.0, 24.0)",
+        "frameSamples": 52,
+        "playerGpuPass": 1872,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 26,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "fly",
+            "ticks": 26,
+            "poses": 9,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "f4a63087b8b45892a8e36a4a64d29bac9307ff24d0e2ea4bd9707826532b41af"
+      },
+      {
+        "scene": "after-reload",
+        "mode": "GPU",
+        "screenshot": "after-reload-gpu.png",
+        "completeFrames": 96,
+        "capturedFrames": 99,
+        "camera": "(0.0, -54.0, 21.0)",
+        "frameSamples": 99,
+        "playerGpuPass": 4110,
+        "fallbacks": {},
+        "actors": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 40,
+            "poses": 4,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 40,
+            "poses": 4,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 40,
+            "poses": 4,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 39,
+            "poses": 4,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 39,
+            "poses": 4,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 40,
+            "poses": 4,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "localPlayer": false,
+            "action": "idle",
+            "ticks": 40,
+            "poses": 4,
+            "animations": [
+              "continuous_0",
+              "idle"
+            ],
+            "nonFiniteBones": []
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "localPlayer": true,
+            "action": "idle",
+            "ticks": 40,
+            "poses": 4,
+            "animations": [
+              "continuous_0",
+              "fly_idle"
+            ],
+            "nonFiniteBones": []
+          }
+        ],
+        "shader": "ComplementaryUnbound_r5.7.1.zip",
+        "screenshotSha256": "bb2a99a9f077df41c751d0bd44ca37e9bb19799648b2ce57ef905acc507b69de"
+      }
+    ]
+  }
+}

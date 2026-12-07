@@ -43,3 +43,5 @@ NeoForge 21.1.248 的 `ClientModLoader` 在加载出错时直接显示 `LoadingE
 ## Windows 正式附件复测
 
 另用 Windows 构建并上传的 0.2.5 正式附件复测 Issue #9，以及与 0.2.4 正式附件之间的渲染性能变化。Windows 附件的哈希、复现日志、OpenGL 结果、测试范围和帧时间记录见 [Windows 实机复测](windows-retest/README.md)。上面的 Linux 产物和离线检查保留供核对。
+
+翼麒麟 3.3.5 的多龙同屏、光影重载以及完全移除优化器的贴图对照见 [实机报告](wing-kirin-3.3.5/README.md)。

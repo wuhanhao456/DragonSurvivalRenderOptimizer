@@ -1,0 +1,4298 @@
+{
+  "stock-plain": {
+    "baselineDsrOInstalled": false,
+    "candidateDsrOInstalled": true,
+    "wingSha256": "154c19fe2bc9e5acfe471ad07082ffc782343ae78af25bc6b00359a3178b7a11",
+    "candidateJarSha256": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+    "driverSha256": "f8049b6af5370efab5fcc1631bd13b59897754324df7f0397e0c4b49ef0bc0d7",
+    "cases": [
+      {
+        "scene": "front",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 3,
+          "differenceAbove1": 3,
+          "differenceAbove8": 3,
+          "maxChannelDifference": 147,
+          "meanAbsoluteDifference": 0.00012803819444444446,
+          "bounds": [
+            235,
+            404,
+            1044,
+            438
+          ]
+        },
+        "uninstalledImageSha256": "e07c74b3a42eba1416b6b67b7a54732e8578b480f522faf96fbae8e524be4c8e",
+        "installedImageSha256": "ca8280881bdaa9453c0ec4c44fd3210e588c17fcd7ed66902fee82f2ad94a8b1",
+        "completeFrames": [
+          62,
+          73
+        ],
+        "gpuPlayerPasses": 1776,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scene": "rear",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 2,
+          "differenceAbove1": 1,
+          "differenceAbove8": 0,
+          "maxChannelDifference": 8,
+          "meanAbsoluteDifference": 7.595486111111111e-06,
+          "bounds": [
+            429,
+            391,
+            536,
+            524
+          ]
+        },
+        "uninstalledImageSha256": "599947abb3135f9b540fc4a0269906244a058ac0767c8c632a75170b78c23604",
+        "installedImageSha256": "e63b35c345c62af4d02db71254d6c0d2533917345034a62fb77ca2fb372dcb50",
+        "completeFrames": [
+          68,
+          106
+        ],
+        "gpuPlayerPasses": 2568,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scene": "oblique",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 5,
+          "differenceAbove1": 5,
+          "differenceAbove8": 5,
+          "maxChannelDifference": 152,
+          "meanAbsoluteDifference": 0.00038990162037037037,
+          "bounds": [
+            470,
+            298,
+            827,
+            416
+          ]
+        },
+        "uninstalledImageSha256": "78887daa37e6481f43e58d56ac808a7a105892711ae58cbbdbd66a534cad1a6a",
+        "installedImageSha256": "68491851980d6b17ee1bad7253fcd89ba0e29e9f71abcd32cdb71c496357c134",
+        "completeFrames": [
+          74,
+          111
+        ],
+        "gpuPlayerPasses": 2688,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "stock-custom-plain": {
+    "baselineDsrOInstalled": false,
+    "candidateDsrOInstalled": true,
+    "wingSha256": "154c19fe2bc9e5acfe471ad07082ffc782343ae78af25bc6b00359a3178b7a11",
+    "candidateJarSha256": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+    "driverSha256": "f8049b6af5370efab5fcc1631bd13b59897754324df7f0397e0c4b49ef0bc0d7",
+    "cases": [
+      {
+        "scene": "front",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 3,
+          "differenceAbove1": 3,
+          "differenceAbove8": 3,
+          "maxChannelDifference": 147,
+          "meanAbsoluteDifference": 0.00016059027777777778,
+          "bounds": [
+            235,
+            404,
+            1044,
+            438
+          ]
+        },
+        "uninstalledImageSha256": "c130010347481f191f54e156174be994dd51aeb2a6efd875a7ac088379f5cd93",
+        "installedImageSha256": "2ac6225b553c9751c7b8b91666dfd1af7a3c2f793fc09b26fb338691a71f05de",
+        "completeFrames": [
+          48,
+          96
+        ],
+        "gpuPlayerPasses": 1782,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_a01e18ef-33f4-3694-a4fc-096a80e793b4_cave_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "98728dd501e4a951a10fb3f623719d796bd4de8d9170bf8c5440060c8b0efa4d"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_a01e18ef-33f4-3694-a4fc-096a80e793b4_cave_dragon_adult_bro_4aadaafc4f501c161454bf6ba2c47043b6e7358764d21846450f4edc545d5020": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "98728dd501e4a951a10fb3f623719d796bd4de8d9170bf8c5440060c8b0efa4d"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_cb6cf7d6-db11-3ffc-89dd-509fc8fafe47_sea_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "039fd243ccd4dcbc8011417a8d8d20a2eb34b0fc8a0f6faba3aae767e6af58de"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_cb6cf7d6-db11-3ffc-89dd-509fc8fafe47_sea_dragon_adult_bro_0d5d9547a6a6cea445f7ff7f040fa7e15298e86ebb258701ca19a7a228d234b8": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "039fd243ccd4dcbc8011417a8d8d20a2eb34b0fc8a0f6faba3aae767e6af58de"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_90138cd0-aece-3bc4-b826-65965cd57967_forest_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "88a1d668437a1b90f4dfd329df79b3d8e52c90ed3cc177db271c54ebc7e10c89"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_90138cd0-aece-3bc4-b826-65965cd57967_forest_dragon_adult_bro_a33dcfdc800798d79934dfb562f72b3ee6646c3bd0acab3d669311bc03c92f8d": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "88a1d668437a1b90f4dfd329df79b3d8e52c90ed3cc177db271c54ebc7e10c89"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_55803430-ad60-3151-b0d7-c5720e69d8e6_tundra_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "0d202561ee156120cc9e8a698524f3816ba71ff6b3dbd59e751479d0589c3280"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_55803430-ad60-3151-b0d7-c5720e69d8e6_tundra_dragon_adult_bro_92759d2f85e83571eba1f1653765907f216de1f848e3d47d6c70d64e980630ec": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "0d202561ee156120cc9e8a698524f3816ba71ff6b3dbd59e751479d0589c3280"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c0ae1c7d8f486c3b68585d6d236d83bc2c612cdb4687a56ed22ce5d8181eabd2"
+              },
+              "dragonsurvival:dynamic_normal_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a2ca4461367c111cf0096e63617ee3a85587d14c3d9e9eaa5e09262749b594b2"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult_bro_2d03d59d9cfc4ff889f776c4992c0a8295a212ce046813397af558cd975d082e": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c0ae1c7d8f486c3b68585d6d236d83bc2c612cdb4687a56ed22ce5d8181eabd2"
+              },
+              "dragonsurvival:dynamic_normal_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult_bro_2d03d59d9cfc4ff889f776c4992c0a8295a212ce046813397af558cd975d082e": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a2ca4461367c111cf0096e63617ee3a85587d14c3d9e9eaa5e09262749b594b2"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a52eed851ae15698b7cecadd963ae9117d86dcb2bef4a0b8655330b1105cc497"
+              },
+              "dragonsurvival:dynamic_normal_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "726595e5f7e95e144d6883a7efce510d9fb1061f175438b0dd36e7f4c00f126f"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova_bro_d7eec98c792cf2b1b48665a7bbd5df03489395f0fcb98a007a985714b45287a5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a52eed851ae15698b7cecadd963ae9117d86dcb2bef4a0b8655330b1105cc497"
+              },
+              "dragonsurvival:dynamic_normal_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova_bro_d7eec98c792cf2b1b48665a7bbd5df03489395f0fcb98a007a985714b45287a5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "726595e5f7e95e144d6883a7efce510d9fb1061f175438b0dd36e7f4c00f126f"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_7fcda6d7-33c7-3b36-a709-b8d899a97e04_wing_kirin_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_7fcda6d7-33c7-3b36-a709-b8d899a97e04_wing_kirin_adult_bro_967cbb9bf99e683db2eb92e319a59abaf2b710ece0cff066f618e7e19a7cc886": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_d58937b6-e8cc-32a1-beeb-eac48149c137_wing_kirin_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_d58937b6-e8cc-32a1-beeb-eac48149c137_wing_kirin_adult_bro_570e6882a7eea2f9495d116547cb0cd1204946e0a7f570a8bef51124b071df41": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scene": "rear",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 2,
+          "differenceAbove1": 1,
+          "differenceAbove8": 1,
+          "maxChannelDifference": 73,
+          "meanAbsoluteDifference": 4.1956018518518515e-05,
+          "bounds": [
+            429,
+            391,
+            536,
+            524
+          ]
+        },
+        "uninstalledImageSha256": "65154ce7f7a0d6e921406d87be075addf1d8524941c5a71c35f3492298fd7cce",
+        "installedImageSha256": "29f4ca30f32d9939b1eefbed34398e480486eceb66b7e51b3614a8f781b4528c",
+        "completeFrames": [
+          77,
+          98
+        ],
+        "gpuPlayerPasses": 1782,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_a01e18ef-33f4-3694-a4fc-096a80e793b4_cave_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "98728dd501e4a951a10fb3f623719d796bd4de8d9170bf8c5440060c8b0efa4d"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_a01e18ef-33f4-3694-a4fc-096a80e793b4_cave_dragon_adult_bro_4aadaafc4f501c161454bf6ba2c47043b6e7358764d21846450f4edc545d5020": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "98728dd501e4a951a10fb3f623719d796bd4de8d9170bf8c5440060c8b0efa4d"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_cb6cf7d6-db11-3ffc-89dd-509fc8fafe47_sea_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "039fd243ccd4dcbc8011417a8d8d20a2eb34b0fc8a0f6faba3aae767e6af58de"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_cb6cf7d6-db11-3ffc-89dd-509fc8fafe47_sea_dragon_adult_bro_0d5d9547a6a6cea445f7ff7f040fa7e15298e86ebb258701ca19a7a228d234b8": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "039fd243ccd4dcbc8011417a8d8d20a2eb34b0fc8a0f6faba3aae767e6af58de"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_90138cd0-aece-3bc4-b826-65965cd57967_forest_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "88a1d668437a1b90f4dfd329df79b3d8e52c90ed3cc177db271c54ebc7e10c89"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_90138cd0-aece-3bc4-b826-65965cd57967_forest_dragon_adult_bro_a33dcfdc800798d79934dfb562f72b3ee6646c3bd0acab3d669311bc03c92f8d": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "88a1d668437a1b90f4dfd329df79b3d8e52c90ed3cc177db271c54ebc7e10c89"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_55803430-ad60-3151-b0d7-c5720e69d8e6_tundra_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "0d202561ee156120cc9e8a698524f3816ba71ff6b3dbd59e751479d0589c3280"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_55803430-ad60-3151-b0d7-c5720e69d8e6_tundra_dragon_adult_bro_92759d2f85e83571eba1f1653765907f216de1f848e3d47d6c70d64e980630ec": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "0d202561ee156120cc9e8a698524f3816ba71ff6b3dbd59e751479d0589c3280"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c0ae1c7d8f486c3b68585d6d236d83bc2c612cdb4687a56ed22ce5d8181eabd2"
+              },
+              "dragonsurvival:dynamic_normal_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a2ca4461367c111cf0096e63617ee3a85587d14c3d9e9eaa5e09262749b594b2"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult_bro_2d03d59d9cfc4ff889f776c4992c0a8295a212ce046813397af558cd975d082e": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c0ae1c7d8f486c3b68585d6d236d83bc2c612cdb4687a56ed22ce5d8181eabd2"
+              },
+              "dragonsurvival:dynamic_normal_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult_bro_2d03d59d9cfc4ff889f776c4992c0a8295a212ce046813397af558cd975d082e": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a2ca4461367c111cf0096e63617ee3a85587d14c3d9e9eaa5e09262749b594b2"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a52eed851ae15698b7cecadd963ae9117d86dcb2bef4a0b8655330b1105cc497"
+              },
+              "dragonsurvival:dynamic_normal_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "726595e5f7e95e144d6883a7efce510d9fb1061f175438b0dd36e7f4c00f126f"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova_bro_d7eec98c792cf2b1b48665a7bbd5df03489395f0fcb98a007a985714b45287a5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a52eed851ae15698b7cecadd963ae9117d86dcb2bef4a0b8655330b1105cc497"
+              },
+              "dragonsurvival:dynamic_normal_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova_bro_d7eec98c792cf2b1b48665a7bbd5df03489395f0fcb98a007a985714b45287a5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "726595e5f7e95e144d6883a7efce510d9fb1061f175438b0dd36e7f4c00f126f"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_7fcda6d7-33c7-3b36-a709-b8d899a97e04_wing_kirin_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_7fcda6d7-33c7-3b36-a709-b8d899a97e04_wing_kirin_adult_bro_967cbb9bf99e683db2eb92e319a59abaf2b710ece0cff066f618e7e19a7cc886": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_d58937b6-e8cc-32a1-beeb-eac48149c137_wing_kirin_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_d58937b6-e8cc-32a1-beeb-eac48149c137_wing_kirin_adult_bro_570e6882a7eea2f9495d116547cb0cd1204946e0a7f570a8bef51124b071df41": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scene": "oblique",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 8,
+          "differenceAbove1": 8,
+          "differenceAbove8": 7,
+          "maxChannelDifference": 152,
+          "meanAbsoluteDifference": 0.00040870949074074073,
+          "bounds": [
+            356,
+            298,
+            827,
+            491
+          ]
+        },
+        "uninstalledImageSha256": "b2fa6d4b175b7d809ec1074c4a344224d214289cde6d4174ced3c34f1ac1a6db",
+        "installedImageSha256": "3b0815c6f1b4a6aa69c3490cc9a1fb13fdf9883141eb72628da05ce7f23a9b21",
+        "completeFrames": [
+          81,
+          108
+        ],
+        "gpuPlayerPasses": 1962,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_a01e18ef-33f4-3694-a4fc-096a80e793b4_cave_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "98728dd501e4a951a10fb3f623719d796bd4de8d9170bf8c5440060c8b0efa4d"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_a01e18ef-33f4-3694-a4fc-096a80e793b4_cave_dragon_adult_bro_4aadaafc4f501c161454bf6ba2c47043b6e7358764d21846450f4edc545d5020": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "98728dd501e4a951a10fb3f623719d796bd4de8d9170bf8c5440060c8b0efa4d"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_cb6cf7d6-db11-3ffc-89dd-509fc8fafe47_sea_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "039fd243ccd4dcbc8011417a8d8d20a2eb34b0fc8a0f6faba3aae767e6af58de"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_cb6cf7d6-db11-3ffc-89dd-509fc8fafe47_sea_dragon_adult_bro_0d5d9547a6a6cea445f7ff7f040fa7e15298e86ebb258701ca19a7a228d234b8": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "039fd243ccd4dcbc8011417a8d8d20a2eb34b0fc8a0f6faba3aae767e6af58de"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_90138cd0-aece-3bc4-b826-65965cd57967_forest_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "88a1d668437a1b90f4dfd329df79b3d8e52c90ed3cc177db271c54ebc7e10c89"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_90138cd0-aece-3bc4-b826-65965cd57967_forest_dragon_adult_bro_a33dcfdc800798d79934dfb562f72b3ee6646c3bd0acab3d669311bc03c92f8d": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "88a1d668437a1b90f4dfd329df79b3d8e52c90ed3cc177db271c54ebc7e10c89"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_55803430-ad60-3151-b0d7-c5720e69d8e6_tundra_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "0d202561ee156120cc9e8a698524f3816ba71ff6b3dbd59e751479d0589c3280"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_55803430-ad60-3151-b0d7-c5720e69d8e6_tundra_dragon_adult_bro_92759d2f85e83571eba1f1653765907f216de1f848e3d47d6c70d64e980630ec": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "0d202561ee156120cc9e8a698524f3816ba71ff6b3dbd59e751479d0589c3280"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c0ae1c7d8f486c3b68585d6d236d83bc2c612cdb4687a56ed22ce5d8181eabd2"
+              },
+              "dragonsurvival:dynamic_normal_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a2ca4461367c111cf0096e63617ee3a85587d14c3d9e9eaa5e09262749b594b2"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult_bro_2d03d59d9cfc4ff889f776c4992c0a8295a212ce046813397af558cd975d082e": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c0ae1c7d8f486c3b68585d6d236d83bc2c612cdb4687a56ed22ce5d8181eabd2"
+              },
+              "dragonsurvival:dynamic_normal_f9d6d2cf-052e-3b19-ad57-974b7e8b87ae_frostfire_dragon_adult_bro_2d03d59d9cfc4ff889f776c4992c0a8295a212ce046813397af558cd975d082e": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a2ca4461367c111cf0096e63617ee3a85587d14c3d9e9eaa5e09262749b594b2"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a52eed851ae15698b7cecadd963ae9117d86dcb2bef4a0b8655330b1105cc497"
+              },
+              "dragonsurvival:dynamic_normal_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "726595e5f7e95e144d6883a7efce510d9fb1061f175438b0dd36e7f4c00f126f"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_glow_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova_bro_d7eec98c792cf2b1b48665a7bbd5df03489395f0fcb98a007a985714b45287a5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a52eed851ae15698b7cecadd963ae9117d86dcb2bef4a0b8655330b1105cc497"
+              },
+              "dragonsurvival:dynamic_normal_278ff8b4-820e-345b-b864-da480252ce54_star_dragon_nova_bro_d7eec98c792cf2b1b48665a7bbd5df03489395f0fcb98a007a985714b45287a5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "726595e5f7e95e144d6883a7efce510d9fb1061f175438b0dd36e7f4c00f126f"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_7fcda6d7-33c7-3b36-a709-b8d899a97e04_wing_kirin_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_7fcda6d7-33c7-3b36-a709-b8d899a97e04_wing_kirin_adult_bro_967cbb9bf99e683db2eb92e319a59abaf2b710ece0cff066f618e7e19a7cc886": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "sourceCount": [
+              2,
+              2
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_d58937b6-e8cc-32a1-beeb-eac48149c137_wing_kirin_adult": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:dynamic_normal_d58937b6-e8cc-32a1-beeb-eac48149c137_wing_kirin_adult_bro_570e6882a7eea2f9495d116547cb0cd1204946e0a7f570a8bef51124b071df41": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "bfcac85b67367e3905433ec965f3bbdfab772f6e0d80d3857fbd4e86480ad1dd"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "stock-unbound": {
+    "baselineDsrOInstalled": false,
+    "candidateDsrOInstalled": true,
+    "wingSha256": "154c19fe2bc9e5acfe471ad07082ffc782343ae78af25bc6b00359a3178b7a11",
+    "candidateJarSha256": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+    "driverSha256": "f8049b6af5370efab5fcc1631bd13b59897754324df7f0397e0c4b49ef0bc0d7",
+    "cases": [
+      {
+        "scene": "front",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 445647,
+          "differenceAbove1": 128416,
+          "differenceAbove8": 1443,
+          "maxChannelDifference": 67,
+          "meanAbsoluteDifference": 0.377914134837963,
+          "bounds": [
+            0,
+            0,
+            1279,
+            719
+          ]
+        },
+        "uninstalledImageSha256": "6af9c5d6cb4acc086348fc7a33aaf7356b4270666ed738ca007e97134ded78d6",
+        "installedImageSha256": "7c885915da5ce4e762ca40a1d9b511d721e52b45a333cab0abf942c541f480ce",
+        "completeFrames": [
+          16,
+          40
+        ],
+        "gpuPlayerPasses": 1770,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scene": "rear",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 491712,
+          "differenceAbove1": 167459,
+          "differenceAbove8": 2218,
+          "maxChannelDifference": 54,
+          "meanAbsoluteDifference": 0.4991482204861111,
+          "bounds": [
+            0,
+            0,
+            1279,
+            719
+          ]
+        },
+        "uninstalledImageSha256": "99cba9a8922b50a1641abc9bea14c600157347eabc9cd37c5d422e1621fcdd0c",
+        "installedImageSha256": "ba3490442359a1c3e7d2f6ec37f9ac258d4fed20321a5c3728b8cb7dc58a2f84",
+        "completeFrames": [
+          16,
+          47
+        ],
+        "gpuPlayerPasses": 2016,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scene": "oblique",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 499834,
+          "differenceAbove1": 202821,
+          "differenceAbove8": 1437,
+          "maxChannelDifference": 132,
+          "meanAbsoluteDifference": 0.5703544560185185,
+          "bounds": [
+            0,
+            0,
+            1279,
+            719
+          ]
+        },
+        "uninstalledImageSha256": "219a460dd677da1d0ef876cd05e14ae1b6db22d6b8d8aceedb0920adc0b4903c",
+        "installedImageSha256": "2583222f57c40a7fa9880814bcb9cfc8c4a6c9dd6f5219c6c2183fe427c18c8b",
+        "completeFrames": [
+          14,
+          48
+        ],
+        "gpuPlayerPasses": 2352,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "d2338b6b75ddb540e0dab42c8fe949e60abb472f3947a7cf3d1782251e965bbe"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "9f549cfb9b437d9bc1da5d8fa73de5e1253ebff11984521d56e10221a457f682"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "074bd3a15e1b4642f212dc4b3573e3a9f2aeaa8f6dfc8a5da3398a8773b078f6"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:east",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "wing_kirin:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/adult_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "pack-unbound": {
+    "baselineDsrOInstalled": false,
+    "candidateDsrOInstalled": true,
+    "wingSha256": "154c19fe2bc9e5acfe471ad07082ffc782343ae78af25bc6b00359a3178b7a11",
+    "candidateJarSha256": "e0040434eb51eda917aa09af4fc647e2f3dcf0d08a33aa0e5ca6c65e612a62f1",
+    "driverSha256": "f8049b6af5370efab5fcc1631bd13b59897754324df7f0397e0c4b49ef0bc0d7",
+    "cases": [
+      {
+        "scene": "front",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 612592,
+          "differenceAbove1": 277446,
+          "differenceAbove8": 14523,
+          "maxChannelDifference": 96,
+          "meanAbsoluteDifference": 1.038132957175926,
+          "bounds": [
+            0,
+            0,
+            1279,
+            719
+          ]
+        },
+        "uninstalledImageSha256": "4c07a35a9e2956b40e55b2bf500fae7c9416d753a7e6a94a37d2de5d0e74c5a4",
+        "installedImageSha256": "dd0af876e7a093c582112092afeec6860d327b25d36277edc4f04b227c3e1b37",
+        "completeFrames": [
+          9,
+          29
+        ],
+        "gpuPlayerPasses": 1308,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c02eb7eaf12fb1ca5b8222f6f51fc81d087480d43e6bdbd63fd04ebb068c9cac"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c02eb7eaf12fb1ca5b8222f6f51fc81d087480d43e6bdbd63fd04ebb068c9cac"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "1d4a45dd23d12efc4abd615f57d540455b61d9673c4c3c12b5fb6283f05cb01a"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "1d4a45dd23d12efc4abd615f57d540455b61d9673c4c3c12b5fb6283f05cb01a"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "3ff291acc001c7b185c3ea490747848aa9f2855e5b1a4cc518be6538503f20ed"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "3ff291acc001c7b185c3ea490747848aa9f2855e5b1a4cc518be6538503f20ed"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scene": "rear",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 603026,
+          "differenceAbove1": 272762,
+          "differenceAbove8": 8070,
+          "maxChannelDifference": 70,
+          "meanAbsoluteDifference": 0.8291493055555555,
+          "bounds": [
+            0,
+            0,
+            1279,
+            719
+          ]
+        },
+        "uninstalledImageSha256": "ffc255616a74c6e5616f7a52d46a85a132c65c78b2ec832f179bf69a582c35b4",
+        "installedImageSha256": "bf02a5af5facc2cee1493e4994b53a55be09c33ef70bcb0ee7e4a7fbec4bd1d4",
+        "completeFrames": [
+          10,
+          31
+        ],
+        "gpuPlayerPasses": 1344,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c02eb7eaf12fb1ca5b8222f6f51fc81d087480d43e6bdbd63fd04ebb068c9cac"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c02eb7eaf12fb1ca5b8222f6f51fc81d087480d43e6bdbd63fd04ebb068c9cac"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "1d4a45dd23d12efc4abd615f57d540455b61d9673c4c3c12b5fb6283f05cb01a"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "1d4a45dd23d12efc4abd615f57d540455b61d9673c4c3c12b5fb6283f05cb01a"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "3ff291acc001c7b185c3ea490747848aa9f2855e5b1a4cc518be6538503f20ed"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "3ff291acc001c7b185c3ea490747848aa9f2855e5b1a4cc518be6538503f20ed"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scene": "oblique",
+        "rgb": {
+          "totalPixels": 921600,
+          "nonidentical": 571139,
+          "differenceAbove1": 275611,
+          "differenceAbove8": 7206,
+          "maxChannelDifference": 115,
+          "meanAbsoluteDifference": 0.9259443721064815,
+          "bounds": [
+            0,
+            0,
+            1279,
+            719
+          ]
+        },
+        "uninstalledImageSha256": "b4196912d2b422ab54e04971e68d0a6837b2e4cd11588d58e82980340ca67527",
+        "installedImageSha256": "24803e1deb0c4877352c3c4f7f37d73fba32017c218acaec0eef2cd253e72086",
+        "completeFrames": [
+          8,
+          31
+        ],
+        "gpuPlayerPasses": 1536,
+        "textures": [
+          {
+            "species": "dragonsurvival:cave_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c02eb7eaf12fb1ca5b8222f6f51fc81d087480d43e6bdbd63fd04ebb068c9cac"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_8991db4072c035e2d0cd8e3a5c21b70a71004e39ef73dce799049cb22ce63f35": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "c02eb7eaf12fb1ca5b8222f6f51fc81d087480d43e6bdbd63fd04ebb068c9cac"
+              },
+              "dragonsurvival:textures/dragon/cave_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:sea_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "1d4a45dd23d12efc4abd615f57d540455b61d9673c4c3c12b5fb6283f05cb01a"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_a65a331424aa1d6c8e6c4756cb7e74ef9e9919192773741c7775befd5b4138d7": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "1d4a45dd23d12efc4abd615f57d540455b61d9673c4c3c12b5fb6283f05cb01a"
+              },
+              "dragonsurvival:textures/dragon/sea_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:forest_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "3ff291acc001c7b185c3ea490747848aa9f2855e5b1a4cc518be6538503f20ed"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_9edc9c5b55f315b97e3921f53f77b69c41535efaa102cfb4314904ce6acdfb70": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "3ff291acc001c7b185c3ea490747848aa9f2855e5b1a4cc518be6538503f20ed"
+              },
+              "dragonsurvival:textures/dragon/forest_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:tundra_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_880352f41475538b779212e86b5ca678dc199c4d0c357bced0576ad182caebe5": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "7edabd4c68f29e7ee13a48632fb68fba81be828c7c6530f214c7a0b366dd91dc"
+              },
+              "dragonsurvival:textures/dragon/tundra_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:frostfire_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_240c28257bf7097cde8036d62562248fd2c1c9cf481be46658d899329ae407a2": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "4822154f1d9d12b12e2581571a96aa3b4f287df61937058073e3459bfabfb370"
+              },
+              "dragonsurvival:textures/dragon/frostfire_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "star_dragon:star_dragon",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_5e2de27fc2fa0447a860900b3690723a82392dbd8905879e6170421f651bb05c": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "413fc812e2c790427823ddf7099037659f40a03bbbe3a40d474bb39e0db6a3fd"
+              },
+              "star_dragon:textures/dragon/star_dragon/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "a45bcb713331850c4cdbb7b49bd92107de8d997ad1baf23bac24f07752b34437"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:east",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          },
+          {
+            "species": "dragonsurvival:wing_kirin",
+            "body": "dragonsurvival:center",
+            "sourceCount": [
+              3,
+              3
+            ],
+            "identical": true,
+            "uninstalled": {
+              "dragonsurvival:armor_b13502e0-ac47-3ce8-8d84-abd5954d0845": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            },
+            "installed": {
+              "dragonsurvival:armor_7238ed412cc8e050dfbdcb523ab506fb01a5396eaf0961854bfedf4c642a74da": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "889e68d68bd6ad1ef564ab9e043c824b1609b78fb7234e1ab141938a11b89e45"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "e08bf83653bbc2bc84e6ec4ae088dd8ef8b46d75920028e6f0298ecedd15c995"
+              },
+              "wing_kirin:textures/dragon/default_skin/newborn_glow.png": {
+                "width": 512,
+                "height": 512,
+                "rgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

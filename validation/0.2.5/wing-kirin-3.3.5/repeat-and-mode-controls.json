@@ -1,0 +1,418 @@
+{
+  "stock-plain-absent-repeat": [
+    {
+      "scene": "front",
+      "pixelsDifferent": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove8": 0,
+      "peakChannelDelta": 0,
+      "meanChannelDelta": 0.0,
+      "sha256": [
+        "e07c74b3a42eba1416b6b67b7a54732e8578b480f522faf96fbae8e524be4c8e",
+        "e07c74b3a42eba1416b6b67b7a54732e8578b480f522faf96fbae8e524be4c8e"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "UNINSTALLED"
+      ]
+    },
+    {
+      "scene": "rear",
+      "pixelsDifferent": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove8": 0,
+      "peakChannelDelta": 0,
+      "meanChannelDelta": 0.0,
+      "sha256": [
+        "599947abb3135f9b540fc4a0269906244a058ac0767c8c632a75170b78c23604",
+        "599947abb3135f9b540fc4a0269906244a058ac0767c8c632a75170b78c23604"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "UNINSTALLED"
+      ]
+    },
+    {
+      "scene": "oblique",
+      "pixelsDifferent": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove8": 0,
+      "peakChannelDelta": 0,
+      "meanChannelDelta": 0.0,
+      "sha256": [
+        "78887daa37e6481f43e58d56ac808a7a105892711ae58cbbdbd66a534cad1a6a",
+        "78887daa37e6481f43e58d56ac808a7a105892711ae58cbbdbd66a534cad1a6a"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "UNINSTALLED"
+      ]
+    }
+  ],
+  "stock-plain-gpu-repeat": [
+    {
+      "scene": "front",
+      "pixelsDifferent": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove8": 0,
+      "peakChannelDelta": 0,
+      "meanChannelDelta": 0.0,
+      "sha256": [
+        "ca8280881bdaa9453c0ec4c44fd3210e588c17fcd7ed66902fee82f2ad94a8b1",
+        "ca8280881bdaa9453c0ec4c44fd3210e588c17fcd7ed66902fee82f2ad94a8b1"
+      ],
+      "modes": [
+        "GPU",
+        "GPU"
+      ]
+    },
+    {
+      "scene": "rear",
+      "pixelsDifferent": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove8": 0,
+      "peakChannelDelta": 0,
+      "meanChannelDelta": 0.0,
+      "sha256": [
+        "e63b35c345c62af4d02db71254d6c0d2533917345034a62fb77ca2fb372dcb50",
+        "e63b35c345c62af4d02db71254d6c0d2533917345034a62fb77ca2fb372dcb50"
+      ],
+      "modes": [
+        "GPU",
+        "GPU"
+      ]
+    },
+    {
+      "scene": "oblique",
+      "pixelsDifferent": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove8": 0,
+      "peakChannelDelta": 0,
+      "meanChannelDelta": 0.0,
+      "sha256": [
+        "68491851980d6b17ee1bad7253fcd89ba0e29e9f71abcd32cdb71c496357c134",
+        "68491851980d6b17ee1bad7253fcd89ba0e29e9f71abcd32cdb71c496357c134"
+      ],
+      "modes": [
+        "GPU",
+        "GPU"
+      ]
+    }
+  ],
+  "stock-plain-cross-repeat": [
+    {
+      "scene": "front",
+      "pixelsDifferent": 3,
+      "pixelsAbove1": 3,
+      "pixelsAbove8": 3,
+      "peakChannelDelta": 147,
+      "meanChannelDelta": 0.00012803819444444446,
+      "sha256": [
+        "e07c74b3a42eba1416b6b67b7a54732e8578b480f522faf96fbae8e524be4c8e",
+        "ca8280881bdaa9453c0ec4c44fd3210e588c17fcd7ed66902fee82f2ad94a8b1"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "GPU"
+      ],
+      "pixels": [
+        {
+          "xy": [
+            235,
+            404
+          ],
+          "a": [
+            19,
+            11,
+            4
+          ],
+          "b": [
+            34,
+            18,
+            7
+          ]
+        },
+        {
+          "xy": [
+            1044,
+            404
+          ],
+          "a": [
+            36,
+            68,
+            77
+          ],
+          "b": [
+            50,
+            95,
+            109
+          ]
+        },
+        {
+          "xy": [
+            499,
+            438
+          ],
+          "a": [
+            156,
+            137,
+            91
+          ],
+          "b": [
+            176,
+            226,
+            238
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "rear",
+      "pixelsDifferent": 2,
+      "pixelsAbove1": 1,
+      "pixelsAbove8": 0,
+      "peakChannelDelta": 8,
+      "meanChannelDelta": 7.595486111111111e-06,
+      "sha256": [
+        "599947abb3135f9b540fc4a0269906244a058ac0767c8c632a75170b78c23604",
+        "e63b35c345c62af4d02db71254d6c0d2533917345034a62fb77ca2fb372dcb50"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "GPU"
+      ],
+      "pixels": [
+        {
+          "xy": [
+            429,
+            391
+          ],
+          "a": [
+            21,
+            21,
+            21
+          ],
+          "b": [
+            20,
+            20,
+            20
+          ]
+        },
+        {
+          "xy": [
+            536,
+            524
+          ],
+          "a": [
+            78,
+            101,
+            131
+          ],
+          "b": [
+            83,
+            106,
+            139
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "oblique",
+      "pixelsDifferent": 5,
+      "pixelsAbove1": 5,
+      "pixelsAbove8": 5,
+      "peakChannelDelta": 152,
+      "meanChannelDelta": 0.00038990162037037037,
+      "sha256": [
+        "78887daa37e6481f43e58d56ac808a7a105892711ae58cbbdbd66a534cad1a6a",
+        "68491851980d6b17ee1bad7253fcd89ba0e29e9f71abcd32cdb71c496357c134"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "GPU"
+      ],
+      "pixels": [
+        {
+          "xy": [
+            761,
+            298
+          ],
+          "a": [
+            79,
+            109,
+            116
+          ],
+          "b": [
+            127,
+            127,
+            128
+          ]
+        },
+        {
+          "xy": [
+            717,
+            323
+          ],
+          "a": [
+            81,
+            37,
+            7
+          ],
+          "b": [
+            80,
+            109,
+            117
+          ]
+        },
+        {
+          "xy": [
+            717,
+            324
+          ],
+          "a": [
+            103,
+            68,
+            8
+          ],
+          "b": [
+            69,
+            106,
+            115
+          ]
+        },
+        {
+          "xy": [
+            470,
+            341
+          ],
+          "a": [
+            37,
+            68,
+            79
+          ],
+          "b": [
+            189,
+            213,
+            225
+          ]
+        },
+        {
+          "xy": [
+            827,
+            416
+          ],
+          "a": [
+            17,
+            12,
+            23
+          ],
+          "b": [
+            64,
+            64,
+            119
+          ]
+        }
+      ]
+    }
+  ],
+  "stock-plain-absent-vs-vanilla-mode": [
+    {
+      "scene": "front",
+      "pixelsDifferent": 33042,
+      "pixelsAbove1": 32864,
+      "pixelsAbove8": 32264,
+      "peakChannelDelta": 207,
+      "meanChannelDelta": 4.286058666087963,
+      "sha256": [
+        "e07c74b3a42eba1416b6b67b7a54732e8578b480f522faf96fbae8e524be4c8e",
+        "3d7d7e62788ce58c7242a9c57b929ddc84e6d9aa026426bfa64524dc280b612f"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "VANILLA"
+      ]
+    },
+    {
+      "scene": "rear",
+      "pixelsDifferent": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove8": 0,
+      "peakChannelDelta": 0,
+      "meanChannelDelta": 0.0,
+      "sha256": [
+        "599947abb3135f9b540fc4a0269906244a058ac0767c8c632a75170b78c23604",
+        "599947abb3135f9b540fc4a0269906244a058ac0767c8c632a75170b78c23604"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "VANILLA"
+      ]
+    },
+    {
+      "scene": "oblique",
+      "pixelsDifferent": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove8": 0,
+      "peakChannelDelta": 0,
+      "meanChannelDelta": 0.0,
+      "sha256": [
+        "78887daa37e6481f43e58d56ac808a7a105892711ae58cbbdbd66a534cad1a6a",
+        "78887daa37e6481f43e58d56ac808a7a105892711ae58cbbdbd66a534cad1a6a"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "VANILLA"
+      ]
+    }
+  ],
+  "stock-unbound-absent-repeat": [
+    {
+      "scene": "front",
+      "pixelsDifferent": 368638,
+      "pixelsAbove1": 89699,
+      "pixelsAbove8": 1080,
+      "peakChannelDelta": 58,
+      "meanChannelDelta": 0.2799450231481482,
+      "sha256": [
+        "6af9c5d6cb4acc086348fc7a33aaf7356b4270666ed738ca007e97134ded78d6",
+        "c1a98931bb98abfac8176b527357b5443a332b958689c8ca99ebb5af8b2c899a"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "UNINSTALLED"
+      ]
+    },
+    {
+      "scene": "rear",
+      "pixelsDifferent": 459700,
+      "pixelsAbove1": 143266,
+      "pixelsAbove8": 1299,
+      "peakChannelDelta": 81,
+      "meanChannelDelta": 0.4060326244212963,
+      "sha256": [
+        "99cba9a8922b50a1641abc9bea14c600157347eabc9cd37c5d422e1621fcdd0c",
+        "7f5170896440b5b9547cea75ae9ff21490546a99c4b65854ed5f6dd963b74e46"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "UNINSTALLED"
+      ]
+    },
+    {
+      "scene": "oblique",
+      "pixelsDifferent": 449503,
+      "pixelsAbove1": 119941,
+      "pixelsAbove8": 761,
+      "peakChannelDelta": 64,
+      "meanChannelDelta": 0.3732685908564815,
+      "sha256": [
+        "219a460dd677da1d0ef876cd05e14ae1b6db22d6b8d8aceedb0920adc0b4903c",
+        "9da9214dbdca37de4a5e36e5ee107ee0af2863d84779cc0e3e06ab4e9e8b71c9"
+      ],
+      "modes": [
+        "UNINSTALLED",
+        "UNINSTALLED"
+      ]
+    }
+  ]
+}
