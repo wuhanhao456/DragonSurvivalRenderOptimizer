@@ -99,7 +99,7 @@ public final class GpuDispatcher {
         if (error != GL11.GL_NO_ERROR) throw new IllegalStateException(what + " 0x" + Integer.toHexString(error));
     }
     private static boolean reuseEnabled() {
-        return OptimizationStage.VALUE >= 5 && OptimizerMixinPlugin.rerenderCompatible && OptimizerConfig.REUSE_RERENDER_POSES.get() && enabled();
+        return OptimizationStage.VALUE >= 5 && OptimizerMixinPlugin.rerenderCompatible && enabled() && OptimizerConfig.REUSE_RERENDER_POSES.get();
     }
     private static boolean reusable(Object renderer, RendererAdmission.Kind kind) {
         return kind != RendererAdmission.Kind.NPC && renderer.getClass() == by.dragonsurvivalteam.dragonsurvival.client.render.entity.dragon.DragonRenderer.class;
@@ -379,7 +379,7 @@ public final class GpuDispatcher {
         pendingBytes -= outputBytes(c.mesh, c.attributes) + (OptimizationStage.VALUE >= 3 ? 0 : c.pose.retainedBytes());
         if (OptimizationStage.VALUE >= 3) poses.release(c.pose); else c.pose.close();
     }
-    public static boolean enabled() { return !failed && OptimizerMixinPlugin.gpuCompatible && OptimizerConfig.MODE.get() == OptimizerConfig.Mode.GPU; }
+    public static boolean enabled() { return !failed && OptimizerMixinPlugin.gpuCompatible && OptimizerConfig.loaded() && OptimizerConfig.MODE.get() == OptimizerConfig.Mode.GPU; }
     private static void fallback(String reason) {
         Diagnostics.INSTANCE.count(Diagnostics.Counter.CPU_FALLBACK, reason);
         var c = contexts.peek();
@@ -400,6 +400,7 @@ public final class GpuDispatcher {
         sharedPoses.finishFrame();
     }
     public static void maintenance() {
+        if (!OptimizerConfig.loaded()) return;
         long now = System.nanoTime();
         poses.prune(now, meshBudget() - (bytes() - poses.idleBytes()));
         meshes.prune(now, OptimizerConfig.LOW_END.get() ? 10_000_000_000L : 30_000_000_000L, meshBudget() - (bytes() - meshes.bytes()));

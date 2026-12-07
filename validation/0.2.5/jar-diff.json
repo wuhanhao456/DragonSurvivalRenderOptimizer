@@ -1,0 +1,32 @@
+{
+  "base": {
+    "version": "0.2.4",
+    "source": "53b408a",
+    "sha256": "3f0cd5f900e25c11045ab28a1efffb6814bb3a80e8a0edc559a4cf11f3aeda62",
+    "note": "Same hash as the Linux validation jar in validation/0.2.4/SUMMARY.md"
+  },
+  "candidate": {
+    "version": "0.2.5",
+    "sha256": "0ec179786ab24eadda82149014a7c4eeccac5f0034e45dbeb0adf6de2de481e7"
+  },
+  "entries": {
+    "base": 125,
+    "candidate": 125,
+    "added": [],
+    "removed": []
+  },
+  "classes": {
+    "total": 98,
+    "identical": 91
+  },
+  "changed": [
+    "META-INF/neoforge.mods.toml",
+    "top/wu949/dsbr/optimizer/OptimizerConfig.class",
+    "top/wu949/dsbr/optimizer/RenderOptimizer.class",
+    "top/wu949/dsbr/optimizer/gpu/GpuDispatcher.class",
+    "top/wu949/dsbr/optimizer/lowend/LowEndSupport.class",
+    "top/wu949/dsbr/optimizer/mixin/GeoRendererMixin.class",
+    "top/wu949/dsbr/optimizer/mixin/SkinDirtyMixin.class",
+    "top/wu949/dsbr/optimizer/texture/TextureCache.class"
+  ]
+}

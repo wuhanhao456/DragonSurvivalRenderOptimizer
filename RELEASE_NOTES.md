@@ -1,3 +1,15 @@
+# DSRO 0.2.5 正式版
+
+修复 Issue #9：其他模组加载失败时，DSRO 在 NeoForge 加载错误界面读取尚未加载的客户端配置，抛出 `Cannot get config value before config is loaded.`，用二次崩溃掩盖原始错误。
+
+- **原因**：模组加载出错时，NeoForge 不加载客户端配置，也不启动事件总线，但仍会显示加载错误界面。界面绘制文字会经过 `BufferSource.getBuffer`，DSRO 的注入在这里调用 `GpuDispatcher.enabled()`，进而读取 `mode` 配置。
+- **修复**：新增 `OptimizerConfig.loaded()`。GPU、纹理缓存、低端支持三个总开关，以及 CPU 暂存判断、皮肤 dirty trace、GPU 缓存维护和帧事件，都先确认配置已加载；未加载时一律走原版路径，原始错误可以正常显示。配置加载后的行为与 0.2.4 相同。
+- **范围**：与 0.2.4 相比只改了 7 个 class，没有新增或删除文件，渲染算法、配置项和兼容检查都没有变化。
+
+验证：52 项 Java 测试（新增 3 项配置加载检查）、19 项工具测试和 OpenGL 检查（Mesa 软件渲染）通过。新增的检查在修复前的代码上有 2 项以 `IllegalStateException` 失败。**本版没有启动游戏复现加载错误界面**，也没有重做实机渲染验收；其余代码与 0.2.4 相同，0.2.4 的实机结果仍然适用。详见 [验证记录](validation/0.2.5/SUMMARY.md)。发布附件只有客户端 `dsro-0.2.5.jar`，不需要服务器安装，同一客户端只保留一份优化器。
+
+---
+
 # DSRO 0.2.4 正式版
 
 0.2.4-beta.1 比当时的正式版 0.2.3 更新，本版把它转为正式版。渲染代码与 0.2.4-beta.1 完全相同：98 个 class 逐字节一致，只有 `neoforge.mods.toml` 的版本号改变。功能见下方 0.2.4-beta.1 说明：

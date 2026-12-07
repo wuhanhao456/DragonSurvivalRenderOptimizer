@@ -1,4 +1,4 @@
-# DSRO 0.2.4 兼容边界
+# DSRO 0.2.5 兼容边界
 
 - Minecraft 1.21.1、Java 21、NeoForge 21.1.248。
 - 渲染模式只提供 `GPU` 与 `VANILLA`；`TEXTURES` 模式及命令已删除。旧配置值由 NeoForge 校正为默认 `GPU`，其余有效配置保留。GPU 能力不足、特殊材质或故障时的原 CPU 提交保护仍保留。
@@ -17,13 +17,14 @@
 - NPC 网格解析异常只隔离对应渲染器；共享 GL 能力、shader 或驱动故障仍使用统一 GPU 回退。纹理优化独立保留。
 - 模式切换、资源重载、退出世界与断线统一清理。严重 GPU 故障停用本次会话的 GPU，计算故障回放已保存姿态；修复后重启。
 - 发现独立 `beloong_render_optimizer` 时关闭集成补丁，避免重复注入。
+- 客户端配置加载之前（包括其他模组加载失败、NeoForge 只显示加载错误界面的整个会话），GPU、纹理缓存和低端支持都视为关闭，各注入点走原版路径，不读取配置值，原始错误保持可读（Issue #9，0.2.5 起）。
 - mod ID 仍为 `dsbr`。旧 Bedrock/YSM 后端及 DS 2.0.67 兼容接管已移除；只有 `dsbr-optimizer-client.toml` 注册为可编辑配置。
 
 低端支持默认关闭，独立于 GPU 后端。开启后只有 DS 玩家与已审查 Core NPC 降低动画求值频率；原 Gecko 时间推进和每帧坐标变换保留，每个对象恢复自己的局部骨骼姿态。还原姿态时保留 DS 当前渲染阶段负责的临时 Neck 可见性，避免将第一人称隐藏状态带入物品栏和定位计算。外观层只在执行阶段过滤，保留可变注册列表和资源重载。匹配不了静态基础皮肤时回退原缓存皮肤，编辑器使用原预览。
 
 旧同帧动画复用原型在 alpha.5 Unbound 短测中未命中，未进入发布源集或配置；0.2.1 使用单独的跨帧局部姿态缓存，未重新启用那个实验。记录见 `experiments/frame-animations`。
 
-0.2.4 正式 jar 的单元、契约、OpenGL 与软件渲染下的有界实机检查见 `validation/0.2.4`（类文件与 0.2.4-beta.1 逐字节一致）；0.2.4-beta.1 的检查见 `validation/0.2.4-beta.1`；0.2.3 正式 jar 的单元、OpenGL 和有界实机功能检查见 `validation/0.2.3`；原 beta 的配对短测保留在 `validation/0.2.3-beta.1`；最近一次完整功能验证仍是 `validation/0.2.1`；alpha.5 与 alpha.4 的历史证据保留。短测不替代完整兼容证明或三轮正式 Low 验收，未完成的范围会明确列出。
+0.2.5 正式 jar 的单元、OpenGL 检查及与 0.2.4 的逐文件比对见 `validation/0.2.5`（只改 7 个 class，未做游戏内检查）；0.2.4 正式 jar 的单元、契约、OpenGL 与软件渲染下的有界实机检查见 `validation/0.2.4`（类文件与 0.2.4-beta.1 逐字节一致）；0.2.4-beta.1 的检查见 `validation/0.2.4-beta.1`；0.2.3 正式 jar 的单元、OpenGL 和有界实机功能检查见 `validation/0.2.3`；原 beta 的配对短测保留在 `validation/0.2.3-beta.1`；最近一次完整功能验证仍是 `validation/0.2.1`；alpha.5 与 alpha.4 的历史证据保留。短测不替代完整兼容证明或三轮正式 Low 验收，未完成的范围会明确列出。
 
 资源重载的 Iris 天空无效纹理警告曾在 alpha.4 同场景复现，历史调用栈见 [最终运行记录](validation/alpha5/RUNTIME.md)。0.2.3 起（提交 `a38e138`）清理释放后残留在 RenderSystem 的已删除采样器 ID：关闭自有纹理时解除匹配引用；Iris 重载后在世界绘制之前校验失效引用，直到加载遮罩结束，活纹理保持原样。不屏蔽 GL 错误或重建其他模组的纹理。具体对照结果与范围见 [PR #1 的验证记录](validation/pr1-20261205/result.json)。版本关系：0.2.3-beta.1（2026-10-18，`4597efa`）早于该修复，2026-12-06 复测时仍复现 1 次 GL 1282（Issue #7）；之后的 0.2.3 正式版、比它更新的 0.2.4-beta.1 和本 0.2.4 正式版都包含修复。0.2.4 的 OpenGL 回归检查（`deletedTextureRemovedFromShaderSamplers`、`reloadDeletedSamplersClearedWithoutChangingLiveTextures`）见 `validation/0.2.4`；同目录的 Iris＋Unbound 三次重载在 Mesa 软件渲染下无 GL 错误，但修复前的 0.2.3-beta.1 在该环境同样不报错，所以它只是回归冒烟检查，不能复现 Issue #7。
 

@@ -41,7 +41,7 @@ public final class TextureCache {
     private static boolean deferredFailureCleanup;
 
     public static boolean enabled() {
-        return !failed && OptimizerMixinPlugin.texturesCompatible && OptimizerConfig.MODE.get() != OptimizerConfig.Mode.VANILLA;
+        return !failed && OptimizerMixinPlugin.texturesCompatible && OptimizerConfig.loaded() && OptimizerConfig.MODE.get() != OptimizerConfig.Mode.VANILLA;
     }
 
     /** Whether the content-keyed path applies to this player. */

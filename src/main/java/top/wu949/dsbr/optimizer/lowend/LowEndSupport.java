@@ -18,7 +18,7 @@ import java.util.*;
 public final class LowEndSupport {
     private record SkinKey(String body, String model, String species, String stage) {}
     private static final Map<SkinKey, Optional<ResourceLocation>> skins = new LinkedHashMap<>();
-    public static boolean enabled() { return OptimizerMixinPlugin.lowEndCompatible && OptimizerConfig.LOW_END.get(); }
+    public static boolean enabled() { return OptimizerMixinPlugin.lowEndCompatible && OptimizerConfig.loaded() && OptimizerConfig.LOW_END.get(); }
     public static boolean editor() { return Minecraft.getInstance().screen instanceof DragonEditorScreen; }
     /** Static base skin for low-end mode, or null to keep the regular (cached) skin. Never throws into the render. */
     public static ResourceLocation skin(DragonEntity dragon) {
