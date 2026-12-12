@@ -65,7 +65,7 @@ def main():
             changes.append(f"| {names[scenario]} / {group['dragonPlayers']} | "+' | '.join(f'{delta[k]:+.2f}%' for k in ('averageFps','low1Fps','low01Fps','p95Ms','p99Ms'))+f" | {'通过' if group['pass'] else '未通过'} |")
     lines += ['', '| 场景 / 龙数 | 平均 FPS 变化 | 1% Low 变化 | 0.1% Low 变化 | P95 时间变化 | P99 时间变化 | 门槛 |',
               '| --- | ---: | ---: | ---: | ---: | ---: | --- |', *changes, '',
-              f"性能门槛：{'通过' if state['performancePass'] else '未通过，不宣称达到 Low 提升目标，不发布'}。4、12 龙固定场景要求 1% Low ≥ +10%；所有场景的平均 FPS / 0.1% Low ≥ -5%，P95 / P99 时间变化 ≤ +5%。", '',
+              f"性能门槛：{'通过' if state['performancePass'] else '未通过，不宣称达到 Low 提升目标，不发布'}。4、12 龙固定场景要求 1% Low ≥ +10%；所有场景的 1% Low 和 0.1% Low 均不得下降，平均 FPS 仅报告，P95 / P99 时间变化 ≤ +5%。", '',
               '固定场景和外观场景使用同种族、成长 40、相同阶段与缩放、绝对位置及镜头。外观场景每 10 秒切换装备／翅膀，并穿插等内容同步与耐久变化。飞行使用种子 2067、标准世界、开启结构生成，高度 256，沿 +X 以 8 格／秒移动，12 条龙保持编队；预载和首次进入区块分别从各自相同的初始世界副本测试。', '',
               '多龙使用客户端合成 RemotePlayer，覆盖渲染及整包客户端工作，不测真实多人网络或远端服务器负载。全部原始间隔以 frames.csv.gz 保存，runs.json 记录未压缩与压缩 SHA-256、jar／驱动／资源摘要、完整 Low 与分位数、超过 16.7 / 33.3 / 50 ms 的帧数、耗时计数、回退和资源占用。受管资源包含姿态池的保守堆内存估算，不代表驱动总显存。', '',
               '测试方法与复现见 [LOW_FPS.md](LOW_FPS.md)。完整结果见 [validation/low-frames/matrix.json](validation/low-frames/matrix.json)。GitHub Release 仅附最终客户端 jar；源码和证据存放在仓库。']

@@ -3,6 +3,9 @@ package top.wu949.dsbr.optimizer.mixin;
 import by.dragonsurvivalteam.dragonsurvival.client.models.DragonModel;
 import by.dragonsurvivalteam.dragonsurvival.common.capability.DragonStateHandler;
 import by.dragonsurvivalteam.dragonsurvival.common.entity.DragonEntity;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -21,6 +24,19 @@ import top.wu949.dsbr.optimizer.texture.TextureCache;
 @Mixin(value = DragonModel.class, remap = false)
 public abstract class DragonModelMixin {
     @Shadow private ResourceLocation overrideTexture;
+
+    // DS still chooses the full path (player, species, stage and glow). Avoid repeating
+    // ResourceLocation's per-character validation on paths already accepted by DS.
+    @WrapOperation(method = "dynamicTexture", require = 0, at = @At(value = "INVOKE",
+            target = "Lby/dragonsurvivalteam/dragonsurvival/DragonSurvival;res(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;"))
+    private static ResourceLocation beloong$dynamicName(String path, Operation<ResourceLocation> original) {
+        if (path == null || !RenderSystem.isOnRenderThread() || !TextureCache.enabled()) return original.call(path);
+        var hit = AppearanceCache.dynamicName(path);
+        if (hit != null) return hit;
+        var id = original.call(path);
+        if (id != null && path.equals(id.getPath())) AppearanceCache.rememberDynamicName(id);
+        return id;
+    }
 
     /** Content-addressed names: a texture still queued for drawing is never overwritten by a new appearance. */
     @Inject(method = "dynamicTexture", at = @At("RETURN"), cancellable = true)

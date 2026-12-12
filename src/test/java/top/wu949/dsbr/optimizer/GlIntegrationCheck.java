@@ -32,6 +32,7 @@ public final class GlIntegrationCheck {
             deletedTextureCheck(); results.put("deletedTextureRemovedFromShaderSamplers", "pass");
             reloadSamplerCheck(); results.put("reloadDeletedSamplersClearedWithoutChangingLiveTextures", "pass");
             shaderCheck(); results.put("computeVanillaAndIris54ByteOutput", "pass"); results.put("threeIndependentAnimatedInstances", "pass"); results.put("rerenderPoseReuseMatchesFreshCapture", "pass");
+            poseCapacityCheck(); results.put("poseGrowthAtFrameBoundary", "pass");
             compactCheck(); results.put("compactPosesAndIdenticalLayerMatchFullOutput", "pass");
             facingCheck(); results.put("geckolib494FlatQuadsFaceCameraPerspectiveAndOrthographic", "pass");
             bindingCheck(); results.put("batchBindingsRestoredAfterException", "pass");
@@ -224,6 +225,25 @@ public final class GlIntegrationCheck {
     }
     private record Pass(PoseSnapshot pose, PoseMaterial material) implements SharedPoseBuffer.Instance {}
 
+    private static void poseCapacityCheck() {
+        try (var shared = new SharedPoseBuffer(); var staging = new PoseStaging();
+             var first = new PoseSnapshot(300); var second = new PoseSnapshot(300)) {
+            var a = List.of(new Pass(first, null));
+            var b = List.of(new Pass(second, null));
+            if (!shared.upload(a, 2_000_000, staging) || shared.bytes() != 65536 + 16)
+                throw new AssertionError("small frame reserved more than one 64 KiB block");
+            if (shared.upload(b, 2_000_000, staging) || !shared.upload(a, 0, staging) || shared.uploadedBytes() != 0)
+                throw new AssertionError("in-flight pose offsets changed on overflow");
+            shared.finishFrame();
+            if (!shared.upload(a, 2_000_000, staging) || !shared.upload(b, 2_000_000, staging)
+                    || shared.bytes() != 131072 + 16)
+                throw new AssertionError("next frame did not grow");
+            shared.finishFrame();
+            if (shared.upload(a, 1_000 - shared.bytes(), staging))
+                throw new AssertionError("exceeded new budget");
+        }
+    }
+
     /** Two geometry bones with three intervening parent/locator slots in the original pose. */
     private static void compactCheck() throws Exception {
         int poses = GL15.glGenBuffers(), output = GL15.glGenBuffers();
@@ -276,6 +296,13 @@ public final class GlIntegrationCheck {
                         if (!shared.upload(List.of(single), 1_000_000, staging)) throw new AssertionError("no shared pose");
                         compute.dispatch(compact.buffer, shared.buffer(), output, 2, 1, 2, ids, stride, shared.instanceBuffer());
                         requireOutput(output, size, expected.slice(0, size), "single layer changed output");
+                        // The single-draw path must also work if Iris flushes the layer first.
+                        var direct = staging.prepare(ca.data.capacity());
+                        PoseStaging.copy(direct, 0, ca, single.material());
+                        GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, poses);
+                        GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, direct, GL15.GL_STREAM_DRAW);
+                        compute.dispatch(compact.buffer, poses, output, 2, 1, 2, ids, stride);
+                        requireOutput(output, size, expected.slice(0, size), "direct single upload changed output");
                     }
                 } finally { MemoryUtil.memFree(expected); }
             }

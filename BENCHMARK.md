@@ -18,8 +18,12 @@ alpha.3／alpha.2 的 Low 帧比较方法见 [LOW_FPS.md](LOW_FPS.md)。当前�
 
 `python tools/package_release.py --build <构建目录>` 读取 `gradle.properties` 中的版本，不再写死版本号。正式版本默认要求 `validation/<版本>/` 下有针对同一 jar 的完整验收证据（`summary.json`、`runtime/result.json`、`benchmark/suite.json` 与 `gl-results.json`）。未完成完整实机／性能验收时，可显式使用 `--without-runtime-evidence` 打包；manifest 保留 `releaseAcceptanceComplete: false` 和 `basicChecks`。若该版本存在 `runtime-smoke.json`，打包还会校验正式 jar 的 SHA-256、逐项结果和清理字节，记录有界实机检查与剩余限制，不将短测升级为完整验收。预发布版本（版本号含 `-`）不要求正式证据；若 `validation/<版本>/gl-results.json` 存在，manifest 同样记录单元测试与 OpenGL 检查。
 
+## 复核同场景的原始帧
+
+用 `python tools/low_metrics.py <基线.csv> <候选.csv>` 逐场景复核。先核对两次运行的整包、模组版本、光影、动作、采样时长与画面设置。命令按最慢的 1% 和 0.1% 帧的平均帧时间计算 FPS，帧数向上取整。任一 Low 下降均返回退出码 1，判断使用未舍入值。平均 FPS 仅报告。
+
 ## 重渲染姿态复用配对短测
 
-`python tools/run_rerender_pair.py --build <构建目录> --pack <冻结整包> --output validation/<版本>/rerender --verify` 在同一 jar、同一组默认 GPU 场景（1 玩家、12 玩家、17 龙魂 + 4 末 + 4 地黄龙）下，分别以 `--stage 4`（关闭复用）和 `--stage 5`（发布默认）各跑一次，无光影与 Complementary Unbound r5.9 各一组，每景预热 15 秒、采样 60 秒。平均 FPS 与 1% Low 任一退步超过 5% 即判失败。`--verify` 追加一次 stage 5 运行：命中复用时仍照常遍历骨骼，逐骨比较遍历结果与复用的字节，`RERENDER_POSE_MISMATCH` 必须为 0。截图不用于逐像素比较，因为两次运行的动画时间不同。
+`python tools/run_rerender_pair.py --build <构建目录> --pack <冻结整包> --output validation/<版本>/rerender --verify` 在同一 jar、同一组默认 GPU 场景（1 玩家、12 玩家、17 龙魂 + 4 末 + 4 地黄龙）下，分别以 `--stage 4`（关闭复用）和 `--stage 5`（发布默认）各跑一次，无光影与 Complementary Unbound r5.9 各一组，每景预热 15 秒、采样 60 秒。每个场景的 1% Low 和 0.1% Low 都不能下降，任一退步即判失败并返回非零退出码。平均 FPS 仅报告。`--verify` 追加一次 stage 5 运行：命中复用时仍照常遍历骨骼，逐骨比较遍历结果与复用的字节，`RERENDER_POSE_MISMATCH` 必须为 0。截图不用于逐像素比较，因为两次运行的动画时间不同。
 
 当前模式只有 GPU 和 VANILLA；旧 TEXTURES 短测仅为历史记录。逐骨 CPU/GPU 时间和 CPU_BONE 计数需要 detailedDiagnostics；默认性能采样不计逐骨开销，不能把缺失的计数当作零 CPU 提交。导出中的 longFrames 保留最近 32 个 ≥100 ms 的帧间隔及观测时刻，便于与 JFR/GC 或重载日志对齐；它不自动判断卡顿原因。

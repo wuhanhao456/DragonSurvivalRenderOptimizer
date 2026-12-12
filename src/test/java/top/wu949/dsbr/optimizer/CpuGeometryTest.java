@@ -108,6 +108,13 @@ class CpuGeometryTest {
         var mesh = StaticMesh.bake(model, FlatNormals.FACING);
         assertEquals(List.of(root, body, locator, wing), mesh.order);
         assertEquals(2, mesh.poseBones());
+        for (int i = 0; i < mesh.order.size(); i++) {
+            var bone = mesh.order.get(i);
+            assertEquals(mesh.bones.get(bone), mesh.poseSlot(bone, i));
+            assertEquals(mesh.bones.get(bone), mesh.poseSlot(bone, i + 1));
+        }
+        assertEquals(1, mesh.poseSlot(wing, 1)); // Hidden body subtree.
+        assertNull(mesh.poseSlot(new GeoBone(null, "wing", false, 0d, false, false), 3));
         assertEquals(List.of(0, 1), mesh.quads.stream().map(StaticMesh.Quad::bone).toList());
         var pool = new PosePool();
         var pose = pool.acquire(mesh.poseBones());

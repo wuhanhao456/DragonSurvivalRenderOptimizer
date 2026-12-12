@@ -10,6 +10,17 @@ import java.util.*;
 public final class AppearanceCache {
     private static final SkinLayer[] LAYERS = SkinLayer.values();
     private static final Map<DragonStateHandler, Entry> entries = new IdentityHashMap<>();
+    // Retain only validated immutable names, never a texture, player or appearance decision.
+    private static final ResourceLocation[] dynamicNames = new ResourceLocation[128];
+    public static ResourceLocation dynamicName(String path) {
+        var hit = dynamicNames[path.hashCode() & (dynamicNames.length - 1)];
+        return hit != null && path.equals(hit.getPath()) ? hit : null;
+    }
+    public static void rememberDynamicName(ResourceLocation id) {
+        if (id != null && "dragonsurvival".equals(id.getNamespace()))
+            dynamicNames[id.getPath().hashCode() & (dynamicNames.length - 1)] = id;
+    }
+
     private static long frame;
     public static long frame() { return frame; }
     public static void nextFrame() { frame++; }
@@ -71,5 +82,5 @@ public final class AppearanceCache {
         return e.soulTextures[i];
     }
     public static void maintenance() { long cutoff = System.nanoTime() - 30_000_000_000L; entries.values().removeIf(e -> e.touched < cutoff); ArmorAppearance.maintenance(cutoff); }
-    public static void clear() { entries.clear(); ArmorAppearance.clear(); }
+    public static void clear() { entries.clear(); Arrays.fill(dynamicNames, null); ArmorAppearance.clear(); }
 }

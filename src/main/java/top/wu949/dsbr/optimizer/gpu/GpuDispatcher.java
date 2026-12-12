@@ -46,6 +46,7 @@ public final class GpuDispatcher {
         VertexConsumer lastBuffer;
         Binding lastBinding;
         long bindingGeneration = -1;
+        int boneOrdinal;
     }
     private record Command(StaticMesh mesh, BudgetCache.Entry<StaticMesh> entry, PoseSnapshot pose, PoseMaterial material,
                            IrisBridge.Attributes attributes, boolean sharePose, boolean glow, boolean soul, boolean orthographic,
@@ -237,7 +238,7 @@ public final class GpuDispatcher {
         c.lastBuffer = buffer; c.lastBinding = binding; c.bindingGeneration = bindingGeneration;
         // A per-bone layer can replace a consumer. Leave such geometry on its original path.
         if (binding == null || binding.source != c.binding.source || !Objects.equals(binding.type, c.binding.type)) { c.clean = false; fallback("bone consumer changed"); return false; }
-        var index = c.mesh.bones.get(bone); if (index == null) { c.clean = false; return false; }
+        var index = c.mesh.poseSlot(bone, c.boneOrdinal++); if (index == null) { c.clean = false; return false; }
         if (index == StaticMesh.NO_GEOMETRY) {
             // GeckoLib still traverses this bone and updates its child and tracking matrices.
             if (bone.getCubes().isEmpty()) return true;
@@ -267,7 +268,10 @@ public final class GpuDispatcher {
         else release(command);
     }
     public static boolean has(Object source, RenderType type) { return queues.has(source, type); }
-    private static boolean sharesPose(List<Command> commands) {
+    private static boolean needsSharedBuffer(List<Command> commands) {
+        // Identical single layers already reuse the transformed output. Stream a miss directly:
+        // no shared mapping, descriptor upload or fourth indexed binding for a single draw.
+        if (commands.size() == 1) return false;
         for (int i = 0; i < commands.size(); i++) if (commands.get(i).sharePose) return true;
         return false;
     }
@@ -275,7 +279,7 @@ public final class GpuDispatcher {
     public static void draw(Object source, RenderType type) {
         var commands = queues.take(source, type); if (commands == null) return;
         long stateStart = System.nanoTime();
-        try (var restore = OptimizationStage.VALUE >= 4 ? new GlBindings(sharesPose(commands)) : null) {
+        try (var restore = OptimizationStage.VALUE >= 4 ? new GlBindings(needsSharedBuffer(commands)) : null) {
             // A single command has already passed the one-instance limits in admit().
             if (commands.size() == 1 && restore != null) {
                 try { drawCommands(commands); }
@@ -353,7 +357,7 @@ public final class GpuDispatcher {
         workingBytes = output + streamingPoseBytes;
         try {
             if (failed) throw new IllegalStateException("GPU was disabled earlier in this batch");
-            boolean shared = sharesPose(batch)
+            boolean shared = needsSharedBuffer(batch)
                     && sharedPoses.upload(batch, Math.min(meshBudget() - bytes(), meshBudget() / 16 - sharedPoses.bytes()), staging);
             if (shared) {
                 if (sharedPoses.uploadedBytes() > 0) recordPoseUpload(sharedPoses.uploadedBytes());
