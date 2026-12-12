@@ -1,6 +1,6 @@
 """Sequential isolated A/B runs. Exact raw capture, jar identity, and acceptance evidence."""
 import argparse, hashlib, json, os, pathlib, statistics, subprocess, sys, time
-from low_metrics import metrics
+from low_metrics import lows_pass, metrics
 
 project=pathlib.Path(__file__).resolve().parents[1]
 def alive(pid):
@@ -78,7 +78,7 @@ def acceptance(rows):
             a,b=(pair[v]['metrics'] for v in ('alpha.2','alpha.3'))
             pairs.append({k:(b[k]/a[k]-1)*100 for k in ('averageFps','low1Fps','low01Fps')} | {k+'Ms':(b['frameTimeMs'][k]/a['frameTimeMs'][k]-1)*100 for k in ('p95','p99')})
         median={k:statistics.median(p[k] for p in pairs) for k in pairs[0]}
-        passed=median['low01Fps']>=-5 and median['averageFps']>=-5 and median['p95Ms']<=5 and median['p99Ms']<=5
+        passed=lows_pass(median['low1Fps'], median['low01Fps']) and median['p95Ms']<=5 and median['p99Ms']<=5
         if scenario=='fixed' and count in (4,12): passed &= median['low1Fps']>=10
         groups.append({'scenario':scenario,'dragonPlayers':count,'medianPairedChangePercent':median,'pass':passed})
     return {'complete':True,'pass':all(g['pass'] for g in groups),'groups':groups}
@@ -123,4 +123,5 @@ def main():
     result=acceptance(rows); result['formal']=a.warm==60 and a.sample==300 and a.repeats==3
     result['settings']={'width':1280,'height':720,'viewDistance':6,'vsync':False,'fpsUncapped':True,'shader':'ComplementaryReimagined_r5.9'}
     (a.output/'summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8'); print(json.dumps(result),flush=True)
+    if result['complete'] and not result['pass']: sys.exit(1)
 if __name__=='__main__': main()

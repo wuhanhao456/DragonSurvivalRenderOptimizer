@@ -2,6 +2,7 @@ package top.wu949.dsbr.optimizer.validation;
 
 import by.dragonsurvivalteam.dragonsurvival.common.capability.*;
 import by.dragonsurvivalteam.dragonsurvival.network.syncing.SyncComplete;
+import by.dragonsurvivalteam.dragonsurvival.registry.attachments.ClawInventoryData;
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.DragonSpecies;
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.body.DragonBody;
 import com.mojang.authlib.GameProfile;
@@ -42,6 +43,7 @@ public final class MultiDragonProbe {
     private static final long WARM = Long.getLong("beloongrender.warm", 5L) * 1_000_000_000L, SAMPLE = Long.getLong("beloongrender.sample", 15L) * 1_000_000_000L;
     private static final int REPEATS = Integer.getInteger("beloongrender.repeats", 2);
     private static final String SCENARIO = System.getProperty("beloongrender.scenario", "fixed");
+    private static final boolean BODY_ONLY = SCENARIO.equals("bodyOnly");
     private static int appearanceStep = -1;
     private static String worldName = "multi-render-validation";
     private static int worldAttempts;
@@ -94,7 +96,8 @@ public final class MultiDragonProbe {
                     var body = player.registryAccess().registryOrThrow(DragonBody.REGISTRY).getHolderOrThrow(ResourceKey.create(DragonBody.REGISTRY, ResourceLocation.parse("dragonsurvival:east")));
                     h.setSpecies(player, species); h.setBody(player, body); h.setDesiredGrowth(player, 40); h.setGrowth(player, 40); h.isGrowthStopped = true; h.refreshSkinPresetForSpecies(species, body);
                     h.getCurrentSkinPreset().setAllStagesToUseDefaultSkin(false); h.getSkinData().blankSkin = false; h.recompileCurrentSkin();
-                    player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
+                    player.setItemSlot(EquipmentSlot.CHEST, BODY_ONLY ? ItemStack.EMPTY : new ItemStack(Items.LEATHER_CHESTPLATE));
+                    if (BODY_ONLY) ClawInventoryData.getData(player).shouldRenderClaws = false;
                     SyncComplete.handleDragonSync(player, false);
                     PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new SyncComplete(player.getId(), h.serializeNBT(player.registryAccess())));
                     player.serverLevel().getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, server); player.serverLevel().setDayTime(6000);
@@ -150,12 +153,14 @@ public final class MultiDragonProbe {
             DragonStateProvider.getData(actor).deserializeNBT(actor.registryAccess(), template.copy());
             actor.getAttribute(Attributes.SCALE).setBaseValue(mc.player.getScale());
             actor.refreshDimensions();
-            actor.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
+            actor.setItemSlot(EquipmentSlot.CHEST, BODY_ONLY ? ItemStack.EMPTY : new ItemStack(Items.LEATHER_CHESTPLATE));
             actors.add(actor); mc.level.addEntity(actor);
         }
         for (int i = 0; i < actors.size(); i++) {
             var actor = actors.get(i); actor.moveTo(i == 0 ? x : x - 2.6 + (i - 1) % 4 * 1.75, y, i == 0 ? z : z - 2 - (i - 1) / 4 * 2, 0, 0);
             actor.setNoGravity(true); actor.setDeltaMovement(0, 0, 0);
+            // Even with no equipment DS renders its armor layer when claw rendering is enabled.
+            if (BODY_ONLY) ClawInventoryData.getData(actor).shouldRenderClaws = false;
             DragonStateProvider.getData(actor).recompileCurrentSkin();
         }
     }
@@ -164,13 +169,15 @@ public final class MultiDragonProbe {
         ProbeFrames.save(mc.gameDirectory.toPath().resolve(rawFile));
         var stats = Diagnostics.INSTANCE.snapshot(); var totals = (Map<?, ?>)stats.get("totals");
         if (mode() != OptimizerConfig.Mode.VANILLA && counter(totals, "READBACK") != 0) throw new IllegalStateException("Readback during normal rendering");
-        if (SCENARIO.equals("fixed") && counter(totals, "GENERATED") != 0) throw new IllegalStateException("Steady scene kept generating textures");
+        if ((SCENARIO.equals("fixed") || BODY_ONLY) && counter(totals, "GENERATED") != 0) throw new IllegalStateException("Steady scene kept generating textures");
         if (!((Map<?, ?>)stats.get("fallbacks")).isEmpty()) throw new IllegalStateException("Fallback during benchmark: " + stats.get("fallbacks"));
         if (mode() == OptimizerConfig.Mode.GPU && (!GpuDispatcher.enabled() || !totals.containsKey("GPU_PASS"))) throw new IllegalStateException("GPU did not run");
         if (mode() == OptimizerConfig.Mode.GPU) {
             var phases = (Map<?, ?>)stats.get("attribution"); var entity = (Map<?, ?>)phases.get("entity");
             double passesPerFrame = entity == null ? 0 : ((Number)entity.get("GPU_PASS")).doubleValue() / ((Number)stats.get("frameSamples")).doubleValue();
-            if (!SCENARIO.startsWith("flight") && passesPerFrame < COUNTS[countIndex] * 1.8) throw new IllegalStateException("Some dragons were not drawn: GPU entity passes/frame=" + passesPerFrame);
+            if (BODY_ONLY && (passesPerFrame != COUNTS[countIndex] || actors.stream().anyMatch(a -> ClawInventoryData.getData(a).shouldRenderClaws || !a.getItemBySlot(EquipmentSlot.CHEST).isEmpty())))
+                throw new IllegalStateException("Expected one body-only entity pass per dragon, got " + passesPerFrame);
+            if (!BODY_ONLY && !SCENARIO.startsWith("flight") && passesPerFrame < COUNTS[countIndex] * 1.8) throw new IllegalStateException("Some dragons were not drawn: GPU entity passes/frame=" + passesPerFrame);
         }
         var row = new LinkedHashMap<String, Object>();
         row.put("mode", mode().name()); row.put("dragonPlayers", COUNTS[countIndex]); row.put("repetition", repeat + 1);
@@ -180,7 +187,9 @@ public final class MultiDragonProbe {
         row.put("vsync", mc.options.enableVsync().get());
         row.put("windowFpsLimit", mc.getWindow().getFramerateLimit());
         row.put("effectiveFpsLimit", ((top.wu949.dsbr.optimizer.validation.mixin.MinecraftFrameLimitAccess)(Object)mc).dsbr$getEffectiveFramerateLimit());
-        row.put("swapInterval", org.lwjgl.opengl.WGLEXTSwapControl.wglGetSwapIntervalEXT());
+        // WGL is Windows-only. Leave this measurement absent on Linux, never assume an interval of zero.
+        if (org.lwjgl.system.Platform.get() == org.lwjgl.system.Platform.WINDOWS)
+            row.put("swapInterval", org.lwjgl.opengl.WGLEXTSwapControl.wglGetSwapIntervalEXT());
         if (Boolean.getBoolean("beloongrender.shaders")) {
             var iris = Class.forName("net.irisshaders.iris.Iris");
             Object shader = iris.getMethod("getCurrentPackName").invoke(null);

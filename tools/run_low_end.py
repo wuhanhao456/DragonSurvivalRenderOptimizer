@@ -1,6 +1,6 @@
 """One bounded off/on paired suite using the same final client and frozen resources."""
 import argparse,hashlib,json,pathlib,subprocess,sys,time
-from low_metrics import metrics
+from low_metrics import lows_pass, metrics
 from run_low_suite import alive
 from artifact_name import artifact_name
 PROJECT=pathlib.Path(__file__).resolve().parents[1]
@@ -45,7 +45,7 @@ def run(a,shader):
   b=before['metrics'];c=after['metrics']
   change=lambda x,y:(x/y-1)*100
   pair={'scene':scene,'shader':shader,'averageFpsChangePercent':change(c['averageFps'],b['averageFps']),'low1ChangePercent':change(c['low1Fps'],b['low1Fps']),'low01ChangePercent':change(c['low01Fps'],b['low01Fps']),'p95ChangePercent':change(c['frameTimeMs']['p95'],b['frameTimeMs']['p95'])}
-  pair['pass']=pair['averageFpsChangePercent']>=-5 and pair['low1ChangePercent']>=-5;comparisons.append(pair)
+  pair['pass']=lows_pass(pair['low1ChangePercent'], pair['low01ChangePercent']);comparisons.append(pair)
  write(a.output/('shader.json' if shader else 'plain.json'),{'rows':rows,'comparisons':comparisons,'launch':launch,'result':result})
  stop=time.time()+120
  while alive(launch['pid']) and time.time()<stop:time.sleep(1)
@@ -59,3 +59,5 @@ if __name__=='__main__':
   assert selected.count(scene+'-off')==selected.count(scene+'-on')==1, 'Each selected scene requires one off/on pair'
  results=[]
  for shader in a.shaders.split(','):results.append(run(a,shader=='shader'));write(a.output/'suite.json',{'complete':len(results)==2 and a.scenes==SCENES,'targeted':a.scenes!=SCENES,'repetitions':1,'warmupSeconds':15,'sampleSeconds':60,'results':results,'pass':all(c['pass'] for r in results for c in r['comparisons'])})
+
+ if not all(c['pass'] for r in results for c in r['comparisons']): sys.exit(1)

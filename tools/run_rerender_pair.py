@@ -3,7 +3,7 @@
 Optional --verify adds one stage-5 run that still traverses reused re-renders and counts byte mismatches against the reused bones and changes to GeckoLib's tracked bone matrices.
 """
 import argparse, hashlib, json, pathlib, subprocess, sys, time
-from low_metrics import metrics
+from low_metrics import lows_pass, metrics
 from run_low_suite import alive
 from artifact_name import artifact_name
 
@@ -62,10 +62,11 @@ def compare(base, cand):
         pair = {'scene': b['scene'], 'shader': base['shader'],
                 'averageFps': [b['metrics']['averageFps'], c['metrics']['averageFps']], 'averageFpsChangePercent': change(c['metrics']['averageFps'], b['metrics']['averageFps']),
                 'low1Fps': [b['metrics']['low1Fps'], c['metrics']['low1Fps']], 'low1ChangePercent': change(c['metrics']['low1Fps'], b['metrics']['low1Fps']),
+                'low01Fps': [b['metrics']['low01Fps'], c['metrics']['low01Fps']], 'low01ChangePercent': change(c['metrics']['low01Fps'], b['metrics']['low01Fps']),
                 'poseCaptureMsPerFrame': [b['perFrameMs']['GPU_POSE_CAPTURE'], c['perFrameMs']['GPU_POSE_CAPTURE']],
                 'frameCpuMsPerFrame': [b['perFrameMs']['FRAME_CPU'], c['perFrameMs']['FRAME_CPU']],
                 'candidateReused': c['reused'], 'candidateMissed': c['missed'], 'baselineReused': b['reused']}
-        pair['pass'] = pair['averageFpsChangePercent'] >= -5 and pair['low1ChangePercent'] >= -5 and b['reused'] == 0
+        pair['pass'] = lows_pass(pair['low1ChangePercent'], pair['low01ChangePercent']) and b['reused'] == 0
         out.append(pair)
     return out
 
@@ -94,3 +95,4 @@ if __name__ == '__main__':
         write(a.output / 'suite.json', suite); print(json.dumps({'event': 'compared', 'shader': name, 'comparisons': compare(base, cand)}), flush=True)
     suite['pass'] = all(c['pass'] for c in suite['comparisons']) and suite.get('verify', {}).get('pass', True)
     write(a.output / 'suite.json', suite); print(json.dumps({'event': 'done', 'pass': suite['pass']}), flush=True)
+    if not suite['pass']: sys.exit(1)

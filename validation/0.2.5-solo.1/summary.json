@@ -1,0 +1,2080 @@
+{
+  "baseCommit": "b124aafdac8350bb537de544a35cf007164a0146",
+  "baseSha256": "0ec179786ab24eadda82149014a7c4eeccac5f0034e45dbeb0adf6de2de481e7",
+  "candidateSha256": "c9c81fb78ddea8ed8a0df8bc3f9d6501abfbb0c474355a160f620db3c5b6e808",
+  "environment": "Linux, Mesa llvmpipe (software), MC 1.21.1, NeoForge 21.1.248, Dragon Survival 2.0.78, GeckoLib 4.9.6, no Iris, in-game skin editor, third-person",
+  "purpose": "Functional tests. Do not extrapolate software renderer timing to GPU hardware.",
+  "javaTests": {
+    "base": {
+      "tests": 52,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "solo": {
+      "tests": 57,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "runs": {
+    "base/default-gpu": {
+      "passAll": true,
+      "driverSha256": "32be38280f3252770d6181ad590fdb6a6e09ca7d0970db8507eb80c30500b0ed",
+      "properties": {
+        "beloongrender.probe": "true",
+        "beloongrender.defaultModeOnly": "true"
+      },
+      "data": {
+        "default-gpu": {
+          "frames": 400,
+          "GPU_DRAW_CALLS": 680,
+          "GPU_PASS": 680,
+          "GPU_VERTEX_COUNT": 6168960,
+          "POSE_UPLOAD": 340,
+          "POSE_UPLOAD_BYTES": 13317120,
+          "RERENDER_POSE_REUSED": 340,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0
+        },
+        "inventory-gpu": {
+          "frames": 56,
+          "GPU_DRAW_CALLS": 112,
+          "GPU_PASS": 112,
+          "GPU_VERTEX_COUNT": 1016064,
+          "POSE_UPLOAD": 56,
+          "POSE_UPLOAD_BYTES": 2193408,
+          "RERENDER_POSE_REUSED": 56,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 112,
+          "poseBytesPerUpload": 39168.0
+        }
+      }
+    },
+    "solo/default-gpu": {
+      "passAll": true,
+      "driverSha256": "32be38280f3252770d6181ad590fdb6a6e09ca7d0970db8507eb80c30500b0ed",
+      "properties": {
+        "beloongrender.probe": "true",
+        "beloongrender.defaultModeOnly": "true"
+      },
+      "data": {
+        "default-gpu": {
+          "frames": 329,
+          "GPU_DRAW_CALLS": 512,
+          "GPU_PASS": 512,
+          "GPU_VERTEX_COUNT": 4644864,
+          "POSE_UPLOAD": 256,
+          "POSE_UPLOAD_BYTES": 5566464,
+          "RERENDER_POSE_REUSED": 256,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 256,
+          "GPU_VERTEX_REUSED": 256
+        },
+        "inventory-gpu": {
+          "frames": 80,
+          "GPU_DRAW_CALLS": 160,
+          "GPU_PASS": 160,
+          "GPU_VERTEX_COUNT": 1451520,
+          "POSE_UPLOAD": 80,
+          "POSE_UPLOAD_BYTES": 1739520,
+          "RERENDER_POSE_REUSED": 80,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 160,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 80,
+          "GPU_VERTEX_REUSED": 80
+        }
+      }
+    },
+    "base/multi": {
+      "passAll": true,
+      "driverSha256": "2d46d031d44518db3bb2e386b38ebb3acf6d2da9e7b6120f1970d40f9221984e",
+      "properties": {
+        "beloongrender.multiBenchmark": "true",
+        "beloongrender.defaultModeOnly": "false",
+        "beloongrender.counts": "1,12",
+        "beloongrender.warm": "5",
+        "beloongrender.sample": "10",
+        "beloongrender.repeats": "1",
+        "beloongrender.gpuOnly": "true"
+      },
+      "data": {
+        "1": {
+          "frames": 679,
+          "GPU_DRAW_CALLS": 1358,
+          "GPU_PASS": 1358,
+          "GPU_VERTEX_COUNT": 12319776,
+          "POSE_UPLOAD": 679,
+          "POSE_UPLOAD_BYTES": 26595072,
+          "RERENDER_POSE_REUSED": 679,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 678,
+            "capturedSeconds": 9.991586143000001,
+            "averageFps": 67.8570939885255,
+            "low1Fps": 36.82112245583336,
+            "low01Fps": 33.80305266579831,
+            "frameTimeMs": {
+              "p50": 13.731632,
+              "p95": 20.534365,
+              "p99": 24.802608,
+              "p999": 29.583127
+            },
+            "longFramesAboveMs": {
+              "16.7": 170,
+              "33.3": 0,
+              "50": 0
+            },
+            "maximumFrameMs": 29.583127,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 4.539219036818852,
+          "captureCpuMsPerFrame": 0.15945275257731958,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 9991.586,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": []
+          }
+        },
+        "12": {
+          "frames": 221,
+          "GPU_DRAW_CALLS": 5304,
+          "GPU_PASS": 5304,
+          "GPU_VERTEX_COUNT": 48117888,
+          "POSE_UPLOAD": 2652,
+          "POSE_UPLOAD_BYTES": 103873536,
+          "RERENDER_POSE_REUSED": 2652,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0,
+          "drawsPerFrame": 24.0,
+          "vertexCountPerFrame": 217728.0,
+          "timingsSoftwareOnly": {
+            "samples": 220,
+            "capturedSeconds": 9.978286646,
+            "averageFps": 22.04787332785148,
+            "low1Fps": 13.051313077599728,
+            "low01Fps": 12.342516432980661,
+            "frameTimeMs": {
+              "p50": 44.018013,
+              "p95": 55.495007,
+              "p99": 73.075567,
+              "p999": 81.020755
+            },
+            "longFramesAboveMs": {
+              "16.7": 220,
+              "33.3": 220,
+              "50": 36
+            },
+            "maximumFrameMs": 81.020755,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 27.46713208597285,
+          "captureCpuMsPerFrame": 0.857825298642534,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 9978.287,
+            "longFrames": 36,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": [
+              {
+                "frame": 11,
+                "startMs": 464.681,
+                "durationMs": 53.522,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 27,
+                "startMs": 1180.822,
+                "durationMs": 51.374,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 40,
+                "startMs": 1765.529,
+                "durationMs": 55.495,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 41,
+                "startMs": 1821.024,
+                "durationMs": 55.293,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 42,
+                "startMs": 1876.316,
+                "durationMs": 54.609,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 44,
+                "startMs": 1979.798,
+                "durationMs": 52.114,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 76,
+                "startMs": 3335.149,
+                "durationMs": 52.185,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 78,
+                "startMs": 3431.428,
+                "durationMs": 60.256,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 79,
+                "startMs": 3491.684,
+                "durationMs": 68.767,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 80,
+                "startMs": 3560.452,
+                "durationMs": 64.888,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 81,
+                "startMs": 3625.34,
+                "durationMs": 62.476,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 83,
+                "startMs": 3735.474,
+                "durationMs": 75.766,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 90,
+                "startMs": 4098.437,
+                "durationMs": 54.78,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 99,
+                "startMs": 4488.482,
+                "durationMs": 51.781,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 110,
+                "startMs": 4956.38,
+                "durationMs": 56.562,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 111,
+                "startMs": 5012.942,
+                "durationMs": 51.639,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 112,
+                "startMs": 5064.58,
+                "durationMs": 55.029,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 113,
+                "startMs": 5119.609,
+                "durationMs": 57.611,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 118,
+                "startMs": 5349.856,
+                "durationMs": 53.559,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 119,
+                "startMs": 5403.415,
+                "durationMs": 51.86,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 120,
+                "startMs": 5455.275,
+                "durationMs": 54.901,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 127,
+                "startMs": 5788.401,
+                "durationMs": 58.944,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 130,
+                "startMs": 5935.559,
+                "durationMs": 68.328,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 131,
+                "startMs": 6003.887,
+                "durationMs": 54.773,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 132,
+                "startMs": 6058.66,
+                "durationMs": 73.076,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 133,
+                "startMs": 6131.736,
+                "durationMs": 81.021,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 134,
+                "startMs": 6212.756,
+                "durationMs": 51.424,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 136,
+                "startMs": 6309.742,
+                "durationMs": 52.938,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 138,
+                "startMs": 6405.948,
+                "durationMs": 50.795,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 153,
+                "startMs": 7052.087,
+                "durationMs": 53.804,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 165,
+                "startMs": 7579.246,
+                "durationMs": 52.23,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 170,
+                "startMs": 7805.737,
+                "durationMs": 51.264,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 186,
+                "startMs": 8503.057,
+                "durationMs": 52.204,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 192,
+                "startMs": 8770.056,
+                "durationMs": 51.048,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 202,
+                "startMs": 9200.477,
+                "durationMs": 50.928,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 208,
+                "startMs": 9455.268,
+                "durationMs": 52.209,
+                "gcMs": 0,
+                "gc": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    "solo/multi": {
+      "passAll": true,
+      "driverSha256": "2d46d031d44518db3bb2e386b38ebb3acf6d2da9e7b6120f1970d40f9221984e",
+      "properties": {
+        "beloongrender.multiBenchmark": "true",
+        "beloongrender.defaultModeOnly": "false",
+        "beloongrender.counts": "1,12",
+        "beloongrender.warm": "5",
+        "beloongrender.sample": "10",
+        "beloongrender.repeats": "1",
+        "beloongrender.gpuOnly": "true"
+      },
+      "data": {
+        "1": {
+          "frames": 674,
+          "GPU_DRAW_CALLS": 1348,
+          "GPU_PASS": 1348,
+          "GPU_VERTEX_COUNT": 12229056,
+          "POSE_UPLOAD": 674,
+          "POSE_UPLOAD_BYTES": 14655456,
+          "RERENDER_POSE_REUSED": 674,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 674,
+          "GPU_VERTEX_REUSED": 674,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 673,
+            "capturedSeconds": 9.997722045,
+            "averageFps": 67.31533413019586,
+            "low1Fps": 18.908303643942638,
+            "low01Fps": 10.538911674835623,
+            "frameTimeMs": {
+              "p50": 13.438341,
+              "p95": 21.03166,
+              "p99": 37.476665,
+              "p999": 94.886458
+            },
+            "longFramesAboveMs": {
+              "16.7": 118,
+              "33.3": 12,
+              "50": 3
+            },
+            "maximumFrameMs": 94.886458,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.7943231661721066,
+          "captureCpuMsPerFrame": 0.15789208456973294,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 9997.722,
+            "longFrames": 3,
+            "longFramesWithGc": 2,
+            "gcEvents": 3,
+            "gcByCollector": {
+              "G1 Concurrent GC / end of concurrent GC pause": {
+                "events": 2,
+                "totalMs": 36.0,
+                "maxMs": 35.0
+              },
+              "G1 Young Generation / end of minor GC": {
+                "events": 1,
+                "totalMs": 58.0,
+                "maxMs": 58.0
+              }
+            },
+            "frames": [
+              {
+                "frame": 424,
+                "startMs": 5964.815,
+                "durationMs": 94.886,
+                "gcMs": 58.0,
+                "gc": [
+                  {
+                    "collector": "G1 Young Generation",
+                    "action": "end of minor GC",
+                    "cause": "CodeCache GC Threshold",
+                    "startMs": 5974.0,
+                    "durationMs": 58.0
+                  }
+                ]
+              },
+              {
+                "frame": 441,
+                "startMs": 6421.486,
+                "durationMs": 58.104,
+                "gcMs": 35.0,
+                "gc": [
+                  {
+                    "collector": "G1 Concurrent GC",
+                    "action": "end of concurrent GC pause",
+                    "cause": "No GC",
+                    "startMs": 6441.0,
+                    "durationMs": 35.0
+                  }
+                ]
+              },
+              {
+                "frame": 446,
+                "startMs": 6583.546,
+                "durationMs": 50.46,
+                "gcMs": 0,
+                "gc": []
+              }
+            ]
+          }
+        },
+        "12": {
+          "frames": 252,
+          "GPU_DRAW_CALLS": 6048,
+          "GPU_PASS": 6048,
+          "GPU_VERTEX_COUNT": 54867456,
+          "POSE_UPLOAD": 3024,
+          "POSE_UPLOAD_BYTES": 65753856,
+          "RERENDER_POSE_REUSED": 3024,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 3024,
+          "GPU_VERTEX_REUSED": 3024,
+          "drawsPerFrame": 24.0,
+          "vertexCountPerFrame": 217728.0,
+          "timingsSoftwareOnly": {
+            "samples": 251,
+            "capturedSeconds": 10.027006363,
+            "averageFps": 25.03239660106317,
+            "low1Fps": 12.523650967033122,
+            "low01Fps": 10.452151831009525,
+            "frameTimeMs": {
+              "p50": 38.751469,
+              "p95": 50.504216,
+              "p99": 68.782963,
+              "p999": 95.674079
+            },
+            "longFramesAboveMs": {
+              "16.7": 251,
+              "33.3": 232,
+              "50": 14
+            },
+            "maximumFrameMs": 95.674079,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 22.50302690079365,
+          "captureCpuMsPerFrame": 1.1532585714285715,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10027.006,
+            "longFrames": 14,
+            "longFramesWithGc": 1,
+            "gcEvents": 1,
+            "gcByCollector": {
+              "G1 Young Generation / end of minor GC": {
+                "events": 1,
+                "totalMs": 51.0,
+                "maxMs": 51.0
+              }
+            },
+            "frames": [
+              {
+                "frame": 22,
+                "startMs": 924.462,
+                "durationMs": 53.702,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 24,
+                "startMs": 1021.843,
+                "durationMs": 54.685,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 52,
+                "startMs": 2153.207,
+                "durationMs": 50.504,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 53,
+                "startMs": 2203.711,
+                "durationMs": 68.783,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 54,
+                "startMs": 2272.494,
+                "durationMs": 60.806,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 61,
+                "startMs": 2573.726,
+                "durationMs": 50.149,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 102,
+                "startMs": 4156.197,
+                "durationMs": 51.747,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 104,
+                "startMs": 4241.744,
+                "durationMs": 75.09,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 105,
+                "startMs": 4316.834,
+                "durationMs": 54.535,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 115,
+                "startMs": 4723.804,
+                "durationMs": 52.6,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 117,
+                "startMs": 4817.312,
+                "durationMs": 54.128,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 120,
+                "startMs": 4949.28,
+                "durationMs": 53.013,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 165,
+                "startMs": 6674.504,
+                "durationMs": 51.14,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 247,
+                "startMs": 9816.954,
+                "durationMs": 95.674,
+                "gcMs": 51.0,
+                "gc": [
+                  {
+                    "collector": "G1 Young Generation",
+                    "action": "end of minor GC",
+                    "cause": "G1 Evacuation Pause",
+                    "startMs": 9847.0,
+                    "durationMs": 51.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "solo/multi-verify": {
+      "passAll": true,
+      "driverSha256": "2d46d031d44518db3bb2e386b38ebb3acf6d2da9e7b6120f1970d40f9221984e",
+      "properties": {
+        "beloongrender.multiBenchmark": "true",
+        "beloongrender.defaultModeOnly": "false",
+        "beloongrender.counts": "1,12",
+        "beloongrender.warm": "5",
+        "beloongrender.sample": "5",
+        "dsbr.verifyRerenderPoses": "true",
+        "beloongrender.repeats": "1",
+        "beloongrender.gpuOnly": "true"
+      },
+      "data": {
+        "1": {
+          "frames": 321,
+          "GPU_DRAW_CALLS": 642,
+          "GPU_PASS": 642,
+          "GPU_VERTEX_COUNT": 5824224,
+          "POSE_UPLOAD": 642,
+          "POSE_UPLOAD_BYTES": 13959648,
+          "RERENDER_POSE_REUSED": 321,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 642,
+          "GPU_VERTEX_REUSED": 0,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 320,
+            "capturedSeconds": 4.982137096000001,
+            "averageFps": 64.22946495328638,
+            "low1Fps": 39.05433329649534,
+            "low01Fps": 35.39449894450065,
+            "frameTimeMs": {
+              "p50": 15.183613,
+              "p95": 21.251664,
+              "p99": 24.305434,
+              "p999": 28.252978
+            },
+            "longFramesAboveMs": {
+              "16.7": 97,
+              "33.3": 0,
+              "50": 0
+            },
+            "maximumFrameMs": 28.252978,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 4.615475364485981,
+          "captureCpuMsPerFrame": 0.24509390342679127,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 4982.137,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": []
+          },
+          "RERENDER_POSE_VERIFIED": 321,
+          "RERENDER_POSE_MISMATCH": 0,
+          "RERENDER_TRACKED_VERIFIED": 642,
+          "RERENDER_TRACKED_MISMATCH": 0
+        },
+        "12": {
+          "frames": 102,
+          "GPU_DRAW_CALLS": 2448,
+          "GPU_PASS": 2448,
+          "GPU_VERTEX_COUNT": 22208256,
+          "POSE_UPLOAD": 2448,
+          "POSE_UPLOAD_BYTES": 53229312,
+          "RERENDER_POSE_REUSED": 1224,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 2448,
+          "GPU_VERTEX_REUSED": 0,
+          "drawsPerFrame": 24.0,
+          "vertexCountPerFrame": 217728.0,
+          "timingsSoftwareOnly": {
+            "samples": 101,
+            "capturedSeconds": 4.993116372,
+            "averageFps": 20.22784819644496,
+            "low1Fps": 8.503755936796225,
+            "low01Fps": 7.9554459387034795,
+            "frameTimeMs": {
+              "p50": 45.644706,
+              "p95": 78.701659,
+              "p99": 109.490137,
+              "p999": 125.700056
+            },
+            "longFramesAboveMs": {
+              "16.7": 101,
+              "33.3": 101,
+              "50": 28
+            },
+            "maximumFrameMs": 125.700056,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 28.13346438235294,
+          "captureCpuMsPerFrame": 2.07177231372549,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 4993.116,
+            "longFrames": 28,
+            "longFramesWithGc": 4,
+            "gcEvents": 3,
+            "gcByCollector": {
+              "G1 Concurrent GC / end of concurrent GC pause": {
+                "events": 2,
+                "totalMs": 28.0,
+                "maxMs": 28.0
+              },
+              "G1 Young Generation / end of minor GC": {
+                "events": 1,
+                "totalMs": 47.0,
+                "maxMs": 47.0
+              }
+            },
+            "frames": [
+              {
+                "frame": 1,
+                "startMs": 45.921,
+                "durationMs": 58.516,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 2,
+                "startMs": 104.437,
+                "durationMs": 54.244,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 5,
+                "startMs": 249.891,
+                "durationMs": 51.397,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 13,
+                "startMs": 594.294,
+                "durationMs": 50.366,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 19,
+                "startMs": 863.959,
+                "durationMs": 125.7,
+                "gcMs": 47.0,
+                "gc": [
+                  {
+                    "collector": "G1 Young Generation",
+                    "action": "end of minor GC",
+                    "cause": "CodeCache GC Threshold",
+                    "startMs": 889.0,
+                    "durationMs": 47.0
+                  }
+                ]
+              },
+              {
+                "frame": 20,
+                "startMs": 989.659,
+                "durationMs": 70.976,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 21,
+                "startMs": 1060.635,
+                "durationMs": 64.961,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 22,
+                "startMs": 1125.596,
+                "durationMs": 79.598,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 23,
+                "startMs": 1205.195,
+                "durationMs": 89.496,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 24,
+                "startMs": 1294.691,
+                "durationMs": 86.805,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 25,
+                "startMs": 1381.496,
+                "durationMs": 64.025,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 26,
+                "startMs": 1445.521,
+                "durationMs": 109.49,
+                "gcMs": 28.0,
+                "gc": [
+                  {
+                    "collector": "G1 Concurrent GC",
+                    "action": "end of concurrent GC pause",
+                    "cause": "No GC",
+                    "startMs": 1451.0,
+                    "durationMs": 28.0
+                  }
+                ]
+              },
+              {
+                "frame": 27,
+                "startMs": 1555.011,
+                "durationMs": 78.702,
+                "gcMs": 0.0,
+                "gc": [
+                  {
+                    "collector": "G1 Concurrent GC",
+                    "action": "end of concurrent GC pause",
+                    "cause": "No GC",
+                    "startMs": 1635.0,
+                    "durationMs": 0.0
+                  }
+                ]
+              },
+              {
+                "frame": 28,
+                "startMs": 1633.713,
+                "durationMs": 57.93,
+                "gcMs": 0.0,
+                "gc": [
+                  {
+                    "collector": "G1 Concurrent GC",
+                    "action": "end of concurrent GC pause",
+                    "cause": "No GC",
+                    "startMs": 1635.0,
+                    "durationMs": 0.0
+                  }
+                ]
+              },
+              {
+                "frame": 33,
+                "startMs": 1858.018,
+                "durationMs": 54.479,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 35,
+                "startMs": 1962.471,
+                "durationMs": 53.483,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 39,
+                "startMs": 2156.996,
+                "durationMs": 55.699,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 42,
+                "startMs": 2304.733,
+                "durationMs": 56.801,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 49,
+                "startMs": 2626.474,
+                "durationMs": 52.9,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 50,
+                "startMs": 2679.374,
+                "durationMs": 58.976,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 51,
+                "startMs": 2738.35,
+                "durationMs": 56.308,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 60,
+                "startMs": 3142.006,
+                "durationMs": 54.46,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 66,
+                "startMs": 3400.63,
+                "durationMs": 52.87,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 68,
+                "startMs": 3497.506,
+                "durationMs": 56.548,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 85,
+                "startMs": 4248.816,
+                "durationMs": 62.092,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 86,
+                "startMs": 4310.907,
+                "durationMs": 50.596,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 92,
+                "startMs": 4578.541,
+                "durationMs": 51.736,
+                "gcMs": 0,
+                "gc": []
+              },
+              {
+                "frame": 93,
+                "startMs": 4630.277,
+                "durationMs": 52.783,
+                "gcMs": 0,
+                "gc": []
+              }
+            ]
+          },
+          "RERENDER_POSE_VERIFIED": 1224,
+          "RERENDER_POSE_MISMATCH": 0,
+          "RERENDER_TRACKED_VERIFIED": 2448,
+          "RERENDER_TRACKED_MISMATCH": 0
+        }
+      }
+    },
+    "solo/multi-repeat": {
+      "passAll": true,
+      "driverSha256": "2d46d031d44518db3bb2e386b38ebb3acf6d2da9e7b6120f1970d40f9221984e",
+      "properties": {
+        "beloongrender.multiBenchmark": "true",
+        "beloongrender.defaultModeOnly": "false",
+        "beloongrender.counts": "1",
+        "beloongrender.warm": "5",
+        "beloongrender.sample": "10",
+        "beloongrender.repeats": "3",
+        "beloongrender.gpuOnly": "true"
+      },
+      "data": {
+        "1-r1": {
+          "frames": 669,
+          "GPU_DRAW_CALLS": 1338,
+          "GPU_PASS": 1338,
+          "GPU_VERTEX_COUNT": 12138336,
+          "POSE_UPLOAD": 669,
+          "POSE_UPLOAD_BYTES": 14546736,
+          "RERENDER_POSE_REUSED": 669,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 669,
+          "GPU_VERTEX_REUSED": 669,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 668,
+            "capturedSeconds": 10.011592422,
+            "averageFps": 66.7226522857744,
+            "low1Fps": 26.949141614593835,
+            "low01Fps": 23.427212342355066,
+            "frameTimeMs": {
+              "p50": 13.422649,
+              "p95": 22.121936,
+              "p99": 32.103175,
+              "p999": 42.685403
+            },
+            "longFramesAboveMs": {
+              "16.7": 184,
+              "33.3": 6,
+              "50": 0
+            },
+            "maximumFrameMs": 42.685403,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.6663664559043347,
+          "captureCpuMsPerFrame": 0.1787814200298954,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10011.592,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": []
+          }
+        },
+        "1-r2": {
+          "frames": 674,
+          "GPU_DRAW_CALLS": 1348,
+          "GPU_PASS": 1348,
+          "GPU_VERTEX_COUNT": 12229056,
+          "POSE_UPLOAD": 674,
+          "POSE_UPLOAD_BYTES": 14655456,
+          "RERENDER_POSE_REUSED": 674,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 674,
+          "GPU_VERTEX_REUSED": 674,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 673,
+            "capturedSeconds": 10.009236488,
+            "averageFps": 67.23789579823143,
+            "low1Fps": 21.105146515303932,
+            "low01Fps": 12.95958008057593,
+            "frameTimeMs": {
+              "p50": 13.649755,
+              "p95": 20.592641,
+              "p99": 36.274969,
+              "p999": 77.162994
+            },
+            "longFramesAboveMs": {
+              "16.7": 165,
+              "33.3": 7,
+              "50": 2
+            },
+            "maximumFrameMs": 77.162994,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.7147139925816024,
+          "captureCpuMsPerFrame": 0.1630150296735905,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10009.236,
+            "longFrames": 2,
+            "longFramesWithGc": 2,
+            "gcEvents": 3,
+            "gcByCollector": {
+              "G1 Concurrent GC / end of concurrent GC pause": {
+                "events": 2,
+                "totalMs": 48.0,
+                "maxMs": 48.0
+              },
+              "G1 Young Generation / end of minor GC": {
+                "events": 1,
+                "totalMs": 45.0,
+                "maxMs": 45.0
+              }
+            },
+            "frames": [
+              {
+                "frame": 410,
+                "startMs": 6037.571,
+                "durationMs": 59.969,
+                "gcMs": 45.0,
+                "gc": [
+                  {
+                    "collector": "G1 Young Generation",
+                    "action": "end of minor GC",
+                    "cause": "CodeCache GC Threshold",
+                    "startMs": 6049.0,
+                    "durationMs": 45.0
+                  }
+                ]
+              },
+              {
+                "frame": 428,
+                "startMs": 6498.694,
+                "durationMs": 77.163,
+                "gcMs": 48.0,
+                "gc": [
+                  {
+                    "collector": "G1 Concurrent GC",
+                    "action": "end of concurrent GC pause",
+                    "cause": "No GC",
+                    "startMs": 6503.0,
+                    "durationMs": 48.0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "1-r3": {
+          "frames": 714,
+          "GPU_DRAW_CALLS": 1428,
+          "GPU_PASS": 1428,
+          "GPU_VERTEX_COUNT": 12954816,
+          "POSE_UPLOAD": 714,
+          "POSE_UPLOAD_BYTES": 15525216,
+          "RERENDER_POSE_REUSED": 714,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 714,
+          "GPU_VERTEX_REUSED": 714,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 713,
+            "capturedSeconds": 10.010167558,
+            "averageFps": 71.22757894598672,
+            "low1Fps": 36.5542581799474,
+            "low01Fps": 32.65162401994518,
+            "frameTimeMs": {
+              "p50": 12.545827,
+              "p95": 20.548224,
+              "p99": 24.883697,
+              "p999": 30.626348
+            },
+            "longFramesAboveMs": {
+              "16.7": 132,
+              "33.3": 0,
+              "50": 0
+            },
+            "maximumFrameMs": 30.626348,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.7322100840336137,
+          "captureCpuMsPerFrame": 0.13923292156862743,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10010.168,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": []
+          }
+        }
+      }
+    },
+    "base/multi-repeat": {
+      "passAll": true,
+      "driverSha256": "2d46d031d44518db3bb2e386b38ebb3acf6d2da9e7b6120f1970d40f9221984e",
+      "properties": {
+        "beloongrender.multiBenchmark": "true",
+        "beloongrender.defaultModeOnly": "false",
+        "beloongrender.counts": "1",
+        "beloongrender.warm": "5",
+        "beloongrender.sample": "10",
+        "beloongrender.repeats": "3",
+        "beloongrender.gpuOnly": "true"
+      },
+      "data": {
+        "1-r1": {
+          "frames": 632,
+          "GPU_DRAW_CALLS": 1264,
+          "GPU_PASS": 1264,
+          "GPU_VERTEX_COUNT": 11467008,
+          "POSE_UPLOAD": 632,
+          "POSE_UPLOAD_BYTES": 24754176,
+          "RERENDER_POSE_REUSED": 632,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 631,
+            "capturedSeconds": 9.98305849,
+            "averageFps": 63.20708234175637,
+            "low1Fps": 31.681155922637767,
+            "low01Fps": 25.77312679368076,
+            "frameTimeMs": {
+              "p50": 15.21359,
+              "p95": 21.683714,
+              "p99": 26.613245,
+              "p999": 38.800104
+            },
+            "longFramesAboveMs": {
+              "16.7": 212,
+              "33.3": 3,
+              "50": 0
+            },
+            "maximumFrameMs": 38.800104,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 4.616376378164556,
+          "captureCpuMsPerFrame": 0.1654262674050633,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 9983.058,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": []
+          }
+        },
+        "1-r2": {
+          "frames": 672,
+          "GPU_DRAW_CALLS": 1344,
+          "GPU_PASS": 1344,
+          "GPU_VERTEX_COUNT": 12192768,
+          "POSE_UPLOAD": 672,
+          "POSE_UPLOAD_BYTES": 26320896,
+          "RERENDER_POSE_REUSED": 672,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 671,
+            "capturedSeconds": 10.002706296,
+            "averageFps": 67.0818456669399,
+            "low1Fps": 36.96803688079232,
+            "low01Fps": 34.34397579876189,
+            "frameTimeMs": {
+              "p50": 14.255739,
+              "p95": 20.630221,
+              "p99": 24.126751,
+              "p999": 29.117188
+            },
+            "longFramesAboveMs": {
+              "16.7": 153,
+              "33.3": 0,
+              "50": 0
+            },
+            "maximumFrameMs": 29.117188,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 4.729113236607143,
+          "captureCpuMsPerFrame": 0.13253670089285713,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10002.706,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": []
+          }
+        },
+        "1-r3": {
+          "frames": 696,
+          "GPU_DRAW_CALLS": 1392,
+          "GPU_PASS": 1392,
+          "GPU_VERTEX_COUNT": 12628224,
+          "POSE_UPLOAD": 696,
+          "POSE_UPLOAD_BYTES": 27260928,
+          "RERENDER_POSE_REUSED": 696,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 695,
+            "capturedSeconds": 10.000051282000001,
+            "averageFps": 69.49964359192774,
+            "low1Fps": 29.120447905103678,
+            "low01Fps": 27.02393753362791,
+            "frameTimeMs": {
+              "p50": 13.363165,
+              "p95": 19.828102,
+              "p99": 31.626362,
+              "p999": 37.00423
+            },
+            "longFramesAboveMs": {
+              "16.7": 105,
+              "33.3": 5,
+              "50": 0
+            },
+            "maximumFrameMs": 37.00423,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 4.5986134022988505,
+          "captureCpuMsPerFrame": 0.12084455316091955,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10000.051,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 1,
+            "gcByCollector": {
+              "G1 Young Generation / end of minor GC": {
+                "events": 1,
+                "totalMs": 10.0,
+                "maxMs": 10.0
+              }
+            },
+            "frames": []
+          }
+        }
+      }
+    },
+    "solo/multi-steady": {
+      "passAll": true,
+      "driverSha256": "fd3673579d54ff833bfbad9f491f2898e0f4108a8b32852c9aecec4d9bbba64d",
+      "properties": {
+        "beloongrender.multiBenchmark": "true",
+        "beloongrender.defaultModeOnly": "false",
+        "beloongrender.counts": "1",
+        "beloongrender.warm": "30",
+        "beloongrender.sample": "30",
+        "beloongrender.repeats": "1",
+        "beloongrender.gpuOnly": "true"
+      },
+      "data": {
+        "1": {
+          "frames": 2237,
+          "GPU_DRAW_CALLS": 4474,
+          "GPU_PASS": 4474,
+          "GPU_VERTEX_COUNT": 40588128,
+          "POSE_UPLOAD": 2237,
+          "POSE_UPLOAD_BYTES": 48641328,
+          "RERENDER_POSE_REUSED": 2237,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 2237,
+          "GPU_VERTEX_REUSED": 2237,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 2236,
+            "capturedSeconds": 30.002479823,
+            "averageFps": 74.52717286008722,
+            "low1Fps": 38.505615801311826,
+            "low01Fps": 27.300529884174683,
+            "frameTimeMs": {
+              "p50": 12.545985,
+              "p95": 17.988782,
+              "p99": 21.034246,
+              "p999": 35.219547
+            },
+            "longFramesAboveMs": {
+              "16.7": 194,
+              "33.3": 3,
+              "50": 0
+            },
+            "maximumFrameMs": 38.563025,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.665830863209656,
+          "captureCpuMsPerFrame": 0.11494640813589628,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 30002.48,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 1,
+            "gcByCollector": {
+              "G1 Young Generation / end of minor GC": {
+                "events": 1,
+                "totalMs": 6.0,
+                "maxMs": 6.0
+              }
+            },
+            "frames": []
+          }
+        }
+      }
+    },
+    "base/multi-steady": {
+      "passAll": true,
+      "driverSha256": "fd3673579d54ff833bfbad9f491f2898e0f4108a8b32852c9aecec4d9bbba64d",
+      "properties": {
+        "beloongrender.multiBenchmark": "true",
+        "beloongrender.defaultModeOnly": "false",
+        "beloongrender.counts": "1",
+        "beloongrender.warm": "30",
+        "beloongrender.sample": "30",
+        "beloongrender.repeats": "1",
+        "beloongrender.gpuOnly": "true"
+      },
+      "data": {
+        "1": {
+          "frames": 2215,
+          "GPU_DRAW_CALLS": 4430,
+          "GPU_PASS": 4430,
+          "GPU_VERTEX_COUNT": 40188960,
+          "POSE_UPLOAD": 2215,
+          "POSE_UPLOAD_BYTES": 86757120,
+          "RERENDER_POSE_REUSED": 2215,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0,
+          "drawsPerFrame": 2.0,
+          "vertexCountPerFrame": 18144.0,
+          "timingsSoftwareOnly": {
+            "samples": 2214,
+            "capturedSeconds": 29.998790138,
+            "averageFps": 73.80297638055366,
+            "low1Fps": 39.77136995682818,
+            "low01Fps": 27.30019399790857,
+            "frameTimeMs": {
+              "p50": 12.286551,
+              "p95": 18.256756,
+              "p99": 21.385205,
+              "p999": 33.250611
+            },
+            "longFramesAboveMs": {
+              "16.7": 295,
+              "33.3": 2,
+              "50": 0
+            },
+            "maximumFrameMs": 39.187354,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 4.432441171557563,
+          "captureCpuMsPerFrame": 0.11358607945823929,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 29998.79,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 1,
+            "gcByCollector": {
+              "G1 Young Generation / end of minor GC": {
+                "events": 1,
+                "totalMs": 5.0,
+                "maxMs": 5.0
+              }
+            },
+            "frames": []
+          }
+        }
+      }
+    },
+    "base/multi-bodyOnly": {
+      "passAll": true,
+      "driverSha256": "fb821db761ccf552a52be0b9cffe3525fb744364b942dc63047de07b44d65f5f",
+      "properties": {
+        "beloongrender.multiBenchmark": "true",
+        "beloongrender.defaultModeOnly": "false",
+        "beloongrender.counts": "1",
+        "beloongrender.warm": "5",
+        "beloongrender.sample": "10",
+        "beloongrender.repeats": "3",
+        "beloongrender.gpuOnly": "true",
+        "beloongrender.scenario": "bodyOnly"
+      },
+      "data": {
+        "1-r1": {
+          "frames": 756,
+          "GPU_DRAW_CALLS": 756,
+          "GPU_PASS": 756,
+          "GPU_VERTEX_COUNT": 6858432,
+          "POSE_UPLOAD": 756,
+          "POSE_UPLOAD_BYTES": 29611008,
+          "RERENDER_POSE_REUSED": 0,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0,
+          "drawsPerFrame": 1.0,
+          "vertexCountPerFrame": 9072.0,
+          "timingsSoftwareOnly": {
+            "samples": 755,
+            "capturedSeconds": 9.995296473,
+            "averageFps": 75.5355283397005,
+            "low1Fps": 43.43081435713929,
+            "low01Fps": 26.91714034777322,
+            "frameTimeMs": {
+              "p50": 12.455882,
+              "p95": 17.894774,
+              "p99": 20.116299,
+              "p999": 37.151049
+            },
+            "longFramesAboveMs": {
+              "16.7": 81,
+              "33.3": 1,
+              "50": 0
+            },
+            "maximumFrameMs": 37.151049,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.480575171957672,
+          "captureCpuMsPerFrame": 0.13803217328042328,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 9995.296,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": []
+          }
+        },
+        "1-r2": {
+          "frames": 790,
+          "GPU_DRAW_CALLS": 790,
+          "GPU_PASS": 790,
+          "GPU_VERTEX_COUNT": 7166880,
+          "POSE_UPLOAD": 790,
+          "POSE_UPLOAD_BYTES": 30942720,
+          "RERENDER_POSE_REUSED": 0,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0,
+          "drawsPerFrame": 1.0,
+          "vertexCountPerFrame": 9072.0,
+          "timingsSoftwareOnly": {
+            "samples": 789,
+            "capturedSeconds": 10.013141742,
+            "averageFps": 78.7964477413267,
+            "low1Fps": 33.76141926726976,
+            "low01Fps": 15.543326618823478,
+            "frameTimeMs": {
+              "p50": 11.726492,
+              "p95": 17.850532,
+              "p99": 21.280827,
+              "p999": 64.336292
+            },
+            "longFramesAboveMs": {
+              "16.7": 54,
+              "33.3": 2,
+              "50": 1
+            },
+            "maximumFrameMs": 64.336292,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.390572427848101,
+          "captureCpuMsPerFrame": 0.10376012911392404,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10013.142,
+            "longFrames": 1,
+            "longFramesWithGc": 1,
+            "gcEvents": 1,
+            "gcByCollector": {
+              "G1 Young Generation / end of minor GC": {
+                "events": 1,
+                "totalMs": 47.0,
+                "maxMs": 47.0
+              }
+            },
+            "frames": [
+              {
+                "frame": 168,
+                "startMs": 2197.501,
+                "durationMs": 64.336,
+                "gcMs": 47.0,
+                "gc": [
+                  {
+                    "collector": "G1 Young Generation",
+                    "action": "end of minor GC",
+                    "cause": "G1 Evacuation Pause",
+                    "startMs": 2204.0,
+                    "durationMs": 47.0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "1-r3": {
+          "frames": 779,
+          "GPU_DRAW_CALLS": 779,
+          "GPU_PASS": 779,
+          "GPU_VERTEX_COUNT": 7067088,
+          "POSE_UPLOAD": 779,
+          "POSE_UPLOAD_BYTES": 30511872,
+          "RERENDER_POSE_REUSED": 0,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 39168.0,
+          "drawsPerFrame": 1.0,
+          "vertexCountPerFrame": 9072.0,
+          "timingsSoftwareOnly": {
+            "samples": 778,
+            "capturedSeconds": 9.993923693000001,
+            "averageFps": 77.84730241085703,
+            "low1Fps": 23.890047275805518,
+            "low01Fps": 14.331194947072891,
+            "frameTimeMs": {
+              "p50": 11.866126,
+              "p95": 17.70856,
+              "p99": 28.052304,
+              "p999": 69.777852
+            },
+            "longFramesAboveMs": {
+              "16.7": 55,
+              "33.3": 6,
+              "50": 2
+            },
+            "maximumFrameMs": 69.777852,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.556669816431322,
+          "captureCpuMsPerFrame": 0.1080646919127086,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 9993.924,
+            "longFrames": 2,
+            "longFramesWithGc": 1,
+            "gcEvents": 2,
+            "gcByCollector": {
+              "G1 Concurrent GC / end of concurrent GC pause": {
+                "events": 2,
+                "totalMs": 41.0,
+                "maxMs": 40.0
+              }
+            },
+            "frames": [
+              {
+                "frame": 20,
+                "startMs": 436.799,
+                "durationMs": 57.335,
+                "gcMs": 40.0,
+                "gc": [
+                  {
+                    "collector": "G1 Concurrent GC",
+                    "action": "end of concurrent GC pause",
+                    "cause": "No GC",
+                    "startMs": 442.0,
+                    "durationMs": 40.0
+                  }
+                ]
+              },
+              {
+                "frame": 625,
+                "startMs": 8073.211,
+                "durationMs": 69.778,
+                "gcMs": 0,
+                "gc": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    "solo/multi-bodyOnly": {
+      "passAll": true,
+      "driverSha256": "fb821db761ccf552a52be0b9cffe3525fb744364b942dc63047de07b44d65f5f",
+      "properties": {
+        "beloongrender.multiBenchmark": "true",
+        "beloongrender.defaultModeOnly": "false",
+        "beloongrender.counts": "1",
+        "beloongrender.warm": "5",
+        "beloongrender.sample": "10",
+        "beloongrender.repeats": "3",
+        "beloongrender.gpuOnly": "true",
+        "beloongrender.scenario": "bodyOnly"
+      },
+      "data": {
+        "1-r1": {
+          "frames": 750,
+          "GPU_DRAW_CALLS": 750,
+          "GPU_PASS": 750,
+          "GPU_VERTEX_COUNT": 6804000,
+          "POSE_UPLOAD": 750,
+          "POSE_UPLOAD_BYTES": 16308000,
+          "RERENDER_POSE_REUSED": 0,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 750,
+          "GPU_VERTEX_REUSED": 0,
+          "drawsPerFrame": 1.0,
+          "vertexCountPerFrame": 9072.0,
+          "timingsSoftwareOnly": {
+            "samples": 749,
+            "capturedSeconds": 10.0118292,
+            "averageFps": 74.81150397571705,
+            "low1Fps": 38.003436992838196,
+            "low01Fps": 31.54062020277023,
+            "frameTimeMs": {
+              "p50": 12.627122,
+              "p95": 18.805994,
+              "p99": 22.327692,
+              "p999": 31.705147
+            },
+            "longFramesAboveMs": {
+              "16.7": 88,
+              "33.3": 0,
+              "50": 0
+            },
+            "maximumFrameMs": 31.705147,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.3345015386666663,
+          "captureCpuMsPerFrame": 0.15665474266666665,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10011.829,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": []
+          }
+        },
+        "1-r2": {
+          "frames": 782,
+          "GPU_DRAW_CALLS": 782,
+          "GPU_PASS": 782,
+          "GPU_VERTEX_COUNT": 7094304,
+          "POSE_UPLOAD": 782,
+          "POSE_UPLOAD_BYTES": 17003808,
+          "RERENDER_POSE_REUSED": 0,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 782,
+          "GPU_VERTEX_REUSED": 0,
+          "drawsPerFrame": 1.0,
+          "vertexCountPerFrame": 9072.0,
+          "timingsSoftwareOnly": {
+            "samples": 781,
+            "capturedSeconds": 10.005560492,
+            "averageFps": 78.05659669185478,
+            "low1Fps": 24.495041606512206,
+            "low01Fps": 11.426298966233023,
+            "frameTimeMs": {
+              "p50": 11.706177,
+              "p95": 17.922531,
+              "p99": 23.637122,
+              "p999": 87.517402
+            },
+            "longFramesAboveMs": {
+              "16.7": 56,
+              "33.3": 4,
+              "50": 2
+            },
+            "maximumFrameMs": 87.517402,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.2115507007672632,
+          "captureCpuMsPerFrame": 0.12733898081841433,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10005.56,
+            "longFrames": 2,
+            "longFramesWithGc": 2,
+            "gcEvents": 3,
+            "gcByCollector": {
+              "G1 Concurrent GC / end of concurrent GC pause": {
+                "events": 2,
+                "totalMs": 43.0,
+                "maxMs": 43.0
+              },
+              "G1 Young Generation / end of minor GC": {
+                "events": 1,
+                "totalMs": 51.0,
+                "maxMs": 51.0
+              }
+            },
+            "frames": [
+              {
+                "frame": 509,
+                "startMs": 6452.396,
+                "durationMs": 87.517,
+                "gcMs": 51.0,
+                "gc": [
+                  {
+                    "collector": "G1 Young Generation",
+                    "action": "end of minor GC",
+                    "cause": "CodeCache GC Threshold",
+                    "startMs": 6456.0,
+                    "durationMs": 51.0
+                  }
+                ]
+              },
+              {
+                "frame": 529,
+                "startMs": 6880.459,
+                "durationMs": 63.602,
+                "gcMs": 43.0,
+                "gc": [
+                  {
+                    "collector": "G1 Concurrent GC",
+                    "action": "end of concurrent GC pause",
+                    "cause": "No GC",
+                    "startMs": 6891.0,
+                    "durationMs": 43.0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "1-r3": {
+          "frames": 808,
+          "GPU_DRAW_CALLS": 808,
+          "GPU_PASS": 808,
+          "GPU_VERTEX_COUNT": 7330176,
+          "POSE_UPLOAD": 808,
+          "POSE_UPLOAD_BYTES": 17569152,
+          "RERENDER_POSE_REUSED": 0,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 808,
+          "GPU_VERTEX_REUSED": 0,
+          "drawsPerFrame": 1.0,
+          "vertexCountPerFrame": 9072.0,
+          "timingsSoftwareOnly": {
+            "samples": 807,
+            "capturedSeconds": 10.004963089999999,
+            "averageFps": 80.65996773207486,
+            "low1Fps": 37.80632940712782,
+            "low01Fps": 24.60820719637982,
+            "frameTimeMs": {
+              "p50": 11.608645,
+              "p95": 16.636357,
+              "p99": 21.701007,
+              "p999": 40.636849
+            },
+            "longFramesAboveMs": {
+              "16.7": 40,
+              "33.3": 1,
+              "50": 0
+            },
+            "maximumFrameMs": 40.636849,
+            "definition": "1000 / mean slowest ceil(samples * fraction) frame times in ms"
+          },
+          "batchCpuMsPerFrame": 3.235237139851485,
+          "captureCpuMsPerFrame": 0.10698996658415842,
+          "gcOverlap": {
+            "thresholdMs": 50,
+            "capturedMs": 10004.963,
+            "longFrames": 0,
+            "longFramesWithGc": 0,
+            "gcEvents": 0,
+            "gcByCollector": {},
+            "frames": []
+          }
+        }
+      }
+    },
+    "solo/runtime": {
+      "passAll": true,
+      "driverSha256": "32be38280f3252770d6181ad590fdb6a6e09ca7d0970db8507eb80c30500b0ed",
+      "properties": {
+        "beloongrender.probe": "true",
+        "beloongrender.defaultModeOnly": "false"
+      },
+      "data": {
+        "baseline-gpu-cache": {
+          "frames": 638,
+          "GPU_DRAW_CALLS": 128,
+          "GPU_PASS": 128,
+          "GPU_VERTEX_COUNT": 1161216,
+          "POSE_UPLOAD": 64,
+          "POSE_UPLOAD_BYTES": 1391616,
+          "RERENDER_POSE_REUSED": 64,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 64,
+          "GPU_VERTEX_REUSED": 64
+        },
+        "changed-skin": {
+          "frames": 75,
+          "GPU_DRAW_CALLS": 225,
+          "GPU_PASS": 225,
+          "GPU_VERTEX_COUNT": 2041200,
+          "POSE_UPLOAD": 75,
+          "POSE_UPLOAD_BYTES": 1630800,
+          "RERENDER_POSE_REUSED": 150,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 75,
+          "GPU_VERTEX_REUSED": 150
+        },
+        "changed-armor": {
+          "frames": 78,
+          "GPU_DRAW_CALLS": 234,
+          "GPU_PASS": 234,
+          "GPU_VERTEX_COUNT": 2122848,
+          "POSE_UPLOAD": 78,
+          "POSE_UPLOAD_BYTES": 1696032,
+          "RERENDER_POSE_REUSED": 156,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 78,
+          "GPU_VERTEX_REUSED": 156
+        },
+        "gpu-mode": {
+          "frames": 493,
+          "GPU_DRAW_CALLS": 1402,
+          "GPU_PASS": 1402,
+          "GPU_VERTEX_COUNT": 12718944,
+          "POSE_UPLOAD": 493,
+          "POSE_UPLOAD_BYTES": 10719792,
+          "RERENDER_POSE_REUSED": 909,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 493,
+          "GPU_VERTEX_REUSED": 909
+        },
+        "after-reload": {
+          "frames": 609,
+          "GPU_DRAW_CALLS": 1744,
+          "GPU_PASS": 1744,
+          "GPU_VERTEX_COUNT": 15821568,
+          "POSE_UPLOAD": 607,
+          "POSE_UPLOAD_BYTES": 13198608,
+          "RERENDER_POSE_REUSED": 1137,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 0,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 607,
+          "GPU_VERTEX_REUSED": 1137
+        },
+        "inventory-gpu": {
+          "frames": 32,
+          "GPU_DRAW_CALLS": 96,
+          "GPU_PASS": 96,
+          "GPU_VERTEX_COUNT": 870912,
+          "POSE_UPLOAD": 32,
+          "POSE_UPLOAD_BYTES": 695808,
+          "RERENDER_POSE_REUSED": 64,
+          "RERENDER_POSE_MISS": 0,
+          "GUI_CPU_PASS": 96,
+          "poseBytesPerUpload": 21744.0,
+          "GPU_COMPUTE_DISPATCH": 32,
+          "GPU_VERTEX_REUSED": 64
+        }
+      }
+    }
+  },
+  "windows": "Existing 0.2.4 and 0.2.5 only. These frame intervals do not include the new candidate.",
+  "failedSetupChecks": {
+    "base": {
+      "expectedPasses": 1,
+      "observedPasses": 2,
+      "reason": "The initial scenario only removed the chestplate. DS still rendered a second pass with claws enabled. Excluded from body-only timings.",
+      "driverSha256": "fd3673579d54ff833bfbad9f491f2898e0f4108a8b32852c9aecec4d9bbba64d"
+    },
+    "solo": {
+      "expectedPasses": 1,
+      "observedPasses": 2,
+      "reason": "The initial scenario only removed the chestplate. DS still rendered a second pass with claws enabled. Excluded from body-only timings.",
+      "driverSha256": "fd3673579d54ff833bfbad9f491f2898e0f4108a8b32852c9aecec4d9bbba64d"
+    }
+  }
+}

@@ -20,6 +20,10 @@ public final class SharedPoseBuffer implements AutoCloseable {
     private static final int INSTANCE_BYTES = 16;
     private static final int OVERRIDE_MATERIAL = 1 << 31;
     private int buffer, instanceBuffer, capacity, instanceBytes, used;
+    // Two 151-bone snapshots (entity + shadow) fit in 64 KiB. Grow at frame boundaries
+    // only: reallocating midway would invalidate the offsets of already shared poses.
+    private static final int INITIAL_BYTES = 64 * 1024;
+    private int targetBytes = INITIAL_BYTES;
     private int uploadedBytes, reusedInstances;
     private Object epoch;
     private boolean failedThisFrame;
@@ -36,13 +40,16 @@ public final class SharedPoseBuffer implements AutoCloseable {
         int descriptors = Math.multiplyExact(batch.size(), INSTANCE_BYTES);
         long matrixBudget = headroom + bytes() - descriptors - Math.max(0, descriptors - staging.bytes());
         if (descriptors == 0 || matrixBudget <= 0) return false;
-        int limit = epoch == null ? (int)Math.min(MAX_BYTES, matrixBudget) : capacity;
         long missing = 0;
         for (var instance : batch) {
             var pose = instance.pose();
             if (epoch == null || pose.uploadEpoch != epoch) missing += pose.data.capacity();
         }
-        if (limit > matrixBudget || missing > (long)limit - used) return false;
+        long required = used + missing;
+        if (required > MAX_BYTES || required > matrixBudget) return false;
+        while (targetBytes < required) targetBytes *= 2;
+        int limit = epoch == null ? (int)Math.min(targetBytes, matrixBudget) : capacity;
+        if (limit > matrixBudget || required > limit) return false;
 
         // Orphan once when this frame first needs storage. Every map after that is disjoint from
         // earlier dispatches, so an unsynchronized write does not wait on GPU reads.
@@ -114,6 +121,7 @@ public final class SharedPoseBuffer implements AutoCloseable {
         if (buffer != 0) GL15.glDeleteBuffers(buffer);
         if (instanceBuffer != 0) GL15.glDeleteBuffers(instanceBuffer);
         buffer = instanceBuffer = capacity = instanceBytes = 0;
+        targetBytes = INITIAL_BYTES;
         finishFrame();
     }
 }

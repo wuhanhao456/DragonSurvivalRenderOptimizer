@@ -94,6 +94,49 @@ class CpuGeometryTest {
         assertEquals(List.of(5,5),legacy.quads.stream().map(StaticMesh.Quad::flatMask).toList());
         assertThrows(IllegalStateException.class,()->StaticMesh.bake(model,null));
     }
+    @Test void compactPosesKeepAllParentsAndLocatorsInTheReuseCheck() {
+        var root = new GeoBone(null, "parent", false, 0d, false, false);
+        var body = new GeoBone(root, "body", false, 0d, false, false);
+        var locator = new GeoBone(body, "BreathSource", false, 0d, false, false);
+        var wing = new GeoBone(root, "wing", false, 0d, false, false);
+        root.getChildBones().addAll(List.of(body, wing));
+        body.getChildBones().add(locator);
+        for (var b : List.of(body, wing))
+            b.getCubes().add(new GeoCube(new GeoQuad[]{new GeoQuad(vertices(), new Vector3f(0,1,0), Direction.UP)},
+                    Vec3.ZERO, Vec3.ZERO, new Vec3(1,2,3), 0, false));
+        var model = new BakedGeoModel(List.of(root), null);
+        var mesh = StaticMesh.bake(model, FlatNormals.FACING);
+        assertEquals(List.of(root, body, locator, wing), mesh.order);
+        assertEquals(2, mesh.poseBones());
+        for (int i = 0; i < mesh.order.size(); i++) {
+            var bone = mesh.order.get(i);
+            assertEquals(mesh.bones.get(bone), mesh.poseSlot(bone, i));
+            assertEquals(mesh.bones.get(bone), mesh.poseSlot(bone, i + 1));
+        }
+        assertEquals(1, mesh.poseSlot(wing, 1)); // Hidden body subtree.
+        assertNull(mesh.poseSlot(new GeoBone(null, "wing", false, 0d, false, false), 3));
+        assertEquals(List.of(0, 1), mesh.quads.stream().map(StaticMesh.Quad::bone).toList());
+        var pool = new PosePool();
+        var pose = pool.acquire(mesh.poseBones());
+        var top = new PoseStack().last();
+        var actor = new Object();
+        try (var reuse = new RerenderPoses(pool)) {
+            pose.bone(mesh.bones.get(wing), top, 1, 2, 3);
+            reuse.touch(model, actor);
+            var template = reuse.prepare(model, actor, mesh, top.pose(), top.normal());
+            assertTrue(reuse.commit(template, this, pose));
+            assertSame(pose, reuse.find(this, actor, model, mesh, top.pose(), top.normal()).pose());
+            root.setRotY(.25f);
+            assertEquals(RerenderPoses.Miss.BONES, reuse.find(this, actor, model, mesh, top.pose(), top.normal()).miss());
+            root.setRotY(0);
+            locator.setHidden(true);
+            assertEquals(RerenderPoses.Miss.BONES, reuse.find(this, actor, model, mesh, top.pose(), top.normal()).miss());
+        } finally {
+            pool.release(pose);
+            pool.clear();
+        }
+    }
+
     /** The Java oracle of the compute shader negates a flat quad's normal only when it faces away from the camera. */
     @Test void encoderAppliesTheFacingRulePerProjection() {
         var mesh=new StaticMesh();var bone=new GeoBone(null,"wing",false,0d,false,false);mesh.bones.put(bone,0);mesh.order.add(bone);

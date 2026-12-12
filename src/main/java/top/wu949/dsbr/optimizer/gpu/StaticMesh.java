@@ -20,18 +20,40 @@ public final class StaticMesh implements AutoCloseable {
      */
     public static final int FACING_FLAT = 8;
     public record Quad(int bone, Vector3f[] positions, Vector3f normal, float[] uv, int flatMask) {}
+    static final int NO_GEOMETRY = -1;
+    /** GPU indices are dense. A transform-only bone still belongs to the skeleton. */
     public final IdentityHashMap<GeoBone, Integer> bones = new IdentityHashMap<>();
-    /** Bones by snapshot index. */
+    private int transformOnly;
+    private Integer[] orderedSlots;
+
+    /** A hidden subtree or a custom traversal can skip or reorder bones. Never guess its slot. */
+    public Integer poseSlot(GeoBone bone, int ordinal) {
+        if (orderedSlots != null && ordinal >= 0 && ordinal < orderedSlots.length && order.get(ordinal) == bone)
+            return orderedSlots[ordinal];
+        return bones.get(bone);
+    }
+    public int poseBones() { return order.size() - transformOnly; }
+    /** Full traversal order, including parents and tracked locators used for re-render validation. */
     public final List<GeoBone> order = new ArrayList<>();
     public final List<Quad> quads = new ArrayList<>();
     public int buffer;
     public static StaticMesh bake(BakedGeoModel model) { return bake(model, OptimizerMixinPlugin.flatNormals); }
     public static StaticMesh bake(BakedGeoModel model, FlatNormals rule) {
         if (rule == null) throw new IllegalStateException("unrecognised GeckoLib flat-normal rule");
-        var mesh = new StaticMesh(); for (var bone : model.topLevelBones()) mesh.bakeBone(bone, rule); return mesh;
+        var mesh = new StaticMesh();
+        for (var bone : model.topLevelBones()) mesh.bakeBone(bone, rule);
+        mesh.orderedSlots = new Integer[mesh.order.size()];
+        for (int i = 0; i < mesh.order.size(); i++) mesh.orderedSlots[i] = mesh.bones.get(mesh.order.get(i));
+        return mesh;
     }
     private void bakeBone(GeoBone bone, FlatNormals rule) {
-        int index = bones.size(); bones.put(bone, index); order.add(bone);
+        int index = poseBones();
+        if (bone.getCubes().isEmpty()) {
+            index = NO_GEOMETRY;
+            transformOnly++;
+        }
+        order.add(bone);
+        bones.put(bone, index);
         for (var cube : bone.getCubes()) {
             var stack = new PoseStack(); var rotation = cube.rotation();
             // Like the installed renderCube: 4.9.4+ only pivots rotated cubes.
@@ -70,6 +92,6 @@ public final class StaticMesh implements AutoCloseable {
         try { GL15.glBindBuffer(org.lwjgl.opengl.GL43.GL_SHADER_STORAGE_BUFFER, buffer); GL15.glBufferData(org.lwjgl.opengl.GL43.GL_SHADER_STORAGE_BUFFER, data, GL15.GL_STATIC_DRAW); }
         finally { GL15.glBindBuffer(org.lwjgl.opengl.GL43.GL_SHADER_STORAGE_BUFFER, old); MemoryUtil.memFree(data); }
     }
-    public long bytes() { return quads.size() * 256L + bones.size() * 144L; }
+    public long bytes() { return quads.size() * 256L + bones.size() * 144L + (orderedSlots == null ? 0 : 24L + 8L * orderedSlots.length); }
     public void close() { if (buffer != 0) GL15.glDeleteBuffers(buffer); buffer = 0; }
 }

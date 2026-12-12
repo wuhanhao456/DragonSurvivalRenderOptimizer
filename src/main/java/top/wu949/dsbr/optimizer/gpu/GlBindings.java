@@ -18,6 +18,7 @@ public final class GlBindings implements AutoCloseable {
         indexed = new int[slots]; start = new long[slots]; size = new long[slots];
         for (int i = 0; i < slots; i++) {
             indexed[i] = GL30.glGetIntegeri(GL43.GL_SHADER_STORAGE_BUFFER_BINDING, i);
+            if (indexed[i] == 0) continue; // An unbound slot has no range to restore.
             start[i] = GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_START, i);
             size[i] = GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_SIZE, i);
         }
