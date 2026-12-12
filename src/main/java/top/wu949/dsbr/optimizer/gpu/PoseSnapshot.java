@@ -21,6 +21,7 @@ public final class PoseSnapshot implements AutoCloseable {
     private boolean closed;
     // A snapshot can outlive a flush; the buffer's epoch distinguishes successive GPU stores.
     Object uploadEpoch;
+    long generation; // A pooled snapshot can be acquired twice between draws in the same frame.
     int firstUploadedBone;
     public PoseSnapshot(int bones) {
         data = MemoryUtil.memCalloc(bones * STRIDE);
@@ -46,6 +47,7 @@ public final class PoseSnapshot implements AutoCloseable {
     public void reset() {
         if (closed) throw new IllegalStateException("closed pose");
         for (int i = 0; i < visible.length; i++) if (visible[i]) { visible[i] = false; data.putInt(i * STRIDE + 140, 0); }
+        generation++;
         visibleCount = 0; uploadEpoch = null; data.clear();
     }
     public void close() { if (!closed) { closed = true; MemoryUtil.memFree(data); } }

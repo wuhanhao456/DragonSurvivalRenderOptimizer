@@ -32,6 +32,7 @@ public final class GlIntegrationCheck {
             deletedTextureCheck(); results.put("deletedTextureRemovedFromShaderSamplers", "pass");
             reloadSamplerCheck(); results.put("reloadDeletedSamplersClearedWithoutChangingLiveTextures", "pass");
             shaderCheck(); results.put("computeVanillaAndIris54ByteOutput", "pass"); results.put("threeIndependentAnimatedInstances", "pass"); results.put("rerenderPoseReuseMatchesFreshCapture", "pass");
+            compactCheck(); results.put("compactPosesAndIdenticalLayerMatchFullOutput", "pass");
             facingCheck(); results.put("geckolib494FlatQuadsFaceCameraPerspectiveAndOrthographic", "pass");
             bindingCheck(); results.put("batchBindingsRestoredAfterException", "pass");
             int error = GL11.glGetError(); if (error != GL11.GL_NO_ERROR) throw new AssertionError("GL error " + error);
@@ -84,6 +85,12 @@ public final class GlIntegrationCheck {
             for (int i = 0; i < 4; i++) if (GL30.glGetIntegeri(GL43.GL_SHADER_STORAGE_BUFFER_BINDING, i) != original
                 || GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_START, i) != alignment
                 || GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_SIZE, i) != alignment) throw new AssertionError("indexed range not restored");
+            GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, 1, 0);
+            try (var restore = new GlBindings()) {
+                GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, 1, changed);
+            }
+            if (GL30.glGetIntegeri(GL43.GL_SHADER_STORAGE_BUFFER_BINDING, 1) != 0)
+                throw new AssertionError("empty binding was not restored");
         } finally {
             for (int i = 0; i < 4; i++) GL30.glBindBufferBase(GL43.GL_SHADER_STORAGE_BUFFER, i, 0);
             GL30.glBindVertexArray(0); GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, 0); GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, 0);
@@ -216,6 +223,64 @@ public final class GlIntegrationCheck {
         } finally { GL15.glDeleteBuffers(poses); GL15.glDeleteBuffers(output); mesh.close(); }
     }
     private record Pass(PoseSnapshot pose, PoseMaterial material) implements SharedPoseBuffer.Instance {}
+
+    /** Two geometry bones with three intervening parent/locator slots in the original pose. */
+    private static void compactCheck() throws Exception {
+        int poses = GL15.glGenBuffers(), output = GL15.glGenBuffers();
+        try (var full = new StaticMesh(); var compact = new StaticMesh(); var compute = new ComputeProgram();
+             var shared = new SharedPoseBuffer(); var staging = new PoseStaging();
+             var a = new PoseSnapshot(5); var b = new PoseSnapshot(5);
+             var ca = new PoseSnapshot(2); var cb = new PoseSnapshot(2)) {
+            var layer = new PoseMaterial(0xff123456, 0x700070, 0x000a000b);
+            for (int i = 0; i < 2; i++) {
+                int original = i == 0 ? 1 : 4;
+                var p = new Vector3f[]{new Vector3f(-1, -1, i), new Vector3f(1, -1, i),
+                        new Vector3f(1, 1, i), new Vector3f(-1, 1, i)};
+                var n = new Vector3f(0, 0, 1);
+                var uv = new float[]{0,0,1,0,1,1,0,1};
+                full.quads.add(new StaticMesh.Quad(original, p, n, uv, StaticMesh.FACING_FLAT));
+                compact.quads.add(new StaticMesh.Quad(i, p, n, uv, StaticMesh.FACING_FLAT));
+                var stack = new PoseStack();
+                stack.translate(1, 2, i - 4);
+                a.bone(original, stack.last(), layer.colour(), layer.light(), layer.overlay());
+                ca.bone(i, stack.last(), layer.colour(), layer.light(), layer.overlay());
+                if (i == 0) continue; // One hidden bone in the second instance.
+                stack.translate(5, -2, 1);
+                b.bone(original, stack.last(), 1, 2, 3);
+                cb.bone(i, stack.last(), 1, 2, 3);
+            }
+            full.upload(); compact.upload(); compute.compile();
+            for (int stride : new int[]{36, 54}) for (boolean recalc : new boolean[]{true, false}) {
+                int size = 8 * stride;
+                var ids = new ComputeProgram.IrisIds(21, 33, 44, recalc);
+                GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, output);
+                GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, 2L * size, GL15.GL_STREAM_DRAW);
+                var data = staging.prepare(2 * a.data.capacity());
+                PoseStaging.copy(data, 0, a.data);
+                PoseStaging.copy(data, a.data.capacity(), b.data);
+                GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, poses);
+                GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, data, GL15.GL_STREAM_DRAW);
+                compute.dispatch(full.buffer, poses, output, 2, 2, 5, ids, stride);
+                // Keep the original result in a separate buffer while we transform the compact poses.
+                var expected = readOutput(output, 2 * size);
+                try {
+                    var packed = staging.prepare(2 * ca.data.capacity());
+                    PoseStaging.copy(packed, 0, ca.data);
+                    PoseStaging.copy(packed, ca.data.capacity(), cb.data);
+                    GL15.glBindBuffer(GL43.GL_SHADER_STORAGE_BUFFER, poses);
+                    GL15.glBufferData(GL43.GL_SHADER_STORAGE_BUFFER, packed, GL15.GL_STREAM_DRAW);
+                    compute.dispatch(compact.buffer, poses, output, 2, 2, 2, ids, stride);
+                    requireOutput(output, 2 * size, expected, "compact batch changed output");
+                    shared.finishFrame();
+                    for (var single : List.of(new Pass(ca, null), new Pass(ca, layer))) {
+                        if (!shared.upload(List.of(single), 1_000_000, staging)) throw new AssertionError("no shared pose");
+                        compute.dispatch(compact.buffer, shared.buffer(), output, 2, 1, 2, ids, stride, shared.instanceBuffer());
+                        requireOutput(output, size, expected.slice(0, size), "single layer changed output");
+                    }
+                } finally { MemoryUtil.memFree(expected); }
+            }
+        } finally { GL15.glDeleteBuffers(poses); GL15.glDeleteBuffers(output); }
+    }
 
     /** GeckoLib 4.9.4+ flat quads: the shader must negate exactly the normals the Java oracle negates, in both projections. */
     private static void facingCheck() throws Exception {

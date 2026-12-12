@@ -20,8 +20,12 @@ public final class StaticMesh implements AutoCloseable {
      */
     public static final int FACING_FLAT = 8;
     public record Quad(int bone, Vector3f[] positions, Vector3f normal, float[] uv, int flatMask) {}
+    static final int NO_GEOMETRY = -1;
+    /** GPU indices are dense. A transform-only bone still belongs to the skeleton. */
     public final IdentityHashMap<GeoBone, Integer> bones = new IdentityHashMap<>();
-    /** Bones by snapshot index. */
+    private int transformOnly;
+    public int poseBones() { return order.size() - transformOnly; }
+    /** Full traversal order, including parents and tracked locators used for re-render validation. */
     public final List<GeoBone> order = new ArrayList<>();
     public final List<Quad> quads = new ArrayList<>();
     public int buffer;
@@ -31,7 +35,13 @@ public final class StaticMesh implements AutoCloseable {
         var mesh = new StaticMesh(); for (var bone : model.topLevelBones()) mesh.bakeBone(bone, rule); return mesh;
     }
     private void bakeBone(GeoBone bone, FlatNormals rule) {
-        int index = bones.size(); bones.put(bone, index); order.add(bone);
+        int index = poseBones();
+        if (bone.getCubes().isEmpty()) {
+            index = NO_GEOMETRY;
+            transformOnly++;
+        }
+        order.add(bone);
+        bones.put(bone, index);
         for (var cube : bone.getCubes()) {
             var stack = new PoseStack(); var rotation = cube.rotation();
             // Like the installed renderCube: 4.9.4+ only pivots rotated cubes.

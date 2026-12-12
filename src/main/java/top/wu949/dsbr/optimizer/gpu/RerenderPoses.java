@@ -114,7 +114,8 @@ public final class RerenderPoses implements AutoCloseable {
      */
     public boolean commit(Template t, Object renderer, PoseSnapshot pose) {
         if (!pending.remove(t)) return false;
-        if (owners.get(t.model) != t.animatable || handovers(t.model) != t.generation || !unchanged(t.mesh, t.state, t.flags) || pose.visible.length != t.flags.length) { recycle(t); return false; }
+        if (owners.get(t.model) != t.animatable || handovers(t.model) != t.generation
+                || pose.visible.length != t.mesh.poseBones() || !unchanged(t.mesh, t.state, t.flags)) { recycle(t); return false; }
         t.renderer = renderer;
         t.match = new Match(poses.retain(pose), null);
         var old = live.put(t.animatable, t);
